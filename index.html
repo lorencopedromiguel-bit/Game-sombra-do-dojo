@@ -202,7 +202,7 @@
 <div id="painelOnline" class="painel oculta">
   <div class="caixa modo online">
     <h2>Jogar online</h2>
-    <p id="netAviso" class="oculta">O modo online só funciona quando o jogo é aberto pelo link compartilhado, com o convite do dono (permissão para interagir).</p>
+    <p id="netAviso" class="oculta">Carregando o online... (precisa de internet)</p>
     <div id="netInicio">
       <label class="campo">Seu nome <input id="netNome" maxlength="12" autocomplete="off" value="Ninja"></label>
       <div class="linhaBotoes"><button class="principal" id="bNetCriar">CRIAR SALA</button></div>
@@ -3928,21 +3928,99 @@ function netVoltaLobby() {
 }
 
 /* ----- salas, presença e lobby ----- */
-async function netIniciarRoom(tent = 0) {
-  try { netRoom = window.claude && typeof claude.use === 'function' ? await claude.use('room') : null; } catch (e) { netRoom = null; }
-  if (!netRoom && tent < 40) setTimeout(() => netIniciarRoom(tent + 1), 1500);   // o visualizador pode liberar o online alguns segundos depois
-  mostrarTelas();
+/* ----- online normal (sem Claude): conexão direta entre os jogadores (WebRTC) pelo código da sala ----- */
+const P2P_LIBS = ['https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js', 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'];
+const P2P_ICE = { iceServers:[
+  { urls:'stun:stun.l.google.com:19302' }, { urls:'stun:global.stun.twilio.com:3478' },
+  { urls:['turn:openrelay.metered.ca:80', 'turn:openrelay.metered.ca:443', 'turn:openrelay.metered.ca:443?transport=tcp'], username:'openrelayproject', credential:'openrelayproject' }
+] };
+let p2pCarregando = null;
+function carregarPeerJS() {
+  if (window.Peer) return Promise.resolve(true);
+  if (p2pCarregando) return p2pCarregando;
+  p2pCarregando = (async () => {
+    for (const url of P2P_LIBS) {
+      const ok = await new Promise(r => {
+        const s = document.createElement('script'); s.src = url;
+        s.onload = () => r(true); s.onerror = () => { s.remove(); r(false); };
+        document.head.appendChild(s); setTimeout(() => r(!!window.Peer), 12000);
+      });
+      if (ok && window.Peer) return true;
+    }
+    return false;
+  })().then(ok => { p2pCarregando = null; return ok; });
+  return p2pCarregando;
 }
-/* se salas nomeadas não forem permitidas, usa a sala geral e separa os grupos pelo código */
-function salaPeloLobby(codigo) {
-  if (!netRoom || typeof netRoom.emit !== 'function') return null;
-  return {
-    emit:(t, d) => netRoom.emit(t, { _c:codigo, d }),
-    on:(t, f) => netRoom.on(t, m => { if (m.data && m.data._c === codigo) f(Object.assign({}, m, { data:m.data.d })); }),
-    presence:p => netRoom.presence(p),
-    onPeers:f => netRoom.onPeers(ch => f(Object.assign({}, ch, { peers:ch.peers.filter(p => p.presence && p.presence.c === codigo) }))),
-    leave:async () => { try { await netRoom.presence({ sd:null, c:null, h:null }); } catch (e) {} }
+async function netIniciarRoom() { netRoom = (await carregarPeerJS()) ? true : null; mostrarTelas(); return netRoom; }
+const P2P_PREFIXO = 'sombradojo-';
+function p2pBase() {
+  const ouv = { ac:[], sn:[], cf:[] }, cbPeers = [];
+  const dispara = (k, m) => (ouv[k] || []).slice().forEach(f => { try { f(m); } catch (e) { console.error(e); } });
+  const sala = {
+    on:(k, f) => { (ouv[k] = ouv[k] || []).push(f); return () => { ouv[k] = ouv[k].filter(x => x !== f); }; },
+    onPeers:f => { cbPeers.push(f); setTimeout(() => sala._lista && f({ peers:sala._lista() }), 0); return () => { const i = cbPeers.indexOf(f); if (i >= 0) cbPeers.splice(i, 1); }; },
+    _peers:() => cbPeers.slice().forEach(f => { try { f({ peers:sala._lista() }); } catch (e) { console.error(e); } }),
+    _dispara:dispara
   };
+  return sala;
+}
+function p2pAnfitriao(codigo) {
+  return new Promise((res, rej) => {
+    const idHost = P2P_PREFIXO + codigo.toLowerCase();
+    const peer = new Peer(idHost, { config:P2P_ICE });
+    const sala = p2pBase(), conns = new Map(), pres = new Map();
+    let pronto = false, minha = null;
+    const lista = () => [{ peer:idHost, isMe:true, sameTab:true, presence:minha }].concat([...conns.keys()].filter(id => pres.has(id)).map(id => ({ peer:id, isMe:false, sameTab:false, presence:pres.get(id) })));
+    const todos = () => { const l = lista().map(p => ({ peer:p.peer, presence:p.presence })); conns.forEach(c => { try { c.send({ t:'peers', l }); } catch (e) {} }); sala._peers(); };
+    sala._lista = lista;
+    sala.emit = (k, d) => { conns.forEach(c => { try { if (c.open) c.send({ t:'m', k, d }); } catch (e) {} }); return Promise.resolve(); };
+    sala.presence = p => { minha = Object.assign({}, minha || {}, p); if (pronto) todos(); return Promise.resolve(); };
+    sala.leave = async () => { try { conns.forEach(c => c.close()); peer.destroy(); } catch (e) {} };
+    peer.on('open', () => { pronto = true; res(sala); });
+    peer.on('error', e => { if (!pronto) { try { peer.destroy(); } catch (x) {} rej({ code:e.type === 'unavailable-id' ? 'ocupado' : (e.type || 'erro') }); } });
+    peer.on('connection', c => {
+      c.on('open', () => {
+        if (conns.size >= MAX_JOG - 1) { try { c.send({ t:'cheia' }); } catch (e) {} setTimeout(() => c.close(), 300); return; }
+        conns.set(c.peer, c);
+      });
+      c.on('data', d => {
+        if (!d || !conns.has(c.peer)) return;
+        if (d.t === 'pres' && d.p && typeof d.p === 'object') { pres.set(c.peer, d.p); todos(); }
+        else if (d.t === 'm') sala._dispara(d.k, { peer:c.peer, data:d.d });
+      });
+      const sai = () => { if (conns.delete(c.peer)) { pres.delete(c.peer); todos(); } };
+      c.on('close', sai); c.on('error', sai);
+    });
+    peer.on('disconnected', () => { try { peer.reconnect(); } catch (e) {} });
+    setTimeout(() => { if (!pronto) { try { peer.destroy(); } catch (e) {} rej({ code:'tempo' }); } }, 15000);
+  });
+}
+function p2pConvidado(codigo) {
+  return new Promise((res, rej) => {
+    const idHost = P2P_PREFIXO + codigo.toLowerCase();
+    const peer = new Peer(undefined, { config:P2P_ICE });
+    const sala = p2pBase();
+    let pronto = false, conn = null, lista = [], minha = null, acabou = false;
+    const falha = c => { if (!pronto && !acabou) { acabou = true; try { peer.destroy(); } catch (e) {} rej({ code:c }); } };
+    sala._lista = () => lista;
+    sala.emit = (k, d) => { try { if (conn && conn.open) conn.send({ t:'m', k, d }); } catch (e) {} return Promise.resolve(); };
+    sala.presence = p => { minha = Object.assign({}, minha || {}, p); try { if (conn && conn.open) conn.send({ t:'pres', p:minha }); } catch (e) {} return Promise.resolve(); };
+    sala.leave = async () => { acabou = true; try { peer.destroy(); } catch (e) {} };
+    peer.on('error', e => { if (e.type === 'peer-unavailable') falha('naoachou'); else if (!pronto) falha(e.type || 'erro'); });
+    peer.on('open', () => {
+      conn = peer.connect(idHost, { reliable:true, serialization:'json' });
+      conn.on('open', () => { pronto = true; res(sala); if (minha) sala.presence({}); });
+      conn.on('data', d => {
+        if (!d) return;
+        if (d.t === 'peers' && Array.isArray(d.l)) { lista = d.l.map(x => ({ peer:x.peer, isMe:x.peer === peer.id, sameTab:true, presence:x.presence })); sala._peers(); }
+        else if (d.t === 'm') sala._dispara(d.k, { peer:idHost, data:d.d });
+        else if (d.t === 'cheia') { acabou = true; lista = []; sala._peers(); }
+      });
+      const caiu = () => { if (pronto && !acabou) { lista = []; sala._peers(); } };
+      conn.on('close', caiu); conn.on('error', caiu);
+    });
+    setTimeout(() => falha('tempo'), 15000);
+  });
 }
 function netStatus(t) { netStatusTxt = t || ''; const s = document.getElementById('netStatus'); if (s) s.textContent = netStatusTxt; }
 function netNomeLocal() {
@@ -3973,13 +4051,24 @@ function netPeers(ch) {
   if (painel === 'online') netDesenharPainel();
 }
 async function netEntrar(codigo, criar, tentativa = 0) {
-  if (!netRoom) await netIniciarRoom(99);
-  if (!netRoom) { netStatus(window.claude ? 'O online ainda não foi liberado para você nesta página. Abra pelo link do jogo e confirme que tem permissão para interagir.' : 'Abra o jogo pelo link dentro do Claude para usar o online.'); return; }
+  try { await netEntrarInterno(codigo, criar, tentativa); }
+  catch (e) { console.error(e); netStatus('Deu erro ao conectar: ' + ((e && (e.code || e.message)) || e)); }
+}
+const esperar = ms => new Promise(r => setTimeout(r, ms));
+async function netEntrarInterno(codigo, criar, tentativa) {
+  netStatus('Conectando...');
+  if (!(await carregarPeerJS())) { netStatus('Não consegui carregar o online. Confira sua internet e tente de novo.'); return; }
+  netRoom = true;
   if (net.ativo) await netSair('', true);
-  net.nome = netNomeLocal(); netStatus('Conectando...');
-  let sala;
-  try { sala = await netRoom.join('sd-' + codigo.toLowerCase()); }
-  catch (e) { sala = salaPeloLobby(codigo); }
+  net.nome = netNomeLocal();
+  let sala = null;
+  try { sala = criar ? await p2pAnfitriao(codigo) : await p2pConvidado(codigo); }
+  catch (e) {
+    const c = e && e.code;
+    if (criar && c === 'ocupado') { if (tentativa < 6) return netEntrar(novoCodigo(), true, tentativa + 1); netStatus('Não consegui criar a sala. Tente de novo.'); return; }
+    netStatus(c === 'naoachou' ? 'Sala não encontrada. Confira o código e veja se o anfitrião já criou a sala.' : c === 'tempo' ? 'Demorou demais para conectar. Tente de novo.' : 'Não consegui conectar (' + c + '). Tente de novo.');
+    return;
+  }
   if (!sala) { netStatus('Não consegui entrar na sala.'); return; }
   Object.assign(net, { ativo:true, papel:criar ? 'host' : 'guest', modoNet:'coop', emJogo:false, sala, codigo, roster:[], jog:[], parts:[], mid:0, seq:0, nid:0, fx:[], viuHost:false, eu:'' });
   net.unsub = [sala.onPeers(netPeers), sala.on('ac', netOuveAc), sala.on('sn', netOuveSn), sala.on('cf', netOuveCf)];
@@ -3994,7 +4083,7 @@ async function netEntrar(codigo, criar, tentativa = 0) {
       netStatus('Não consegui criar a sala. Tente de novo.'); return;
     }
   } else {
-    while (performance.now() - t0 < 4500 && !net.roster.some(p => p.h)) await new Promise(r => setTimeout(r, 250));
+    while (performance.now() - t0 < 6000 && !net.roster.some(p => p.h)) await new Promise(r => setTimeout(r, 250));
     if (net.sala !== sala) return;
     if (!net.roster.some(p => p.h)) { await netSair('', true); netStatus('Sala não encontrada. Confira o código.'); return; }
     if (net.roster.length > MAX_JOG) { await netSair('', true); netStatus('A sala está cheia (máximo 4 jogadores).'); return; }
@@ -4028,8 +4117,9 @@ function netDesenharPainel() {
   el('netInicio').classList.toggle('oculta', !inicio);
   el('netSala').classList.toggle('oculta', !sala);
   const st = document.getElementById('netStatus'); if (st) st.textContent = netStatusTxt;
-  el('netAviso').classList.toggle('oculta', !!netRoom);
-  el('bNetCriar').disabled = !netRoom; el('bNetEntrar').disabled = !netRoom;
+  el('netAviso').classList.toggle('oculta', !!window.Peer || !!net.ativo);
+  el('netAviso').textContent = 'Carregando o online... (precisa de internet)';
+  el('bNetCriar').disabled = false; el('bNetEntrar').disabled = false;
   if (!sala) return;
   el('netCodigoTxt').textContent = 'SALA ' + net.codigo;
   const ul = el('netLista'); ul.innerHTML = '';
