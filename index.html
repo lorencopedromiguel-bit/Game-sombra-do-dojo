@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
- <link rel="icon" type="image/png" href="Favicon.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Stickman: Sombra do Dojo</title>
@@ -45,6 +44,29 @@
   .menu small { display:block; font-size:12px; font-weight:600; letter-spacing:1px; color:#b9bddc; }
   .menu:hover, .menu:focus-visible { transform:translateX(-12px); background:linear-gradient(to left, #b01f2bf5, #b01f2b44); outline:0; }
   .menu:hover small, .menu:focus-visible small { color:#fff; }
+  #bBau { position:fixed; left:18px; bottom:18px; display:flex; align-items:center; gap:12px; padding:8px 18px 8px 10px; color:#fff; text-align:left; border:2px solid #ffd23f; border-radius:14px; background:linear-gradient(#2b1d3d, #14102a); cursor:pointer; filter:grayscale(.85) brightness(.75); }
+  #bBau b { display:block; letter-spacing:2px; font-size:17px; color:#ffd84a; } #bBau small { display:block; font-size:12px; color:#cfd3f5; font-weight:700; }
+  #bBau.pronto { filter:none; animation:bauBrilho 1.3s ease-in-out infinite; }
+  #bBau.pronto svg { animation:bauPula 1.3s ease-in-out infinite; transform-origin:50% 100%; }
+  #bBau.pronto::after { content:''; position:absolute; inset:-2px; border-radius:14px; pointer-events:none; background:linear-gradient(110deg, transparent 35%, #ffffffaa 50%, transparent 65%) -150% 0/60% 100% no-repeat; animation:bauBrilha 2.4s linear infinite; }
+  #bBau:hover { transform:scale(1.06); } #bBau.treme { animation:bauNao .35s; }
+  @keyframes bauBrilho { 0%,100% { box-shadow:0 0 10px #ffd23f88, 0 0 22px #ffb02044; } 50% { box-shadow:0 0 22px #ffd23fff, 0 0 46px #ffb020aa; } }
+  @keyframes bauPula { 0%,100% { transform:translateY(0) rotate(-3deg); } 50% { transform:translateY(-5px) rotate(3deg); } }
+  @keyframes bauBrilha { to { background-position:250% 0; } }
+  @keyframes bauNao { 25% { transform:translateX(-7px); } 75% { transform:translateX(7px); } }
+  #bauModal { position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center; background:radial-gradient(#150f2ae6, #05040cf5); }
+  #bauCv { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .bauCaixa { position:relative; display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .bauSvg { overflow:visible; } .bauSvg .luz { opacity:0; transform-origin:60px 50px; }
+  .bauSvg .tampa { transform-origin:12px 52px; transform-box:view-box; transition:transform .45s cubic-bezier(.2,1.4,.4,1); }
+  .bauSvg.treme { animation:bauTreme .12s linear infinite; }
+  .bauSvg.aberto .tampa { transform:rotate(-112deg); } .bauSvg.aberto .luz { opacity:1; transform:scale(2.4); transition:all .5s; animation:bauGira 3s linear infinite; }
+  @keyframes bauTreme { 25% { transform:translateX(-5px) rotate(-2deg); } 75% { transform:translateX(5px) rotate(2deg); } }
+  @keyframes bauGira { to { transform:scale(2.5) rotate(360deg); } }
+  .bauPremio { font-size:34px; font-weight:900; letter-spacing:2px; min-height:44px; opacity:0; transform:scale(.3); text-align:center; padding:0 16px; }
+  .bauPremio.mostra { opacity:1; transform:scale(1); transition:all .35s cubic-bezier(.2,1.5,.4,1); }
+  .bauPremio.ouro { color:#ffd84a; text-shadow:0 0 18px #ffb020, 0 3px 0 #000; } .bauPremio.furia { color:#ff6a4a; text-shadow:0 0 18px #ff2a1a, 0 3px 0 #000; }
+  #bauFechar { font-weight:900; letter-spacing:2px; font-size:19px; padding:12px 34px; border:0; border-radius:10px; background:#ffd23f; color:#2a1306; }
   .link { background:none; border:0; color:#cfd3f5; font-size:14px; text-decoration:underline; }
   #saldoMenu, #saldoLoja { color:#ffd84a; font-weight:800; font-size:17px; }
   @media (max-width:760px) { #telaMenu { align-items:center; justify-content:safe flex-end; padding:16px; } #telaMenu h1, .menu { text-align:center; } }
@@ -187,6 +209,34 @@
   <div id="saldoMenu"></div>
   <button class="link" id="bFases">Escolher fase</button>
   <p style="color:#b9bddc;text-align:right">← → ou A D: atacar &nbsp; Espaço: especial &nbsp; Q W E: poderes</p>
+  <button id="bBau" class="pronto" aria-label="Baú Ninja">
+    <svg viewBox="0 0 64 56" width="54" height="48" aria-hidden="true"><use href="#iconeBau"/></svg>
+    <span><b>BAÚ NINJA</b><small id="bauSub"></small><small id="bauBonus" class="oculta">🔥 Fúria cheia na próxima partida</small></span>
+  </button>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="iconeBau">
+    <rect x="6" y="24" width="52" height="28" rx="4" fill="#7a4317" stroke="#2a1306" stroke-width="3"/>
+    <rect x="6" y="34" width="52" height="5" fill="#ffd23f"/><rect x="28" y="30" width="8" height="12" rx="2" fill="#ffd23f" stroke="#2a1306" stroke-width="2"/>
+    <path d="M6 24 Q6 6 32 6 Q58 6 58 24 Z" fill="#9a5a22" stroke="#2a1306" stroke-width="3"/>
+    <path d="M6 24 L58 24" stroke="#ffd23f" stroke-width="5"/><path d="M20 8 L20 24 M44 8 L44 24" stroke="#ffd23f" stroke-width="4"/>
+  </g></defs></svg>
+
+<div id="bauModal" class="oculta">
+  <canvas id="bauCv"></canvas>
+  <div class="bauCaixa">
+    <svg id="bauSvg" class="bauSvg" viewBox="0 0 120 110" width="240" height="220">
+      <circle class="luz" cx="60" cy="50" r="52" fill="url(#luzBau)"/>
+      <defs><radialGradient id="luzBau"><stop offset="0" stop-color="#fff6b0"/><stop offset=".5" stop-color="#ffcf3a" stop-opacity=".7"/><stop offset="1" stop-color="#ffcf3a" stop-opacity="0"/></radialGradient></defs>
+      <g class="corpo"><rect x="12" y="52" width="96" height="50" rx="7" fill="#7a4317" stroke="#2a1306" stroke-width="4"/>
+        <rect x="12" y="68" width="96" height="9" fill="#ffd23f"/><rect x="52" y="60" width="16" height="22" rx="3" fill="#ffd23f" stroke="#2a1306" stroke-width="3"/></g>
+      <g class="tampa"><path d="M12 52 Q12 14 60 14 Q108 14 108 52 Z" fill="#9a5a22" stroke="#2a1306" stroke-width="4"/>
+        <path d="M12 52 H108" stroke="#ffd23f" stroke-width="8"/><path d="M36 17 V52 M84 17 V52" stroke="#ffd23f" stroke-width="6"/></g>
+    </svg>
+    <div id="bauPremio" class="bauPremio"></div>
+    <button id="bauFechar" class="oculta">COLETAR</button>
+  </div>
 </div>
 
 <div id="painelModo" class="painel oculta">
@@ -396,13 +446,14 @@ const temShogun = () => inimigos.some(e => e.shogun && vivo(e));
 const ARSENAL_CHAVES = { padrao:1, bastao:1, dupla:1, shuriken:1, bomba:1, clone:1, fogo:1, eletrica:1, sombria:1, dourada:1, kasa:1, oni:1 };
 function lerDados() {
   const d = { moedas:0, arma:'padrao', armas:{ padrao:true }, equip:{ bomba:false, clone:false }, estilo:{ aura:null, acessorio:null },
-              melhorias:{ espada:0, dash:0, furia:0, ganancia:0 }, opcoes:{ tremor:true, som:true, faixa:'vermelha' } };
+              melhorias:{ espada:0, dash:0, furia:0, ganancia:0 }, opcoes:{ tremor:true, som:true, faixa:'vermelha' }, bauProx:0, bonusFuria:false };
   try {
     const g = JSON.parse(localStorage.getItem('sombraDojoNotebook'));
     if (g) {
       d.moedas = Math.max(0, Number(g.moedas) || 0);
       for (const k in d.melhorias) d.melhorias[k] = Math.max(0, Math.min(PRECOS.length, Math.floor(Number(g.melhorias && g.melhorias[k]) || 0)));
       Object.assign(d.opcoes, g.opcoes);
+      d.bauProx = Math.min(Math.max(0, Number(g.bauProx) || 0), Date.now() + 180000); d.bonusFuria = !!g.bonusFuria;
       for (const k in ARSENAL_CHAVES) if (g.armas && g.armas[k]) d.armas[k] = true;
       if (d.armas[g.arma] && ['padrao','bastao','dupla','shuriken'].includes(g.arma)) d.arma = g.arma;
       for (const k in d.equip) d.equip[k] = !!(g.equip && g.equip[k] && d.armas[k]);
@@ -601,6 +652,7 @@ let estado = 'intro';   // intro | menu | fases | jogando | pausa | fim | vitori
 let jogador, inimigos, particulas, textos, fantasmas, aneis, cortes;
 let pontos, recorde = lerRecorde(), combo, melhorCombo, tempoCombo, furia;
 let onda, paraNascer, tempoNascer, pausaOnda, avisoOnda, filaTipos;
+let barris = [], explosoes = [], proxBarril = 9, impactoFrame = 0, comboJ = 0, moedaAcum = 0, moedaT = 0;
 let tremor = 0, congelar = 0, lento = 0, clarao = 0, vermelho = 0, relogio = 0, fimDesde = 0, novoRecorde = false;
 
 function novoJogador() {
@@ -614,6 +666,7 @@ function limpar() {
   prepararJogadoresNet();
   inimigos = []; particulas = []; textos = []; fantasmas = []; aneis = []; cortes = []; moedas = []; moedasFase = 0;
   pontos = 0; recorde = progresso.recordes[faseEscolhida-1] || 0; combo = 0; melhorCombo = 0; tempoCombo = 0; furia = 0;
+  barris = []; explosoes = []; proxBarril = rand(8, 13); impactoFrame = 0; comboJ = 0; moedaAcum = 0;
   onda = faseEscolhida; paraNascer = 0; pausaOnda = 0; avisoOnda = 0; camX = 0;
   tremor = congelar = lento = clarao = vermelho = 0;
   novoRecorde = false;
@@ -933,6 +986,11 @@ function alvoNaDirecao(dir, tipo = tipoDoProximo()) {
     const d = (e.x - jogador.x) * dir;
     if (d > -25 && d <= alc && d < menor) { menor = d; melhor = e; }
   }
+  for (const b of barris) {                    // barril parado pode ser golpeado
+    if (b.est !== 'parado') continue;
+    const d = (b.x - jogador.x) * dir;
+    if (d > -15 && d <= alc && d < menor) { menor = d; melhor = b; }
+  }
   for (const s of projeteis) {                 // shurikens vindo em sua direção podem ser rebatidos
     if (s.morto || s.rebatido || s.vx*dir > 0) continue;
     const d = (s.x - jogador.x) * dir;
@@ -979,8 +1037,9 @@ function resolverGolpe() {
   const j = jogador, e = j.alvo;
   if (modo === 'duelo') { golpeDuelo(j); return; }
   if (despertar > 0) { pushOndaEnergia({ x:j.x + j.dir*40, dir:j.dir, percorrido:0, atingidos:new Set() }); SOM.corte(); }
-  if (j.tipoGolpe === 'espada') pushCorte({ x:j.x + j.dir*40, y:80, dir:j.dir, t:0.18 });
-  if (dados.arma === 'dupla') pushCorte({ x:j.x + j.dir*55, y:100, dir:j.dir, t:0.18 });
+  pushCorte({ x:j.x + j.dir*40, y:j.tipoGolpe === 'chute' ? 55 : 80, dir:j.dir, t:0.26, h:Math.floor(rand(0, 360)) });
+  if (dados.arma === 'dupla') pushCorte({ x:j.x + j.dir*55, y:100, dir:j.dir, t:0.26, h:Math.floor(rand(0, 360)) });
+  if (e && e.barril) { j.acao = 'golpe'; j.t = 0.13*(1 - 0.05*nv('dash')); j.invencivel = Math.max(j.invencivel, 0.16); golpeBarril(e, j.dir); return; }
   if (!e || (e.tipo ? !vivo(e) : e.morto)) {
     if (j.lancou || despertar > 0) { j.acao = 'golpe'; j.t = 0.1; return; }
     const sg = inimigos.find(o => o.shogun && vivo(o) && o.estado === 'preparo');
@@ -1029,7 +1088,7 @@ function soltarMoedas(e, n, valor) {
     moedas.push({ x:limitar(e.x, -ARENA, ARENA), y:e.y + 70, z:0, vx:rand(-170, 170), vy:rand(220, 480), t:0, valor:Math.max(1, Math.round(valor*(1 + 0.2*nv('ganancia')))), giro:rand(0, 6) });
   }
 }
-function coletar(m) { dados.moedas += m.valor; moedasFase += m.valor; m.pega = true; }
+function coletar(m) { dados.moedas += m.valor; moedasFase += m.valor; m.pega = true; if (moedaAcum === 0) moedaT = 0.4; moedaAcum += m.valor; }
 function coletarTudo() {
   if (!moedas.length) return;
   moedas.forEach(coletar); moedas = []; salvarDados();
@@ -1076,6 +1135,7 @@ function acertar(e, dir, fonte) {
   e.flash = 0.12;
   const ix = e.x - dir*8, iy = e.y + (jogador.tipoGolpe === 'chute' ? 72 : 92);
   faiscas(ix, iy, e.z, dir, fonte === 'especial' ? 14 : 28);
+  juiceAcerto(ix, iy, dir, fonte);
   vibrar(25);
   tremor = Math.max(tremor, fonte === 'especial' ? 22 : 11);
   congelar = fonte === 'especial' ? 0.09 : 0.055;
@@ -1227,7 +1287,7 @@ function comecarHistoria(n) {
   netPreparaParts();
   modo = 'historia'; iniciarAudio(); soltarFoco();
   const R = regiaoDe(n), TOT = netCoop() ? Math.round(R.total*(1 + 0.5*(Math.max(1, net.parts.length) - 1))) : R.total;
-  zerarPartida(); faseEscolhida = 1; limpar();
+  zerarPartida(); faseEscolhida = 1; limpar(); aplicarBonusFuria();
   onda = R.onda; painel = null; estado = 'jogando'; inicioFase = relogio;
   historia = { n, total:TOT, fase:'ondas', t:0, digitado:0, pousou:false, venceu:false, premio:0 };
   climaAtual = climaVisual = R.clima;                 // o clima da região vale desde o primeiro segundo
@@ -1614,7 +1674,7 @@ function golpeNoShogun(e, dir, fonte) {
   if (fonte === 'golpe' && jogador.tipoGolpe === 'espada') dano += 0.1*nv('espada');
   e.hp -= dano; e.flash = 0.12;
   faiscas(e.x - dir*25, 120, e.z, dir, 28);
-  tremor = Math.max(tremor, 12); congelar = 0.055;
+  tremor = Math.max(tremor, 12); congelar = 0.055; juiceAcerto(e.x - dir*25, 120, dir, fonte);
   combo++; tempoCombo = 3; melhorCombo = Math.max(melhorCombo, combo);
   ganharFuria(fonte === 'parry' ? 12 : porMao ? 5 : 0);
   pontos += fonte === 'parry' ? 200 : 80;
@@ -1830,7 +1890,7 @@ function atualizarJogador(dt) {
     j.x = lerp(j.x0, j.x1, 1 - Math.pow(1-k, 3));
     alvo = POSES[j.tipoGolpe]; vel = 40;
     if (j.tipoGolpe === 'chute') j.y = Math.sin(k*Math.PI*0.7)*34;
-    fantasmas.push({ j:juntasNoMundo(j, j.pose), t:0.16 });
+    fantasmas.push({ j:juntasNoMundo(j, j.pose), t:0.3, h:(relogio*1400) % 360 });
     if (k >= 1) resolverGolpe();
   } else if (j.acao !== 'livre') {
     j.t -= dt;
@@ -1861,6 +1921,7 @@ function atualizar(dtReal) {
   if (estado === 'intro') { atualizarIntro(dtReal); return; }
   veu = Math.max(0, veu - dtReal);
   flashBranco = Math.max(0, flashBranco - dtReal);
+  impactoFrame = Math.max(0, impactoFrame - dtReal);
   zoomT = Math.max(0, zoomT - dtReal);
   if (estado === 'menu' || estado === 'fases' || estado === 'mapa') { atualizarMenu(dtReal); return; }
   if (congelar > 0) { congelar -= dtReal; return; }   // "hit stop"
@@ -1887,6 +1948,7 @@ function atualizar(dtReal) {
     if (combo !== comboFin) { if (combo > 0 && combo % 25 === 0) { finisher(); pushTexto({ x:jogador.x, y:230, txt:`COMBO ${combo}x!`, cor:'#ffd84a', t:1.2, tam:34 }); } comboFin = combo; }
     if (tempoCombo > 0) { tempoCombo -= dt; if (tempoCombo <= 0) combo = 0; }
     avisoOnda -= dt;
+    atualizarBarris(dt);
 
     const vivos = inimigos.filter(vivo).length;
     const maxVivos = Math.min(12, 3 + Math.floor(9*dificuldade(onda))) + (netCoop() ? 3*(listaJog().length - 1) : 0);
@@ -1939,6 +2001,8 @@ function atualizar(dtReal) {
   aneis = aneis.filter(a => a.t < 0.6);
   for (const c of cortes) c.t -= dt;
   cortes = cortes.filter(c => c.t > 0);
+  for (const x of explosoes) x.t += dt;
+  explosoes = explosoes.filter(x => x.t < 0.8);
 
   const meia = W/2/K;
   const limiteCam = Math.max(0, ARENA + 130 - meia);
@@ -2488,7 +2552,9 @@ function desenharJogador() {
     }
     ctx.restore();
   }
-  for (const f of fantasmas) desenharBoneco(f.j, '#ff2f45', null, null, f.t*1.8);
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (const f of fantasmas) desenharBoneco(f.j, f.h !== undefined ? `hsl(${Math.round(f.h)},100%,62%)` : '#ff2f45', null, null, f.t*(f.h !== undefined ? 1.7 : 1.8));
+  ctx.restore();
   const mundo = juntasNoMundo(j, j.pose);
   const piscando = despertar <= 0 && j.invencivel > 0 && j.acao !== 'dash' && j.acao !== 'golpe' && j.acao !== 'especial' && Math.sin(relogio*40) > 0;
   desenharFaixa();
@@ -2544,12 +2610,19 @@ function desenharJogador() {
 }
 
 function desenharEfeitos() {
+  desenharExplosoes();
   for (const c of cortes) {
-    const p = proj(c.x, c.y, 0), a = c.t/0.18;
-    ctx.strokeStyle = `rgba(225,242,255,${a})`; ctx.lineWidth = 12*p.s*a;
-    ctx.beginPath();
-    if (c.dir > 0) ctx.arc(p.x, p.y, 72*p.s, -1.4, 1.0); else ctx.arc(p.x, p.y, 72*p.s, Math.PI - 1.0, Math.PI + 1.4);
-    ctx.stroke();
+    const p = proj(c.x, c.y, 0), a = limitar(c.t/0.26, 0, 1), k = 1 - a;
+    const h = c.h !== undefined ? c.h : (((c.x|0)*7) % 360 + 360) % 360;
+    const ini = -1.5, fim = ini + 2.6*Math.min(1, k*4 + 0.3), r = 84*p.s;
+    ctx.save(); ctx.translate(p.x, p.y); ctx.scale(c.dir < 0 ? -1 : 1, 1);
+    ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+    ctx.shadowColor = corHsl(h, 60); ctx.shadowBlur = 26*p.s;
+    for (const [rr, w, cor] of [[1.06, 30, corHsl(h, 52, 0.38*a)], [1.0, 16, corHsl(h + 40, 66, 0.8*a)], [0.97, 6, `rgba(255,255,255,${a})`]]) {
+      ctx.strokeStyle = cor; ctx.lineWidth = w*p.s*a + 1;
+      ctx.beginPath(); ctx.arc(-r*0.35, 0, r*rr, ini + 0.9*k, fim); ctx.stroke();
+    }
+    ctx.restore();
   }
   for (const a of aneis) {
     if (a.t < 0) continue;
@@ -2579,8 +2652,13 @@ function desenharEfeitos() {
     ctx.font = `900 ${Math.round(t.tam*Math.max(0.8, K))}px sans-serif`;
     const meio = ctx.measureText(t.txt).width/2 + 8;
     const x = limitar(p.x, meio, W - meio);
-    ctx.lineWidth = 4; ctx.strokeStyle = '#000'; ctx.strokeText(t.txt, x, p.y);
-    ctx.fillStyle = t.cor; ctx.fillText(t.txt, x, p.y);
+    if (!t.d) t.d = t.t;
+    const idade = t.d - t.t, esc = 1 + 0.7*Math.max(0, 1 - idade*6);
+    ctx.save(); ctx.translate(x, p.y); ctx.rotate(Math.sin(idade*9 + t.x)*0.07); ctx.scale(esc, esc);
+    ctx.lineJoin = 'round'; ctx.lineWidth = 5; ctx.strokeStyle = '#000'; ctx.strokeText(t.txt, 0, 0);
+    ctx.shadowColor = t.cor; ctx.shadowBlur = 12;
+    ctx.fillStyle = t.cor; ctx.fillText(t.txt, 0, 0);
+    ctx.restore();
   }
   ctx.globalAlpha = 1;
 }
@@ -3177,6 +3255,7 @@ function desenhar() {
   const lista = inimigos.map(e => ({ z:e.z, d:() => desenharInimigo(e) }));
   for (const p of desenhoJog()) lista.push({ z:p.z - 1, d:() => comJogador(p, () => { desenharJogador(); desenharNome(p); }) });
   if (clone) lista.push({ z:clone.z, d:() => desenharClone(clone) });
+  for (const b of barris) lista.push({ z:b.z, d:() => desenharBarril(b) });
   lista.sort((a, b) => b.z - a.z).forEach(o => o.d());
   desenharArsenal();
   desenharClima();
@@ -3187,6 +3266,7 @@ function desenhar() {
 
   if (clarao > 0) { ctx.fillStyle = `rgba(255,235,235,${clarao*1.6})`; ctx.fillRect(0, 0, W, H); }
   if (vermelho > 0) { ctx.fillStyle = `rgba(190,0,20,${vermelho*0.8})`; ctx.fillRect(0, 0, W, H); }
+  desenharImpactoFrame();
   desenharHUD();
 }
 
@@ -3351,7 +3431,7 @@ function comecar(n, continuar) {
   soltarFoco();
   faseEscolhida = n; inicioFase = relogio; painel = null;
   estado = 'jogando';
-  reiniciar();
+  reiniciar(); aplicarBonusFuria();
   netHostIni('infinito', n);
   mostrarTelas();
 }
@@ -3583,7 +3663,7 @@ function danoDuelo(a, o, fonte) {
   return true;
 }
 function golpeDuelo(j) {
-  if (j.tipoGolpe === 'espada') pushCorte({ x:j.x + j.dir*40, y:80, dir:j.dir, t:0.18 });
+  pushCorte({ x:j.x + j.dir*40, y:j.tipoGolpe === 'chute' ? 55 : 80, dir:j.dir, t:0.26, h:Math.floor(rand(0, 360)) });
   const o = listaJog().find(q => q !== j && !q.morto);
   const d = o ? (o.x - j.x)*j.dir : -999;
   if (o && d > -30 && d <= 150) {
@@ -3993,7 +4073,7 @@ function p2pAnfitriao(codigo) {
       c.on('close', sai); c.on('error', sai);
     });
     peer.on('disconnected', () => { try { peer.reconnect(); } catch (e) {} });
-    setTimeout(() => { if (!pronto) { try { peer.destroy(); } catch (e) {} rej({ code:'tempo' }); } }, 15000);
+    setTimeout(() => { if (!pronto) { try { peer.destroy(); } catch (e) {} rej({ code:'tempo' }); } }, 25000);
   });
 }
 function p2pConvidado(codigo) {
@@ -4020,7 +4100,7 @@ function p2pConvidado(codigo) {
       const caiu = () => { if (pronto && !acabou) { lista = []; sala._peers(); } };
       conn.on('close', caiu); conn.on('error', caiu);
     });
-    setTimeout(() => falha('tempo'), 15000);
+    setTimeout(() => falha('tempo'), 25000);
   });
 }
 function netStatus(t) { netStatusTxt = t || ''; const s = document.getElementById('netStatus'); if (s) s.textContent = netStatusTxt; }
@@ -4067,7 +4147,8 @@ async function netEntrarInterno(codigo, criar, tentativa) {
   catch (e) {
     const c = e && e.code;
     if (criar && c === 'ocupado') { if (tentativa < 6) return netEntrar(novoCodigo(), true, tentativa + 1); netStatus('Não consegui criar a sala. Tente de novo.'); return; }
-    netStatus(c === 'naoachou' ? 'Sala não encontrada. Confira o código e veja se o anfitrião já criou a sala.' : c === 'tempo' ? 'Demorou demais para conectar. Tente de novo.' : 'Não consegui conectar (' + c + '). Tente de novo.');
+    if (c === 'tempo' && tentativa < 2) { netStatus('Conectando... tentando de novo (' + (tentativa + 2) + '/3)'); return netEntrar(codigo, criar, tentativa + 1); }
+    netStatus(c === 'naoachou' ? 'Sala não encontrada. Confira o código e veja se o anfitrião já criou a sala.' : c === 'tempo' ? (window.claude ? 'Não conectou. Dentro do Claude o online não funciona: baixe o arquivo do jogo e abra direto no Chrome.' : 'Não consegui falar com o servidor de conexão. Confira a internet (Wi-Fi de escola ou trabalho pode bloquear) e tente de novo.') : 'Não consegui conectar (' + c + '). Tente de novo.');
     return;
   }
   if (!sala) { netStatus('Não consegui entrar na sala.'); return; }
@@ -4135,6 +4216,202 @@ function netDesenharPainel() {
   el('netAguarde').classList.toggle('oculta', host);
   el('netAguarde').textContent = net.roster.some(p => p.h) ? 'Aguardando o anfitrião escolher o modo...' : 'Procurando o anfitrião...';
   el('bNetDuelo').disabled = net.roster.length !== 2;
+}
+
+/* ===================== GAME JUICE: efeitos, barril explosivo e baú ninja ===================== */
+const corHsl = (h, l = 62, a = 1) => `hsla(${Math.round(h)},100%,${l}%,${a})`;
+
+/* ----- textos de impacto (SLASH!, CRÍTICO!) e moedas ----- */
+function juiceAcerto(x, y, dir, fonte) {
+  if (fonte !== 'golpe' && fonte !== 'parry') return;
+  const crit = combo % 5 === 0 || Math.random() < 0.14;
+  const h = rand(0, 360);
+  if (crit) pushTexto({ x:x + rand(-14, 14), y:y + 24, txt:'CRÍTICO!', cor:'#ffd84a', t:0.95, tam:32 });
+  else pushTexto({ x:x + rand(-18, 18), y:y + 14, txt:['SLASH!', 'SLASH!', 'HIT!', 'ZAS!'][Math.floor(Math.random()*4)], cor:corHsl(h, 70), t:0.75, tam:23 });
+}
+
+/* ----- impact frame: preto e branco por 0,05s a cada 15 de combo ----- */
+function desenharImpactoFrame() {
+  if (impactoFrame <= 0) return;
+  ctx.save();
+  ctx.globalCompositeOperation = 'difference'; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'saturation'; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'overlay'; ctx.drawImage(canvas, 0, 0, W, H);
+  ctx.globalCompositeOperation = 'hard-light'; ctx.drawImage(canvas, 0, 0, W, H);
+  ctx.restore();
+}
+function juiceCombo() {
+  if (combo < comboJ && combo === 0) comboJ = 0;
+  if (combo > comboJ) {
+    if (Math.floor(combo/15) > Math.floor(comboJ/15) && combo > 0 && dados.opcoes.tremor !== false) {
+      impactoFrame = 0.05;
+      pushTexto({ x:jogador.x, y:250, txt:`${Math.floor(combo/15)*15} HITS!`, cor:'#ffffff', t:1.1, tam:36 });
+    }
+  }
+  comboJ = combo;
+}
+
+/* ----- barril explosivo ----- */
+const R_BARRIL = 430;
+function atualizarBarris(dt) {
+  juiceCombo();
+  if (moedaAcum > 0) { moedaT -= dt; if (moedaT <= 0) { pushTexto({ x:jogador.x, y:205, txt:`+${moedaAcum} Moedas`, cor:'#ffd84a', t:1.1, tam:24 }); moedaAcum = 0; } }
+  const podeSurgir = !net.ativo && modo !== 'duelo' && (modo !== 'historia' || (historia && historia.fase === 'ondas'));
+  if (podeSurgir && !barris.length) {
+    proxBarril -= dt;
+    if (proxBarril <= 0) {
+      proxBarril = rand(14, 22);
+      const lado = Math.random() < 0.5 ? -1 : 1;
+      barris.push({ barril:true, x:lado*rand(280, ARENA - 80), y:520, z:0, vy:0, vx:0, est:'caindo', t:0, vida:16, giro:0 });
+      pushTexto({ x:jogador.x, y:215, txt:'BARRIL EXPLOSIVO!', cor:'#ff6a3a', t:1.3, tam:24 });
+    }
+  }
+  for (const b of barris) {
+    b.t += dt;
+    if (b.est === 'caindo') {
+      b.vy -= 2200*dt; b.y += b.vy*dt;
+      if (b.y <= 0) {
+        b.y = 0; b.est = 'parado'; b.t = 0; tremor = Math.max(tremor, 10); SOM.impacto(); fumaca(b.x);
+        faiscas(b.x, 6, 0, 1, 10); faiscas(b.x, 6, 0, -1, 10);
+      }
+    } else if (b.est === 'parado') {
+      b.vida -= dt;
+      if (b.vida <= 0) { b.sumiu = true; fumaca(b.x); }
+    } else if (b.est === 'deslizando') {
+      b.x += b.vx*dt; b.giro += b.vx*dt*0.012;
+      for (let i = 0; i < 3; i++) particulas.push({ x:b.x - b.dir*30, y:rand(4, 60), z:rand(-20, 20), vx:-b.dir*rand(100, 400), vy:rand(60, 320), vz:rand(-60, 60), vida:rand(0.25, 0.5), cor:['#ff3a1a', '#ff8a1f', '#ffd23f'][Math.floor(Math.random()*3)] });
+      const bateu = inimigos.some(o => vivo(o) && o.y < 90 && Math.abs(o.x - b.x) < 60);
+      if (bateu || Math.abs(b.x) >= ARENA - 10 || b.t > 1.1) { b.sumiu = true; explodirBarril(b); }
+    }
+  }
+  barris = barris.filter(b => !b.sumiu);
+}
+function golpeBarril(b, dir) {
+  b.est = 'deslizando'; b.dir = dir; b.vx = dir*1500; b.t = 0;
+  faiscas(b.x - dir*20, 50, 0, dir, 22); tremor = Math.max(tremor, 12); congelar = 0.06; SOM.metal(); SOM.golpe(); vibrar(40);
+  pushTexto({ x:b.x, y:130, txt:'SLASH!', cor:'#ffd84a', t:0.7, tam:26 });
+}
+function explodirBarril(b) {
+  explosoes.push({ x:b.x, t:0 });
+  tremor = Math.max(tremor, 46); flashBranco = Math.max(flashBranco, 0.12); clarao = Math.max(clarao, 0.3); lento = Math.max(lento, 0.35);
+  vibrar(300); SOM.especial(); SOM.impacto(); SOM.fogo && SOM.fogo();
+  for (let i = 0; i < 110; i++) particulas.push({ x:b.x + rand(-30, 30), y:rand(0, 90), z:rand(-60, 60), vx:rand(-780, 780), vy:rand(200, 980), vz:rand(-240, 240), vida:rand(0.4, 1.0), cor:['#ff3a1a', '#ff8a1f', '#ffd23f', '#fff4b0'][Math.floor(Math.random()*4)] });
+  pushTexto({ x:b.x, y:210, txt:'BOOM!', cor:'#ff8a1f', t:1.2, tam:44 });
+  let n = 0;
+  for (const o of inimigos.slice()) {
+    if (!vivo(o) || Math.abs(o.x - b.x) > R_BARRIL) continue;
+    n++; acertar(o, o.x >= b.x ? 1 : -1, 'especial');
+  }
+  if (n) pushTexto({ x:b.x, y:260, txt:`${n} ELIMINADO${n > 1 ? 'S' : ''}!`, cor:'#ffd84a', t:1.2, tam:26 });
+}
+function desenharBarril(b) {
+  const p = proj(b.x, b.y, b.z), g = proj(b.x, 0, b.z), s = p.s;
+  ctx.save();
+  if (b.est === 'parado' && b.vida < 3 && Math.sin(relogio*18) > 0) ctx.globalAlpha = 0.35;
+  ctx.fillStyle = 'rgba(0,0,0,0.38)'; ctx.beginPath();
+  const sombra = b.est === 'caindo' ? limitar(1 - b.y/600, 0.2, 1) : 1;
+  ctx.ellipse(g.x, g.y, 38*s*sombra, 9*s*sombra, 0, 0, Math.PI*2); ctx.fill();
+  if (b.est === 'caindo') { ctx.strokeStyle = `rgba(255,70,50,${0.9*sombra})`; ctx.lineWidth = 3*s; ctx.beginPath(); ctx.ellipse(g.x, g.y, 50*s*(1.4 - sombra*0.4), 12*s*(1.4 - sombra*0.4), 0, 0, Math.PI*2); ctx.stroke(); }
+  ctx.translate(p.x, p.y);
+  if (b.est === 'deslizando') ctx.rotate(Math.sin(b.giro)*0.18);
+  const w = 30*s, h = 84*s;
+  if (b.est === 'parado') {                                   // brilho pulsante: dá para golpear
+    ctx.shadowColor = '#ffb020'; ctx.shadowBlur = (16 + 10*Math.sin(relogio*7))*s;
+  } else if (b.est === 'deslizando') { ctx.shadowColor = '#ff5a1a'; ctx.shadowBlur = 26*s; }
+  const gr = ctx.createLinearGradient(-w, 0, w, 0);
+  gr.addColorStop(0, '#7c0e18'); gr.addColorStop(0.35, '#e0303a'); gr.addColorStop(0.65, '#c42430'); gr.addColorStop(1, '#6c0a14');
+  ctx.fillStyle = gr; ctx.strokeStyle = '#1a0507'; ctx.lineWidth = 3*s;
+  ctx.beginPath(); ctx.moveTo(-w*0.86, 0); ctx.quadraticCurveTo(-w*1.12, -h*0.5, -w*0.86, -h); ctx.lineTo(w*0.86, -h);
+  ctx.quadraticCurveTo(w*1.12, -h*0.5, w*0.86, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = '#2b2b38';
+  for (const yy of [0.16, 0.5, 0.84]) { ctx.fillRect(-w*1.05, -h*yy - 4*s, w*2.1, 8*s); }
+  ctx.fillStyle = '#a01822'; ctx.beginPath(); ctx.ellipse(0, -h, w*0.86, 8*s, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#ffd23f'; ctx.font = `900 ${Math.round(26*s)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('✹', 0, -h*0.5); ctx.textBaseline = 'alphabetic';
+  const piscar = 0.5 + 0.5*Math.sin(relogio*(b.est === 'deslizando' ? 40 : 12));
+  ctx.fillStyle = `rgba(255,${150 + Math.round(90*piscar)},40,1)`; ctx.shadowColor = '#ff9a20'; ctx.shadowBlur = 14*s;
+  ctx.beginPath(); ctx.arc(w*0.3, -h - 12*s, (4 + 2*piscar)*s, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+function desenharExplosoes() {
+  for (const e of explosoes) {
+    const p = proj(e.x, 40, 0), k = limitar(e.t/0.75, 0, 1), r = R_BARRIL*p.s*(1 - Math.pow(1 - k, 3));
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 1 - k;
+    const gr = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, Math.max(1, r*0.8));
+    gr.addColorStop(0, 'rgba(255,255,230,1)'); gr.addColorStop(0.3, 'rgba(255,200,60,0.9)'); gr.addColorStop(0.7, 'rgba(255,70,20,0.55)'); gr.addColorStop(1, 'rgba(120,10,0,0)');
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.ellipse(p.x, p.y, r*0.85, r*0.6, 0, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,230,160,0.9)'; ctx.lineWidth = 10*p.s*(1 - k) + 1;
+    ctx.beginPath(); ctx.ellipse(p.x, p.y + 22*p.s, r, r*0.4, 0, 0, Math.PI*2); ctx.stroke();
+    ctx.restore();
+  }
+}
+
+/* ----- baú ninja ----- */
+const BAU_ESPERA = 3*60*1000;
+const bauFalta = () => Math.max(0, (dados.bauProx || 0) - Date.now());
+const fmtTempo = ms => { const s = Math.ceil(ms/1000); return String(Math.floor(s/60)).padStart(2, '0') + ':' + String(s%60).padStart(2, '0'); };
+function atualizarBauBotao() {
+  const b = el('bBau'); if (!b) return;
+  const f = bauFalta();
+  b.classList.toggle('pronto', f <= 0);
+  el('bauSub').textContent = f <= 0 ? 'ABRIR AGORA!' : 'Volta em ' + fmtTempo(f);
+  el('bauBonus').classList.toggle('oculta', !dados.bonusFuria);
+}
+function sortearPremio() {
+  const r = Math.random();
+  return r < 0.45 ? { tipo:'m', v:150 } : r < 0.65 ? { tipo:'m', v:300 } : { tipo:'f' };
+}
+let bauOcupado = false;
+function abrirBau() {
+  if (bauOcupado) return;
+  iniciarAudio();
+  if (bauFalta() > 0) { SOM.metal(); const b = el('bBau'); b.classList.remove('treme'); void b.offsetWidth; b.classList.add('treme'); return; }
+  bauOcupado = true;
+  const prem = sortearPremio();
+  dados.bauProx = Date.now() + BAU_ESPERA;
+  if (prem.tipo === 'm') dados.moedas += prem.v; else dados.bonusFuria = true;
+  salvarDados(); atualizarBauBotao();
+  const modal = el('bauModal'), svg = el('bauSvg'), txt = el('bauPremio'), fechar = el('bauFechar');
+  modal.classList.remove('oculta'); svg.setAttribute('class', 'bauSvg'); txt.className = 'bauPremio'; txt.textContent = ''; fechar.classList.add('oculta');
+  void svg.getBoundingClientRect(); svg.classList.add('treme');
+  SOM.gongo();
+  const cv = el('bauCv'), c = cv.getContext('2d'); cv.width = innerWidth; cv.height = innerHeight;
+  let parts = [], rodando = true;
+  const cx = () => cv.width/2, cy = () => cv.height/2 - 20;
+  const explode = n => { for (let i = 0; i < n; i++) { const a = rand(-Math.PI*0.95, -Math.PI*0.05), v = rand(250, 900); parts.push({ x:cx(), y:cy(), vx:Math.cos(a)*v, vy:Math.sin(a)*v, t:rand(1.0, 2.2), r:rand(2, 6), h:rand(40, 55) }); } };
+  let ant = performance.now();
+  (function anim(ag) {
+    if (!rodando) return;
+    const dt = Math.min(0.04, (ag - ant)/1000); ant = ag;
+    c.clearRect(0, 0, cv.width, cv.height); c.globalCompositeOperation = 'lighter';
+    for (const p of parts) {
+      p.t -= dt; p.vy += 900*dt; p.x += p.vx*dt; p.y += p.vy*dt;
+      c.fillStyle = `hsla(${p.h},100%,${55 + 20*Math.random()}%,${limitar(p.t, 0, 1)})`; c.shadowColor = '#ffd23f'; c.shadowBlur = 12;
+      c.beginPath(); c.arc(p.x, p.y, p.r, 0, Math.PI*2); c.fill();
+    }
+    parts = parts.filter(p => p.t > 0);
+    requestAnimationFrame(anim);
+  })(ant);
+  setTimeout(() => { svg.classList.remove('treme'); svg.classList.add('aberto'); explode(140); SOM.especial(); SOM.parry(); vibrar(150); }, 1000);
+  setTimeout(() => { explode(90); for (let i = 0; i < 4; i++) setTimeout(SOM.moeda, i*90); }, 1350);
+  setTimeout(() => {
+    txt.textContent = prem.tipo === 'm' ? `+${prem.v} MOEDAS!` : 'FÚRIA CHEIA na próxima partida!';
+    txt.classList.add('mostra', prem.tipo === 'm' ? 'ouro' : 'furia');
+    fechar.classList.remove('oculta'); fechar.focus({ preventScroll:true });
+    el('saldoMenu').textContent = `Moedas: ${dados.moedas}`; atualizarBauBotao();
+  }, 1700);
+  fechar.onclick = () => { rodando = false; modal.classList.add('oculta'); bauOcupado = false; SOM.moeda(); soltarFoco(); };
+}
+el('bBau').addEventListener('click', abrirBau);
+setInterval(atualizarBauBotao, 500); atualizarBauBotao();
+
+function aplicarBonusFuria() {
+  if (!dados.bonusFuria) return;
+  dados.bonusFuria = false; salvarDados(); atualizarBauBotao();
+  furia = 100;
+  pushTexto({ x:jogador.x, y:215, txt:'BÔNUS DO BAÚ: FÚRIA CHEIA!', cor:'#ffd84a', t:2.2, tam:26 });
+  SOM.parry();
 }
 
 try { const nn = localStorage.getItem('sombraDojoNick'); if (nn) el('netNome').value = limpaNome(nn); } catch (e) {}
