@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<link rel="icon" type="image/png" href="Favicon.png">
+<link rel="icon" type="image/png" href="Favicon.png"
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Stickman: Sombra do Dojo</title>
@@ -68,6 +68,14 @@
   .bauPremio.mostra { opacity:1; transform:scale(1); transition:all .35s cubic-bezier(.2,1.5,.4,1); }
   .bauPremio.ouro { color:#ffd84a; text-shadow:0 0 18px #ffb020, 0 3px 0 #000; } .bauPremio.furia { color:#ff6a4a; text-shadow:0 0 18px #ff2a1a, 0 3px 0 #000; }
   #bauFechar { font-weight:900; letter-spacing:2px; font-size:19px; padding:12px 34px; border:0; border-radius:10px; background:#ffd23f; color:#2a1306; }
+  .mundos { display:flex; gap:6px; justify-content:center; flex-wrap:wrap; margin-bottom:4px; }
+  .mundos .chip { border:2px solid var(--c); background:#1c120acc; color:#fff; border-radius:16px; padding:3px 10px; font-weight:800; font-size:13px; }
+  .mundos .chip.sel { background:var(--c); color:#1a0f08; } .mundos .chip:disabled { opacity:.35; border-color:#6b5538; }
+  .gradeFases { display:flex; gap:5px; overflow-x:auto; padding:4px 2px 8px; scrollbar-width:thin; }
+  .gradeFases .cel { flex:0 0 auto; min-width:40px; padding:5px 7px; border:2px solid #6b5538; background:#1c120acc; color:#efe0bd; border-radius:7px; font-weight:800; font-size:13px; }
+  .gradeFases .cel.feita { border-color:#e0b24a; } .gradeFases .cel.bossm { color:#ffd84a; } .gradeFases .cel.bosss { color:#ff8a6a; border-color:#ff8a6a; }
+  .gradeFases .cel.sel { background:#fff; color:#1a0f08; } .gradeFases .cel:disabled { opacity:.35; }
+  .no.bossm .num { box-shadow:0 0 0 3px #ffd84a88; } .no.bosss .num { box-shadow:0 0 0 4px #ff6a4acc, 0 0 16px #ff6a4a; }
   .link { background:none; border:0; color:#cfd3f5; font-size:14px; text-decoration:underline; }
   #saldoMenu, #saldoLoja { color:#ffd84a; font-weight:800; font-size:17px; }
   @media (max-width:760px) { #telaMenu { align-items:center; justify-content:safe flex-end; padding:16px; } #telaMenu h1, .menu { text-align:center; } }
@@ -280,6 +288,8 @@
 <div id="telaMapa" class="oculta">
   <div class="pergaminho">
     <h2>Mapa da Jornada</h2>
+    <div id="mundos" class="mundos"></div>
+    <div id="gradeFases" class="gradeFases"></div>
     <div class="capNav"><button class="secundario" id="mapAnt">◀</button><span id="mapTit"></span><button class="secundario" id="mapProx">▶</button></div>
     <div class="mapa" id="mapaArea">
       <svg viewBox="0 0 100 56" preserveAspectRatio="none" aria-hidden="true">
@@ -310,7 +320,7 @@
   <div class="caixa">
     <h2>Loja de Melhorias</h2>
     <div id="saldoLoja"></div>
-    <div class="abas" role="tablist"><button role="tab" id="abaAtributos">ATRIBUTOS</button><button role="tab" id="abaArmas">ARMAS &amp; PODERES</button><button role="tab" id="abaEstilo">ESTILO</button></div>
+    <div class="abas" role="tablist"><button role="tab" id="abaAtributos">ATRIBUTOS</button><button role="tab" id="abaArmas">ARMAS &amp; PODERES</button><button role="tab" id="abaEstilo">ESTILO</button><button role="tab" id="abaTalismas">TALISMÃS</button></div>
     <div id="itensLoja" style="display:flex;flex-direction:column;gap:10px"></div>
     <button class="secundario" data-fechar>FECHAR</button>
   </div>
@@ -417,7 +427,7 @@ const MELHORIAS = {
   furia:    { nome:'Mestre da Fúria', desc:'A barra de especial enche muito mais rápido: +20% por nível.' },
   ganancia: { nome:'Ganância Ninja',  desc:'Os inimigos derrubam mais moedas: +20% por nível.' }
 };
-const PRECOS = [60, 120, 200, 300, 430, 590, 780, 1000, 1280, 1600];
+const PRECOS = [60, 120, 200, 300, 430, 590, 780, 1000, 1280, 1600, 2000, 2500, 3100, 3800, 4600, 5600, 6800, 8200, 10000, 12500];
 const ARSENAL = {
   padrao:  { nome:'Katana do Dojo',        preco:0,   desc:'Alterna soco, chute voador e corte de espada.' },
   bastao:  { nome:'Bastão Longo',          preco:300, desc:'Alcance 50% maior e acerta todos os inimigos na mesma linha.' },
@@ -445,9 +455,22 @@ let abates = 0, proximoShogun = ABATES_SHOGUN, climaAtual = 0, climaVisual = 0, 
 let tirosNinja = [], gotas = [], brasas = [], tempoRelampago = 3, relampago = null;
 const temShogun = () => inimigos.some(e => e.shogun && vivo(e));
 const ARSENAL_CHAVES = { padrao:1, bastao:1, dupla:1, shuriken:1, bomba:1, clone:1, fogo:1, eletrica:1, sombria:1, dourada:1, kasa:1, oni:1 };
+const TAL_ORDEM = ['cura', 'moedas', 'raio', 'furia', 'gelo', 'trovao', 'cristal', 'chama', 'vento', 'eclipse'];
+const TALISMAS = {
+  cura:    { nome:'Talismã da Cura',          desc:'A cada 20 eliminações, recupera 1 coração.' },
+  moedas:  { nome:'Talismã das Moedas 2x',    desc:'Todas as moedas que os inimigos derrubam valem o dobro.' },
+  raio:    { nome:'Talismã do Raio Extra',    desc:'Fogo, Raio e Escudo recarregam 50% mais rápido.' },
+  furia:   { nome:'Talismã da Fúria',         desc:'A barra de fúria enche 50% mais rápido.' },
+  gelo:    { nome:'Talismã do Gelo',          desc:'O combo demora bem mais para acabar.' },
+  trovao:  { nome:'Talismã do Trovão',        desc:'A cada 25 segundos, bloqueia o próximo golpe que você receberia.' },
+  cristal: { nome:'Talismã de Cristal',       desc:'Pontuação 1,5x em todas as eliminações.' },
+  chama:   { nome:'Talismã da Chama',         desc:'Você começa cada fase com a fúria em 50%.' },
+  vento:   { nome:'Talismã do Vento',         desc:'Seus avanços (dash) ficam 20% mais rápidos.' },
+  eclipse: { nome:'Talismã do Eclipse',       desc:'Seus golpes causam 50% mais dano.' }
+};
 function lerDados() {
   const d = { moedas:0, arma:'padrao', armas:{ padrao:true }, equip:{ bomba:false, clone:false }, estilo:{ aura:null, acessorio:null },
-              melhorias:{ espada:0, dash:0, furia:0, ganancia:0 }, opcoes:{ tremor:true, som:true, faixa:'vermelha' }, bauProx:0, bonusFuria:false };
+              melhorias:{ espada:0, dash:0, furia:0, ganancia:0 }, opcoes:{ tremor:true, som:true, faixa:'vermelha' }, bauProx:0, bonusFuria:false, talismas:{}, talisma:null };
   try {
     const g = JSON.parse(localStorage.getItem('sombraDojoNotebook'));
     if (g) {
@@ -455,6 +478,8 @@ function lerDados() {
       for (const k in d.melhorias) d.melhorias[k] = Math.max(0, Math.min(PRECOS.length, Math.floor(Number(g.melhorias && g.melhorias[k]) || 0)));
       Object.assign(d.opcoes, g.opcoes);
       d.bauProx = Math.min(Math.max(0, Number(g.bauProx) || 0), Date.now() + 180000); d.bonusFuria = !!g.bonusFuria;
+      for (const k of TAL_ORDEM) if (g.talismas && g.talismas[k]) d.talismas[k] = true;
+      if (TALISMAS[g.talisma] && d.talismas[g.talisma]) d.talisma = g.talisma;
       for (const k in ARSENAL_CHAVES) if (g.armas && g.armas[k]) d.armas[k] = true;
       if (d.armas[g.arma] && ['padrao','bastao','dupla','shuriken'].includes(g.arma)) d.arma = g.arma;
       for (const k in d.equip) d.equip[k] = !!(g.equip && g.equip[k] && d.armas[k]);
@@ -469,10 +494,13 @@ function lerDados() {
 const dados = lerDados();
 function salvarDados() { try { localStorage.setItem('sombraDojoNotebook', JSON.stringify(dados)); } catch (e) {} }
 const nv = k => dados.melhorias[k];
+const nvDash = () => Math.min(10, dados.melhorias.dash);
+const talAtivo = id => dados.talisma === id && !!dados.talismas[id];
+let tempoTrovao = 0;
 const tipoDoProximo = () => ['soco','chute','espada'][jogador.golpe % 3];
 const alcanceGolpe = tipo => dados.arma === 'bastao' ? ALCANCE*1.5
   : ALCANCE + (tipo === 'espada' || dados.arma === 'dupla' ? 14*nv('espada') : 0);
-function ganharFuria(v) { if (despertar > 0) return; furia = Math.min(100, furia + v*(1 + 0.2*nv('furia'))); }
+function ganharFuria(v) { if (despertar > 0) return; furia = Math.min(100, furia + v*(1 + 0.2*nv('furia'))*(talAtivo('furia') ? 1.5 : 1)); }
 let moedas = [], moedasFase = 0, painel = null, tIntro = 0, veu = 0, petalas = [];
 let projeteis = [], destrocos = [], ondasFogo = [], raios = [], recargas = [0,0,0];
 
@@ -906,7 +934,7 @@ function nascer() {
   if (tipo === 'rapido') arma = onda === 2 || Math.random() < 0.55 ? 'shuriken' : 'adagas';
   inimigos.push({
     arma, angArma:-1,
-    tipo, x, y:220, z:rand(-60, 170), dir:-lado, hp:t.hp, estado:'andando', t:0, fase:rand(0,6),
+    tipo, x, y:220, z:rand(-60, 170), dir:-lado, hp:t.hp + hpExtra(), estado:'andando', t:0, fase:rand(0,6),
     vel: t.vel * (1 + dificuldade(onda)) * rand(0.9, 1.1),
     pose: copiarPose(POSES.guarda), giro:0, guinada:0, vx:0, vy:0, vz:0, vg:0, vgy:0, flash:0
   });
@@ -1040,7 +1068,7 @@ function resolverGolpe() {
   if (despertar > 0) { pushOndaEnergia({ x:j.x + j.dir*40, dir:j.dir, percorrido:0, atingidos:new Set() }); SOM.corte(); }
   pushCorte({ x:j.x + j.dir*40, y:j.tipoGolpe === 'chute' ? 55 : 80, dir:j.dir, t:0.26, h:Math.floor(rand(0, 360)) });
   if (dados.arma === 'dupla') pushCorte({ x:j.x + j.dir*55, y:100, dir:j.dir, t:0.26, h:Math.floor(rand(0, 360)) });
-  if (e && e.barril) { j.acao = 'golpe'; j.t = 0.13*(1 - 0.05*nv('dash')); j.invencivel = Math.max(j.invencivel, 0.16); golpeBarril(e, j.dir); return; }
+  if (e && e.barril) { j.acao = 'golpe'; j.t = 0.13*(1 - 0.05*nvDash()); j.invencivel = Math.max(j.invencivel, 0.16); golpeBarril(e, j.dir); return; }
   if (!e || (e.tipo ? !vivo(e) : e.morto)) {
     if (j.lancou || despertar > 0) { j.acao = 'golpe'; j.t = 0.1; return; }
     const sg = inimigos.find(o => o.shogun && vivo(o) && o.estado === 'preparo');
@@ -1049,13 +1077,13 @@ function resolverGolpe() {
       pushTexto({ x:j.x, y:170, txt:'ESQUIVA!', cor:'#9fe8ff', t:0.6, tam:20 });
       return;
     }
-    j.acao = 'erro'; j.t = 0.55 - 0.04*nv('dash'); j.buffer = 0;
+    j.acao = 'erro'; j.t = 0.55 - 0.04*nvDash(); j.buffer = 0;
     combo = 0;
     pushTexto({ x:j.x, y:160, txt:'ERROU!', cor:'#ff8d8d', t:0.7, tam:22 });
     SOM.vento();
     return;
   }
-  j.acao = 'golpe'; j.t = 0.13 * (1 - 0.05*nv('dash'));
+  j.acao = 'golpe'; j.t = 0.13 * (1 - 0.05*nvDash());
   j.invencivel = Math.max(j.invencivel, 0.16);
   if (!e.tipo) { rebater(e, j.dir); return; }
   const alvoX = e.x;
@@ -1086,7 +1114,7 @@ function rebater(s, dir) {
 
 function soltarMoedas(e, n, valor) {
   for (let i = 0; i < n; i++) {
-    moedas.push({ x:limitar(e.x, -ARENA, ARENA), y:e.y + 70, z:0, vx:rand(-170, 170), vy:rand(220, 480), t:0, valor:Math.max(1, Math.round(valor*(1 + 0.2*nv('ganancia')))), giro:rand(0, 6) });
+    moedas.push({ x:limitar(e.x, -ARENA, ARENA), y:e.y + 70, z:0, vx:rand(-170, 170), vy:rand(220, 480), t:0, valor:Math.max(1, Math.round(valor*(1 + 0.2*nv('ganancia'))*(talAtivo('moedas') ? 2 : 1))), giro:rand(0, 6) });
   }
 }
 function coletar(m) { dados.moedas += m.valor; moedasFase += m.valor; m.pega = true; if (moedaAcum === 0) moedaT = 0.4; moedaAcum += m.valor; }
@@ -1127,11 +1155,11 @@ function acertar(e, dir, fonte) {
   if (e.shogun) { golpeNoShogun(e, dir, fonte); return; }
   const comLamina = fonte === 'golpe' && jogador.tipoGolpe === 'espada';
   const dupla = fonte === 'golpe' && dados.arma === 'dupla';
-  const dano = e.chefe ? ({ especial:4, fogo:2, raio:2, rebate:2, parry:4, onda:2 }[fonte] || (dupla ? 2 : 1) + (comLamina ? 0.15*nv('espada') : 0))
+  const dano = (talAtivo('eclipse') ? 1.5 : 1) * (e.chefe ? ({ especial:4, fogo:2, raio:2, rebate:2, parry:4, onda:2 }[fonte] || (dupla ? 2 : 1) + (comLamina ? 0.15*nv('espada') : 0))
              : fonte === 'parry' ? 99 : dupla ? 2
-             : fonte === 'especial' ? 9 : fonte === 'fogo' || fonte === 'onda' || (comLamina && nv('espada') >= 5) ? 2 : 1;
+             : fonte === 'especial' ? 9 : fonte === 'fogo' || fonte === 'onda' || (comLamina && nv('espada') >= 5) ? 2 : 1);
   const daFuria = ['golpe','rebate','corte','tiro','parry'].includes(fonte);
-  const tinhaEscudo = e.tipo === 'blindado' && e.hp === 2;
+  const tinhaEscudo = e.tipo === 'blindado' && e.hp === 2 + hpExtra();
   e.hp -= dano;
   e.flash = 0.12;
   const ix = e.x - dir*8, iy = e.y + (jogador.tipoGolpe === 'chute' ? 72 : 92);
@@ -1148,16 +1176,17 @@ function acertar(e, dir, fonte) {
   if (e.chefe) { golpeNoChefe(e, dir, fonte, mult); return; }
   if (e.hp > 0) {                                  // blindado: quebra a armadura
     e.estado = 'atordoado'; e.t = 0.55; e.vx = dir*420;
-    pushTexto({ x:e.x, y:165, txt:'ARMADURA!', cor:'#ffd84a', t:0.8, tam:20 });
+    pushTexto({ x:e.x, y:165, txt:e.tipo === 'blindado' ? 'ARMADURA!' : 'RESISTIU!', cor:'#ffd84a', t:0.8, tam:20 });
     if (daFuria) ganharFuria(5);
     pontos += Math.round(50*mult);
     SOM.metal();
     return;
   }
-  const ganho = Math.round(TIPOS[e.tipo].pontos * mult);
+  const ganho = Math.round(TIPOS[e.tipo].pontos * mult * (talAtivo('cristal') ? 1.5 : 1));
   pontos += ganho;
   if (daFuria) ganharFuria((8 + Math.min(6, combo*0.4)) * (fonte === 'parry' ? 2 : 1));
   abates++;
+  if (talAtivo('cura') && abates % 20 === 0 && jogador.vida < VIDA_MAX) { jogador.vida++; pushTexto({ x:jogador.x, y:230, txt:'+1 CORAÇÃO', cor:'#ff7a8a', t:1.2, tam:26 }); }
   pushTexto({ x:e.x, y:155, txt:'+'+ganho, cor:'#fff', t:0.8, tam:20 });
   soltarMoedas(e, { comum:1, rapido:2, blindado:3 }[e.tipo], 3);
   e.estado = 'morto'; e.t = 0;
@@ -1236,34 +1265,81 @@ function atualizarTiros(dt) {
 }
 
 /* ===================== MODO HISTÓRIA ===================== */
-const REGIOES = [
-  { nome:'Telhado do Dojo',     total:25, mix:[.70,.20,.10], chefe:'Mestre Traidor',        rec:100,  onda:6,  clima:0, cor:'#c8242f', kanji:'裏',
-    fala:'Você chegou longe, discípulo... mas o dojo agora é MEU. Venha buscar a sua honra!' },
-  { nome:'Floresta de Bambu',   total:35, mix:[.30,.60,.10], chefe:'Assassino das Folhas',  rec:200,  onda:20, clima:0, cor:'#2fa05f', kanji:'葉',
-    fala:'Ninguém me vê entre as folhas... nem você. Pisque, e será o seu último piscar.' },
-  { nome:'Ponte da Tempestade', total:45, mix:[.35,.20,.45], chefe:'General do Trovão',     rec:350,  onda:38, clima:1, cor:'#4f8cff', kanji:'雷',
-    fala:'Sinta a fúria do céu! Cada golpe meu parte pontes... e ossos!' },
-  { nome:'Templo em Chamas',    total:55, mix:[.34,.33,.33], chefe:'Monge Demônio',         rec:500,  onda:56, clima:3, cor:'#ff7a1f', kanji:'炎',
-    fala:'As chamas purificam tudo. Rebata o meu fogo, se tiver coragem!' },
-  { nome:'Lua de Sangue',       total:70, mix:[.30,.35,.35], chefe:'Imperador Sombrio',     rec:1000, onda:80, clima:2, cor:'#e0262f', kanji:'帝',
-    fala:'Eu sou a noite que devora a lua. Sua jornada termina aqui, ninja!' }
+/* ===================== 10 MUNDOS · 300 FASES ===================== */
+const MUNDOS = [
+  { nome:'Vila das Cerejeiras', cor:'#ff7a9a', kanji:'桜', clima:4, mix:[.70,.20,.10], tipo:'samurai', chuva:false, brasas:0,
+    desc:'Pôr do sol laranja e rosa, com pétalas de cerejeira caindo.',
+    lug:['Entrada','Caminho','Ponte','Mercado','Escadaria','Pátio'], comp:['da Vila','dos Lampiões','das Pétalas','do Velho Sábio','da Carpa Dourada'],
+    mini:['Guardião do Portal','Capitão da Guarda','Mestre das Lâminas','Samurai Errante','Sentinela do Santuário'],
+    chefe:'Shogun das Pétalas Negras', fala:'Estas cerejeiras florescem com o sangue de quem me desafiou. Você será a próxima flor!' },
+  { nome:'Floresta de Bambu', cor:'#2fa05f', kanji:'葉', clima:5, mix:[.30,.60,.10], tipo:'samurai', chuva:false, brasas:0,
+    desc:'Bambus altos, verde escuro e neblina densa.',
+    lug:['Trilha','Clareira','Ponte de Corda','Cabana','Mirante','Fonte'], comp:['do Bambuzal','das Folhas Mudas','do Sussurro','do Velho Corvo','da Névoa Verde'],
+    mini:['Assassino das Folhas','Sombra do Bambuzal','Arqueiro Silencioso','Lâmina de Jade','Caçador de Névoa'],
+    chefe:'Kagemaru, a Sombra Verde', fala:'Ninguém me vê entre as folhas... nem você. Pisque, e será o seu último piscar.' },
+  { nome:'Pântano Sombrio', cor:'#8e6fe0', kanji:'沼', clima:6, mix:[.50,.20,.30], tipo:'mago', chuva:false, brasas:0,
+    desc:'Céu roxo-esverdeado, lodo e vaga-lumes.',
+    lug:['Brejo','Passarela','Ilha','Cabana Podre','Charco','Raiz Torta'], comp:['dos Vaga-lumes','do Lodo Roxo','das Almas Perdidas','da Bruxa Cega','do Sapo Gigante'],
+    mini:['Bruxa do Brejo','Guardião do Lodo','Caçador de Almas','Sapo Ancestral','Feiticeiro Afogado'],
+    chefe:'Ukigumo, Rainha do Lodo', fala:'O pântano devora tudo, pequeno ninja. Até a sua luz vai se apagar aqui.' },
+  { nome:'Deserto Escaldante', cor:'#e0a020', kanji:'砂', clima:7, mix:[.35,.45,.20], tipo:'samurai', chuva:false, brasas:0,
+    desc:'Dunas douradas e uma tempestade de areia sem fim.',
+    lug:['Duna','Oásis','Ruína','Bazar','Cânion','Pirâmide'], comp:['do Sol Cruel','dos Escorpiões','das Areias Vivas','da Miragem','do Faraó Esquecido'],
+    mini:['Escorpião de Aço','Nômade das Dunas','Mercador Traiçoeiro','Guardião da Pirâmide','Ladrão de Miragens'],
+    chefe:'Faraó Sol-de-Sangue', fala:'Há mil anos o deserto engole reis. Você vai fazer companhia a eles!' },
+  { nome:'Montanha Glacial', cor:'#6fd0ff', kanji:'氷', clima:8, mix:[.30,.20,.50], tipo:'trovao', chuva:false, brasas:0,
+    desc:'Neve caindo e uma aurora boreal verde e azul no céu.',
+    lug:['Pico','Desfiladeiro','Caverna de Gelo','Ponte Congelada','Vila Soterrada','Mirante'], comp:['da Aurora','do Vento Branco','dos Cristais de Neve','do Yeti Ancião','do Silêncio'],
+    mini:['Yeti Ancião','Monge do Gelo','Lobo Branco','Arqueira da Geada','Guardião do Desfiladeiro'],
+    chefe:'Yukionna, a Imperatriz Gélida', fala:'O frio é o meu reino. Seu coração vai congelar antes do primeiro golpe!' },
+  { nome:'Templo dos Trovões', cor:'#4f8cff', kanji:'雷', clima:9, mix:[.30,.30,.40], tipo:'trovao', chuva:true, brasas:0,
+    desc:'Chuva forte e raios que iluminam a tela inteira.',
+    lug:['Pátio','Escadaria','Altar','Torre','Corredor','Sino'], comp:['da Tempestade','dos Mil Raios','do Tambor Divino','do Dragão Azul','da Chuva Eterna'],
+    mini:['General do Trovão','Monge Tambor','Cavaleiro Relâmpago','Sacerdote da Chuva','Dragão Menor'],
+    chefe:'Raijin, o Deus do Trovão', fala:'Sinta a fúria do céu! Cada golpe meu parte pontes... e ossos!' },
+  { nome:'Caverna de Cristal', cor:'#35e0ff', kanji:'晶', clima:10, mix:[.25,.40,.35], tipo:'mago', chuva:false, brasas:0,
+    desc:'Escuridão cortada por cristais ciano brilhantes.',
+    lug:['Galeria','Salão','Túnel','Lago','Mina','Abismo'], comp:['de Ciano','dos Ecos','das Estalactites','do Coração de Cristal','da Luz Fria'],
+    mini:['Golem de Cristal','Minerador Corrompido','Aranha Prismática','Vigia dos Ecos','Cavaleiro de Quartzo'],
+    chefe:'Rei Geodo, Coração de Cristal', fala:'Cada cristal aqui guarda uma alma. A sua vai brilhar muito bem na minha coroa!' },
+  { nome:'Cratera do Vulcão', cor:'#ff6a1f', kanji:'炎', clima:11, mix:[.30,.30,.40], tipo:'mago', chuva:false, brasas:1,
+    desc:'Lava brilhante lá embaixo e brasas subindo.',
+    lug:['Borda','Rio de Lava','Forja','Passagem','Câmara','Ponte de Obsidiana'], comp:['da Cratera','das Brasas','do Ferreiro Maldito','do Dragão de Magma','das Cinzas'],
+    mini:['Ferreiro Maldito','Salamandra Rubra','Gigante de Magma','Monge das Cinzas','Demônio da Forja'],
+    chefe:'Ifrit, o Senhor da Cratera', fala:'As chamas purificam tudo. Rebata o meu fogo, se tiver coragem!' },
+  { nome:'Santuário das Nuvens', cor:'#59b4ff', kanji:'雲', clima:12, mix:[.20,.55,.25], tipo:'trovao', chuva:false, brasas:0,
+    desc:'Céu azul-celeste claro e nuvens passando.',
+    lug:['Plataforma','Jardim Flutuante','Ponte de Vento','Torre','Escada','Terraço'], comp:['do Céu Aberto','das Garças','do Arco-Íris','do Mestre do Vento','dos Mil Degraus'],
+    mini:['Garça Guardiã','Monge do Vento','Valquíria Celeste','Mestre dos Ventos','Arauto das Nuvens'],
+    chefe:'Tenryu, o Dragão do Firmamento', fala:'Daqui de cima o mundo é pequeno. E você, menor ainda!' },
+  { nome:'Trono do Eclipse Final', cor:'#e0262f', kanji:'蝕', clima:13, mix:[.25,.35,.40], tipo:'imperador', chuva:false, brasas:0,
+    desc:'Uma Lua de Sangue gigante e energia escura por toda parte.',
+    lug:['Degrau','Salão','Corredor','Altar','Ponte','Abismo'], comp:['da Lua Negra','das Sombras Vivas','do Último Suspiro','do Rei Sem Rosto','da Eternidade'],
+    mini:['Cavaleiro Eclipsado','Arauto das Trevas','Carrasco da Lua','Sombra Primordial','Guardião do Trono'],
+    chefe:'Imperador Eclipse, Devorador de Luas', fala:'Eu sou a noite que devora a lua. Sua jornada termina aqui, ninja!' }
 ];
+const FALAS_MINI = ['Ninguém passa por aqui sem me vencer, ninja!', 'Seus truques acabam aqui. Mostre o que você sabe fazer!', 'Eu guardo este caminho há cem anos. Não será você a me tirar dele.', 'Sinto a sua pressa... mas o próximo passo custa caro.', 'Você chegou longe, mas eu sou o fim da estrada!'];
 const TOTAL_HIST = 300;
-function regiaoDe(n) {                           // fase 1 a 300: o tema repete de 5 em 5 e a dificuldade sobe a cada volta
-  const B = REGIOES[(n-1) % 5], c = Math.floor((n-1) / 5);
-  return Object.assign({}, B, { n, tema:(n-1) % 5 + 1, ciclo:c,
-    total:Math.min(150, B.total + c*4), onda:Math.min(TOTAL_FASES, B.onda + c),
-    rec:n <= 5 ? B.rec : Math.round(B.rec*(1 + c*0.2)), chefe:c ? `${B.chefe} Nv.${c+1}` : B.chefe,
-    hpMult:Math.min(4, 1 + c*0.06) });
+const _cacheR = [];
+function regiaoDe(n) {
+  n = limitar(Math.floor(n) || 1, 1, TOTAL_HIST);
+  if (_cacheR[n]) return _cacheR[n];
+  const w = Math.floor((n-1)/30), i = (n-1) % 30, M = MUNDOS[w];
+  const boss = i === 29 ? 'super' : (i + 1) % 5 === 0 ? 'mini' : 'nenhum';
+  const k = Math.floor(i/5);
+  const mini = boss === 'mini' ? M.mini[k] : '';
+  const nome = boss === 'super' ? `Chefe do Mundo: ${M.chefe}` : boss === 'mini' ? `Desafio: ${mini}` : `${M.lug[i % 6]} ${M.comp[Math.floor(i/6)]}`;
+  const base = Math.round(40*(1 + n*0.14));
+  const onda = Math.min(TOTAL_FASES - 1, 3 + Math.round(n*0.32));
+  return _cacheR[n] = { n, mundo:w + 1, idx:i + 1, nome, boss, tema:w + 1, mundoNome:M.nome, cor:M.cor, kanji:M.kanji, clima:M.clima, mix:M.mix, chuva:M.chuva, brasas:M.brasas,
+    chefe:boss === 'super' ? M.chefe : mini, fala:boss === 'super' ? M.fala : FALAS_MINI[k % 5], tipoSuper:M.tipo,
+    total:Math.min(110, Math.round(12 + n*0.3)), onda:onda % 10 === 0 ? onda + 1 : onda,
+    rec:boss === 'super' ? base*12 : boss === 'mini' ? base*3 : base, hpInim:1 + Math.floor((n-1)/100),
+    desc:M.desc };
 }
+const hpExtra = () => modo === 'historia' && historia ? Math.floor((historia.n - 1)/100) : 0;
+
 const MAPA_POS = [[6,72],[15.8,34],[25.6,66],[35.3,28],[45.1,70],[54.9,32],[64.7,64],[74.4,26],[84.2,68],[94,36]];   // % do mapa: esquerda, topo
-const DESCRICAO_FASE = [
-  'Cenário noturno clássico, sobre o telhado do templo.',
-  'Bambus altos e névoa. Muitos ninjas rápidos.',
-  'Chuva forte e raios. Muitos inimigos blindados.',
-  'Céu em chamas e brasas subindo. Inimigos mistos.',
-  'Céu vermelho e lua gigante. A batalha final.'
-];
 let modo = 'infinito', historia = null, mapaSel = 1, capMapa = 0;
 let net = { ativo:false, papel:'', modoNet:'coop', emJogo:false, sala:null, unsub:[], roster:[], jog:[], parts:[], mid:0, seq:0, nid:0, fx:[], eu:'', nome:'Ninja', codigo:'', viuHost:false, mapaE:new Map() };
 let amigos = [], duelo = null;
@@ -1282,7 +1358,7 @@ function lerHistoria() {
 const hist = lerHistoria();
 function salvarHistoria() { try { localStorage.setItem('sombraDojoHistoria', JSON.stringify(hist)); } catch (e) {} }
 const congeladoHist = () => modo === 'historia' && !!historia && (historia.fase === 'entrada' || historia.fase === 'dialogo');
-const regiaoAtiva = () => modo === 'historia' && historia && ['jogando','pausa','fim','vitoria'].includes(estado) ? (historia.n - 1) % 5 + 1 : 0;
+const regiaoAtiva = () => modo === 'historia' && historia && ['jogando','pausa','fim','vitoria'].includes(estado) ? Math.floor((historia.n - 1)/30) + 1 : 0;
 
 function comecarHistoria(n) {
   netPreparaParts();
@@ -1304,21 +1380,21 @@ function comecarHistoria(n) {
 }
 
 function criarBossHistoria(n) {
-  const R = regiaoDe(n), t = R.tema, lado = jogador.x > 0 ? -1 : 1;
-  if (t <= 2) {                                        // chefes corpo a corpo com rajada de shurikens
-    criarChefe(t === 1 ? 2 : 4);
+  const R = regiaoDe(n), lado = jogador.x > 0 ? -1 : 1, coop = netCoop() ? 1 + 0.5*(listaJog().length-1) : 1;
+  if (R.boss === 'mini') {                              // mini-chefe: corpo a corpo, com rajada de shurikens
+    criarChefe(R.mundo);
     const e = inimigos[inimigos.length - 1];
-    e.historia = true; e.nome = R.chefe; e.hp = e.hpMax = Math.round((t === 1 ? 42 : 56)*R.hpMult*(netCoop() ? 1 + 0.5*(listaJog().length-1) : 1));
-    TIPOS.chefe.cor = t === 1 ? '#b02a37' : '#2f9d55';
-    e.teleporta = t === 2; e.recargaTP = 3;
+    e.historia = true; e.nome = R.chefe; e.hp = e.hpMax = Math.round((12 + n*0.35)*coop);
+    TIPOS.chefe.cor = R.cor;
+    e.teleporta = R.mundo % 2 === 0; e.recargaTP = 3;
     e.x = jogador.x + lado*330; e.dir = -lado; e.y = 320;
     return;
   }
-  const hp = Math.round([0, 0, 70, 64, 110][t-1]*R.hpMult*(netCoop() ? 1 + 0.5*(listaJog().length-1) : 1));
+  const tp = R.tipoSuper, hp = Math.round((70 + n*0.9)*coop);
   inimigos.push({
-    shogun:true, historia:true, tipo:'shogun', vez:Math.min(12, t === 3 ? 3 + R.ciclo : t === 4 ? 4 + R.ciclo : 5 + R.ciclo), nome:R.chefe,
-    mago:t === 4, fogo:t === 4, trovao:t === 3, imperador:t === 5, modo:'pesado', nm:0,
-    arma:t === 4 ? 'cajado' : 'katana', escala:t === 4 ? 1.8 : t === 3 ? 2.3 : 2.4, hp, hpMax:hp,
+    shogun:true, historia:true, tipo:'shogun', vez:Math.min(12, 3 + R.mundo - 1), nome:R.chefe,
+    mago:tp === 'mago', fogo:tp === 'mago', trovao:tp === 'trovao', imperador:tp === 'imperador', modo:'pesado', nm:0,
+    arma:tp === 'mago' ? 'cajado' : 'katana', escala:tp === 'mago' ? 1.8 : tp === 'trovao' ? 2.3 : tp === 'imperador' ? 2.4 : 2.2, hp, hpMax:hp,
     x:jogador.x + lado*360, y:320, z:0, dir:-lado, estado:'andando', t:0, fase:0, espera:0.8, angArma:-1,
     pose:copiarPose(POSES.guarda), giro:0, guinada:0, vx:0, vy:0, vz:0, vg:0, vgy:0, flash:0
   });
@@ -1330,7 +1406,11 @@ function atualizarHistoria(dt, vivos, maxVivos) {
     if (paraNascer > 0) {
       tempoNascer -= dt;
       if (tempoNascer <= 0 && vivos < maxVivos) { nascer(); paraNascer--; tempoNascer = (1.3 - 1.05*dificuldade(onda)) * rand(0.7, 1.3); }
-    } else if (vivos === 0) {                          // acabaram os inimigos: o chefão entra em cena
+    } else if (vivos === 0 && regiaoDe(h.n).boss === 'nenhum') {      // fase comum: acabou, venceu
+      h.fase = 'fim'; h.t = 1.6;
+      for (const p of listaJog()) p.invencivel = Math.max(p.invencivel, 3);
+      pushTexto({ x:jogador.x, y:230, txt:'FASE LIMPA!', cor:'#ffd84a', t:1.4, tam:34 }); SOM.onda();
+    } else if (vivos === 0) {                          // acabaram os inimigos: o chefe entra em cena
       h.fase = 'entrada'; h.t = 2; h.pousou = false;
       for (const p of listaJog()) { p.acao = 'livre'; p.buffer = 0; p.invencivel = Math.max(p.invencivel, 3); }
       criarBossHistoria(h.n); reviverTodos(); SOM.gongo(); tremor = Math.max(tremor, 14);
@@ -1388,13 +1468,20 @@ function encerrarHistoria(venceu) {
     historia.premio = premio; dados.moedas += premio;
     hist.concluidas[n-1] = true; hist.liberada = Math.max(hist.liberada, Math.min(TOTAL_HIST, n + 1));
     if (n === 5 && !dados.armas.dourada) { dados.armas.dourada = true; extra = '<br><b style="color:#ffd84a;font-size:20px">AURA DOURADA DESBLOQUEADA!</b><br><small>Equipe na Loja, aba Estilo.</small>'; }
+    if (R.boss === 'super') {
+      const id = TAL_ORDEM[R.mundo - 1];
+      if (!dados.talismas[id]) {
+        dados.talismas[id] = true; if (!dados.talisma) dados.talisma = id;
+        extra += `<br><b style="color:#9fe8ff;font-size:20px">TALISMÃ CONQUISTADO!</b><br>${TALISMAS[id].nome}<br><small>${TALISMAS[id].desc} Equipe na Loja, aba Talismãs.</small>`;
+      }
+    }
     if (n === TOTAL_HIST) extra += '<br><b style="color:#ffd84a;font-size:20px">VOCÊ É A LENDA DO DOJO!</b>';
     salvarDados(); salvarHistoria();
     extra = `<br><b style="color:#ffd84a">Recompensa: +${premio} moedas</b>${primeira ? '' : ' <small>(repetição: 25%)</small>'}` + extra;
     SOM.onda();
   }
   el('tituloFim').innerHTML = venceu ? (n === TOTAL_HIST ? 'História<span>Concluída!</span>' : `Fase ${n}<span>Concluída!</span>`) : 'Game Over<span>Você caiu</span>';
-  el('resumo').innerHTML = `${R.nome}<br>Pontuação: <b>${pontos}</b><br>Maior combo: <b>${melhorCombo}</b>` + extra +
+  el('resumo').innerHTML = `${R.mundoNome}<br>${R.nome}<br>Pontuação: <b>${pontos}</b><br>Maior combo: <b>${melhorCombo}</b>` + extra +
     `<br><span style="color:#b9bddc">Saldo: ${dados.moedas} moedas</span>`;
   el('bProxima').textContent = venceu ? (n === TOTAL_HIST ? 'VER O MAPA' : 'PRÓXIMA FASE') : 'TENTAR NOVAMENTE';
   mostrarTelas();
@@ -1426,95 +1513,281 @@ function montarMapa() {
     const b = document.createElement('button');
     b.className = 'no' + (feita ? ' feita' : '') + (liberada && !feita ? ' atual' : '') + (n === mapaSel ? ' sel' : '') + (liberada ? '' : ' trancada');
     b.id = 'no' + n; b.style.left = MAPA_POS[i][0] + '%'; b.style.top = MAPA_POS[i][1] + '%'; b.style.setProperty('--c', R.cor);
-    b.innerHTML = `<span class="num">${liberada ? n : '🔒'}</span><span class="rotulo">${R.nome}</span>${feita ? '<span class="selo">✓</span>' : ''}`;
+    if (R.boss !== 'nenhum') b.classList.add(R.boss === 'super' ? 'bosss' : 'bossm');
+    b.innerHTML = `<span class="num">${liberada ? n : '🔒'}</span><span class="rotulo">${R.boss === 'super' ? '👑 ' : R.boss === 'mini' ? '★ ' : ''}${R.nome}</span>${feita ? '<span class="selo">✓</span>' : ''}`;
     b.disabled = !liberada;
     b.addEventListener('click', () => { mapaSel = n; montarMapa(); });
     area.appendChild(b);
   }
-  el('mapTit').textContent = `Capítulo ${capMapa + 1} de 30 · Fases ${base + 1}–${base + 10}`;
+  const wAt = Math.floor(capMapa/3);
+  el('mapTit').textContent = `Mundo ${wAt + 1} · ${MUNDOS[wAt].nome} · Fases ${base + 1}–${base + 10}`;
   el('mapAnt').disabled = capMapa <= 0; el('mapProx').disabled = capMapa >= 29;
+  const cx = el('mundos'); cx.innerHTML = '';
+  MUNDOS.forEach((M, w) => {
+    const b = document.createElement('button'), aberto = w*30 + 1 <= hist.liberada;
+    b.className = 'chip' + (w === wAt ? ' sel' : ''); b.disabled = !aberto; b.title = M.nome; b.style.setProperty('--c', M.cor);
+    b.textContent = aberto ? (w + 1) + ' ' + M.kanji : '🔒';
+    b.addEventListener('click', () => { capMapa = w*3; mapaSel = limitar(hist.liberada, w*30 + 1, w*30 + 30); montarMapa(); });
+    cx.appendChild(b);
+  });
+  const gr = el('gradeFases'); gr.innerHTML = '';
+  for (let n = wAt*30 + 1; n <= wAt*30 + 30; n++) {
+    const RR = regiaoDe(n), b = document.createElement('button'), ok = n <= hist.liberada;
+    b.className = 'cel' + (hist.concluidas[n-1] ? ' feita' : '') + (n === mapaSel ? ' sel' : '') + (RR.boss === 'super' ? ' bosss' : RR.boss === 'mini' ? ' bossm' : '');
+    b.disabled = !ok; b.title = RR.nome; b.textContent = RR.boss === 'super' ? '👑' + n : RR.boss === 'mini' ? '★' + n : n;
+    b.addEventListener('click', () => { mapaSel = n; capMapa = Math.floor((n-1)/10); montarMapa(); });
+    gr.appendChild(b);
+  }
+  const selb = gr.querySelector('.sel'); if (selb) gr.scrollLeft = selb.offsetLeft - gr.clientWidth/2 + selb.offsetWidth/2;
   const R = regiaoDe(mapaSel), feita = hist.concluidas[mapaSel-1];
-  el('infoFase').innerHTML = `<h3>Fase ${mapaSel} - ${R.nome}${R.ciclo ? ' <small>(nível ' + (R.ciclo + 1) + ')</small>' : ''}</h3><p>${DESCRICAO_FASE[R.tema-1]}</p>` +
-    `<p><b>${R.total} inimigos</b> + Chefe <b>${R.chefe}</b></p>` +
+  const tipoTxt = R.boss === 'super' ? `Chefe do Mundo <b>${R.chefe}</b>` : R.boss === 'mini' ? `Mini-chefe <b>${R.chefe}</b>` : 'Sem chefe nesta fase';
+  el('infoFase').innerHTML = `<h3>Fase ${mapaSel} - ${R.nome}</h3><p>${R.mundoNome}: ${R.desc}</p>` +
+    `<p><b>${R.total} inimigos</b> · ${tipoTxt}${R.boss === 'super' ? ' · Talismã: <b>' + TALISMAS[TAL_ORDEM[R.mundo-1]].nome + '</b>' : ''}</p>` +
     `<p>Recompensa: <b style="color:#ffd84a">+${R.rec} moedas</b>${mapaSel === 5 ? ' e a <b style="color:#ffd84a">Aura Dourada</b>' : ''}${feita ? ' <small>(já vencida: repetição paga 25%)</small>' : ''}</p>`;
   el('bComecarFase').textContent = feita ? 'JOGAR DE NOVO' : 'COMEÇAR FASE ' + mapaSel;
   el('bComecarFase').disabled = mapaSel > hist.liberada;
 }
 
 /* ----- cenários das regiões ----- */
+
+/* ----- cenários dos 10 mundos ----- */
+function camadaX(esp, p, f) {
+  const o = camX*p*K, g0 = Math.floor(o/esp), d = o - g0*esp;
+  for (let i = -1; i < W/esp + 2; i++) f(i*esp - d, g0 + i);
+}
 function desenharRegiaoCeu() {
-  const n = regiaoAtiva();
-  if (!n) return;
-  if (n === 2) {
-    ctx.fillStyle = 'rgba(5,52,30,0.62)'; ctx.fillRect(-40, -40, W + 80, H + 80);
-    const camadas = [[0.12, 120, 7, '#0d3a27'], [0.3, 170, 11, '#08281b'], [0.6, 240, 17, '#041710']];
-    camadas.forEach(([par, esp, larg, cor], c) => {
-      const desl = ((camX*par*K) % esp + esp) % esp;
-      ctx.fillStyle = cor; ctx.strokeStyle = cor; ctx.lineWidth = 2;
-      for (let i = -1; i < W/esp + 2; i++) {
-        const x = i*esp - desl + (c*37 % 50) + Math.sin(relogio*0.8 + i + c)*3;
-        ctx.fillRect(x - larg/2, -10, larg, H + 20);
-        ctx.fillStyle = '#0a2a1d';
-        for (let y = 40 + (i*53 % 40); y < H; y += 78) ctx.fillRect(x - larg/2 - 2, y, larg + 4, 3);
-        ctx.fillStyle = cor;
-        for (let k = 0; k < 3; k++) {                  // folhas
-          const y = H*0.12 + k*H*0.1 + (i*29 % 30), d = (k % 2 ? 1 : -1);
-          ctx.beginPath(); ctx.ellipse(x + d*larg*2.2, y, larg*2.4, larg*0.5, d*-0.5, 0, Math.PI*2); ctx.fill();
-        }
+  const w = regiaoAtiva();
+  if (!w) return;
+  const base = HORIZONTE + 110*K;
+  ctx.save();
+  if (w === 1) {                                           // cerejeiras ao pôr do sol
+    const g = ctx.createLinearGradient(0, base - 160*K, 0, base + 40*K);
+    g.addColorStop(0, 'rgba(255,140,120,0)'); g.addColorStop(1, 'rgba(255,120,150,0.35)');
+    ctx.fillStyle = g; ctx.fillRect(0, base - 160*K, W, 200*K);
+    camadaX(250, 0.25, (x, gi) => {
+      const h = (100 + acaso(gi)*70)*K, bx = x + acaso(gi + 9)*90;
+      ctx.fillStyle = '#3a1426'; ctx.fillRect(bx - 5*K, base - h, 10*K, h + 30*K);
+      for (const [dx, dy, r, cor] of [[0, 0, 52, '#d9507e'], [-38, 18, 40, '#f06a96'], [40, 14, 42, '#ff8fb4'], [4, -26, 36, '#ffa9c6']]) {
+        ctx.fillStyle = cor; ctx.beginPath(); ctx.arc(bx + dx*K, base - h + dy*K, r*K, 0, Math.PI*2); ctx.fill();
       }
     });
-  } else if (n === 3) {
-    ctx.fillStyle = 'rgba(4,10,34,0.38)'; ctx.fillRect(-40, -40, W + 80, H + 80);
-  } else if (n === 4) {
-    ctx.fillStyle = 'rgba(130,45,0,0.2)'; ctx.fillRect(-40, -40, W + 80, H + 80);
-    const base = HORIZONTE + 150*K;                    // chamas na linha do horizonte
-    ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    for (let x = -20; x < W + 60; x += 46) {
-      const i = x/46, h = (34 + Math.sin(relogio*7 + i*1.7)*14 + (i*37 % 26))*K;
-      const g = ctx.createLinearGradient(0, base, 0, base - h);
-      g.addColorStop(0, 'rgba(255,150,30,0.85)'); g.addColorStop(1, 'rgba(255,50,10,0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x - 20*K, base);
-      ctx.quadraticCurveTo(x - 6*K, base - h*0.5, x + Math.sin(relogio*5 + i)*8*K, base - h);
-      ctx.quadraticCurveTo(x + 8*K, base - h*0.5, x + 20*K, base); ctx.fill();
+  } else if (w === 2) {                                    // floresta de bambu
+    ctx.fillStyle = 'rgba(5,52,30,0.62)'; ctx.fillRect(-40, -40, W + 80, H + 80);
+    [[0.12, 120, 7, '#0d3a27'], [0.3, 170, 11, '#08281b'], [0.6, 240, 17, '#041710']].forEach(([par, esp, larg, cor], c) => {
+      camadaX(esp, par, (x0, gi) => {
+        const x = x0 + (c*37 % 50) + Math.sin(relogio*0.8 + gi + c)*3;
+        ctx.fillStyle = cor; ctx.fillRect(x - larg/2, -10, larg, H + 20);
+        ctx.fillStyle = '#0a2a1d';
+        for (let y = 40 + ((gi*53 + 400) % 40); y < H; y += 78) ctx.fillRect(x - larg/2 - 2, y, larg + 4, 3);
+        ctx.fillStyle = cor;
+        for (let k = 0; k < 3; k++) {
+          const y = H*0.12 + k*H*0.1 + ((gi*29 + 300) % 30), d = (k % 2 ? 1 : -1);
+          ctx.beginPath(); ctx.ellipse(x + d*larg*2.2, y, larg*2.4, larg*0.5, d*-0.5, 0, Math.PI*2); ctx.fill();
+        }
+      });
+    });
+  } else if (w === 3) {                                    // pântano
+    ctx.fillStyle = 'rgba(30,10,50,0.28)'; ctx.fillRect(-40, -40, W + 80, H + 80);
+    camadaX(300, 0.3, (x, gi) => {
+      const h = (120 + acaso(gi)*90)*K, bx = x + acaso(gi + 4)*100;
+      ctx.strokeStyle = '#090b10'; ctx.lineCap = 'round'; ctx.lineWidth = 9*K;
+      ctx.beginPath(); ctx.moveTo(bx, base + 20*K); ctx.quadraticCurveTo(bx + 16*K, base - h*0.5, bx - 8*K, base - h); ctx.stroke();
+      ctx.lineWidth = 4*K;
+      for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(bx - 4*K, base - h*0.7); ctx.quadraticCurveTo(bx + s*40*K, base - h*0.8, bx + s*70*K, base - h*0.6); ctx.stroke(); }
+      ctx.strokeStyle = 'rgba(70,110,70,0.55)'; ctx.lineWidth = 2*K;
+      for (let k = 0; k < 6; k++) { const mx = bx + (k - 3)*14*K, ml = (20 + acaso(gi + k)*40)*K; ctx.beginPath(); ctx.moveTo(mx, base - h*0.62); ctx.lineTo(mx + Math.sin(relogio + k)*3, base - h*0.62 + ml); ctx.stroke(); }
+    });
+    const g = ctx.createLinearGradient(0, base - 70*K, 0, base + 30*K);
+    g.addColorStop(0, 'rgba(120,170,110,0)'); g.addColorStop(1, 'rgba(120,170,110,0.28)');
+    ctx.fillStyle = g; ctx.fillRect(0, base - 70*K, W, 100*K);
+  } else if (w === 4) {                                    // deserto
+    camadaX(520, 0.1, (x, gi) => {
+      const e = (90 + acaso(gi)*50)*K, bx = x + 200*K;
+      ctx.fillStyle = '#a8661c'; ctx.beginPath(); ctx.moveTo(bx - e, base + 10*K); ctx.lineTo(bx, base - e*0.9); ctx.lineTo(bx + e, base + 10*K); ctx.fill();
+      ctx.fillStyle = '#7a4710'; ctx.beginPath(); ctx.moveTo(bx, base - e*0.9); ctx.lineTo(bx + e, base + 10*K); ctx.lineTo(bx + e*0.2, base + 10*K); ctx.fill();
+    });
+    [['#c98a2c', 0.12, 50], ['#b06f1c', 0.22, 34], ['#8f5612', 0.36, 20]].forEach(([cor, par, alt], k) => {
+      ctx.fillStyle = cor; ctx.beginPath(); ctx.moveTo(-40, H);
+      for (let x = -40; x <= W + 60; x += 30) { const u = x + camX*par*K; ctx.lineTo(x, base + (10 - k*10)*K - (alt + Math.sin(u*0.006 + k*2)*alt*0.6 + Math.sin(u*0.017 + k)*alt*0.2)*K); }
+      ctx.lineTo(W + 60, H); ctx.fill();
+    });
+  } else if (w === 5) {                                    // montanha glacial: aurora
+    ctx.globalCompositeOperation = 'lighter';
+    for (let k = 0; k < 4; k++) {
+      const cor = k % 2 ? '60,200,255' : '80,255,170';
+      const gr = ctx.createLinearGradient(0, H*0.02, 0, H*0.46);
+      gr.addColorStop(0, `rgba(${cor},0)`); gr.addColorStop(0.35, `rgba(${cor},0.5)`); gr.addColorStop(1, `rgba(${cor},0)`);
+      ctx.fillStyle = gr;
+      for (let x = 0; x < W; x += 10) {
+        const y0 = H*0.1 + k*H*0.035 + Math.sin(x*0.004 + relogio*0.5 + k*1.7)*H*0.06, hh = H*(0.16 + 0.07*Math.sin(x*0.011 + relogio*0.9 + k));
+        ctx.globalAlpha = 0.35 + 0.25*Math.sin(x*0.006 - relogio*0.7 + k);
+        ctx.fillRect(x, y0, 10, hh);
+      }
     }
-    ctx.restore();
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    camadaX(380, 0.12, (x, gi) => {
+      const e = (110 + acaso(gi)*80)*K, bx = x + 150*K;
+      ctx.fillStyle = '#16405e'; ctx.beginPath(); ctx.moveTo(bx - e*1.1, base + 20*K); ctx.lineTo(bx, base - e*1.1); ctx.lineTo(bx + e*1.1, base + 20*K); ctx.fill();
+      ctx.fillStyle = '#dff1fb'; ctx.beginPath(); ctx.moveTo(bx - e*0.32, base - e*0.78); ctx.lineTo(bx, base - e*1.1); ctx.lineTo(bx + e*0.32, base - e*0.78); ctx.lineTo(bx + e*0.1, base - e*0.7); ctx.lineTo(bx - e*0.1, base - e*0.8); ctx.fill();
+    });
+  } else if (w === 6) {                                    // templo dos trovões
+    ctx.fillStyle = 'rgba(6,10,30,0.46)'; ctx.fillRect(-40, -40, W + 80, H + 80);
+    ctx.fillStyle = 'rgba(14,20,38,0.85)';
+    for (let i = 0; i < 8; i++) {
+      const x = ((i*W/5 + relogio*(12 + i*3)) % (W + 440)) - 220, y = H*(0.05 + (i % 4)*0.07);
+      ctx.beginPath(); ctx.ellipse(x, y, 190, 42, 0, 0, Math.PI*2); ctx.ellipse(x + 80, y - 26, 110, 40, 0, 0, Math.PI*2); ctx.fill();
+    }
+  } else if (w === 7) {                                    // caverna de cristal
+    ctx.fillStyle = 'rgba(4,3,24,0.5)'; ctx.fillRect(-40, -40, W + 80, H + 80);
+    camadaX(130, 0.2, (x, gi) => {
+      const l = (50 + acaso(gi)*130)*K;
+      ctx.fillStyle = '#0a0830'; ctx.beginPath(); ctx.moveTo(x - 30*K, -10); ctx.lineTo(x + 30*K, -10); ctx.lineTo(x + (acaso(gi + 3) - 0.5)*14*K, l); ctx.fill();
+    });
+    ctx.globalCompositeOperation = 'lighter';
+    camadaX(210, 0.3, (x, gi) => {
+      const n = 2 + Math.floor(acaso(gi)*3);
+      for (let k = 0; k < n; k++) {
+        const h = (50 + acaso(gi*3 + k)*90)*K, bx = x + (k - n/2)*26*K, a = 0.55 + 0.3*Math.sin(relogio*2 + gi + k);
+        const gr = ctx.createLinearGradient(0, base - h, 0, base + 10*K); gr.addColorStop(0, `rgba(200,255,255,${a})`); gr.addColorStop(1, `rgba(20,170,230,${a*0.8})`);
+        ctx.fillStyle = gr; ctx.shadowColor = '#35e0ff'; ctx.shadowBlur = 20*K;
+        ctx.beginPath(); ctx.moveTo(bx - 11*K, base + 10*K); ctx.lineTo(bx - 7*K, base - h*0.8); ctx.lineTo(bx, base - h); ctx.lineTo(bx + 8*K, base - h*0.75); ctx.lineTo(bx + 12*K, base + 10*K); ctx.fill();
+      }
+    });
+    ctx.shadowBlur = 0;
+  } else if (w === 8) {                                    // vulcão
+    const vx = W*0.72 - camX*0.08*K, pico = base - 210*K;
+    ctx.fillStyle = '#1c0603'; ctx.beginPath(); ctx.moveTo(vx - 330*K, base + 30*K); ctx.lineTo(vx - 50*K, pico); ctx.lineTo(vx + 50*K, pico); ctx.lineTo(vx + 330*K, base + 30*K); ctx.fill();
+    ctx.globalCompositeOperation = 'lighter';
+    const gl = ctx.createRadialGradient(vx, pico, 4, vx, pico, 150*K); gl.addColorStop(0, 'rgba(255,200,80,0.95)'); gl.addColorStop(0.4, 'rgba(255,90,20,0.55)'); gl.addColorStop(1, 'rgba(255,60,10,0)');
+    ctx.fillStyle = gl; ctx.beginPath(); ctx.arc(vx, pico, 150*K, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,110,30,0.8)'; ctx.lineWidth = 5*K; ctx.lineCap = 'round';
+    for (const s of [-1, 0, 1]) { ctx.beginPath(); ctx.moveTo(vx + s*14*K, pico + 8*K); ctx.quadraticCurveTo(vx + s*70*K, (pico + base)/2, vx + s*120*K + Math.sin(relogio + s)*4*K, base + 20*K); ctx.stroke(); }
+    ctx.globalCompositeOperation = 'source-over';
+    const rio = ctx.createLinearGradient(0, base, 0, base + 26*K); rio.addColorStop(0, 'rgba(255,180,50,0.9)'); rio.addColorStop(1, 'rgba(220,50,10,0.9)');
+    ctx.fillStyle = rio; ctx.beginPath(); ctx.moveTo(-20, base + 24*K);
+    for (let x = -20; x <= W + 40; x += 40) ctx.lineTo(x, base + (4 + Math.sin(x*0.02 + relogio*2)*3)*K);
+    ctx.lineTo(W + 40, base + 26*K); ctx.fill();
+  } else if (w === 9) {                                    // santuário das nuvens
+    const sol = ctx.createLinearGradient(0, 0, 0, H*0.6); sol.addColorStop(0, 'rgba(255,255,230,0.35)'); sol.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = sol; ctx.fillRect(0, 0, W, H*0.6);
+    camadaX(760, 0.08, (x, gi) => {
+      const bx = x + 200*K, by = H*(0.2 + acaso(gi)*0.2), e = (90 + acaso(gi + 2)*50)*K;
+      ctx.fillStyle = '#6a4a35'; ctx.beginPath(); ctx.moveTo(bx - e, by); ctx.lineTo(bx + e, by); ctx.lineTo(bx + e*0.2, by + e*0.7); ctx.lineTo(bx - e*0.1, by + e*0.9); ctx.fill();
+      ctx.fillStyle = '#6cc070'; ctx.fillRect(bx - e, by - 8*K, e*2, 12*K);
+      ctx.fillStyle = '#e8564a'; ctx.fillRect(bx - 16*K, by - 40*K, 32*K, 32*K); ctx.beginPath(); ctx.moveTo(bx - 28*K, by - 40*K); ctx.lineTo(bx, by - 60*K); ctx.lineTo(bx + 28*K, by - 40*K); ctx.fill();
+    });
+    for (const [par, vel, alfa, esc] of [[0.12, 8, 0.85, 1], [0.25, 15, 0.95, 1.3]]) {
+      ctx.fillStyle = `rgba(255,255,255,${alfa})`;
+      camadaX(330, par, (x, gi) => {
+        const y = H*(0.12 + acaso(gi + 7)*0.5) + Math.sin(relogio*0.3 + gi)*6, cx = x + Math.sin(relogio*0.2 + gi)*30;
+        ctx.beginPath(); ctx.ellipse(cx, y, 90*esc, 24*esc, 0, 0, Math.PI*2); ctx.ellipse(cx + 50*esc, y - 14*esc, 60*esc, 26*esc, 0, 0, Math.PI*2); ctx.ellipse(cx - 46*esc, y - 8*esc, 50*esc, 22*esc, 0, 0, Math.PI*2); ctx.fill();
+      });
+    }
+  } else if (w === 10) {                                   // trono do eclipse
+    const r = Math.min(W*0.24, H*0.23)*2.3, mx = W/2 - camX*0.04*K, my = Math.max(r + 40, HORIZONTE - r*0.2);
+    ctx.globalCompositeOperation = 'lighter';
+    const cor = ctx.createRadialGradient(mx, my, r*0.96, mx, my, r*1.5); cor.addColorStop(0, `rgba(255,40,50,${0.7 + 0.15*Math.sin(relogio*2)})`); cor.addColorStop(1, 'rgba(120,0,20,0)');
+    ctx.fillStyle = cor; ctx.beginPath(); ctx.arc(mx, my, r*1.5, 0, Math.PI*2); ctx.fill();
+    ctx.lineCap = 'round';
+    for (let k = 0; k < 9; k++) {
+      ctx.strokeStyle = k % 2 ? 'rgba(150,40,200,0.38)' : 'rgba(255,40,70,0.35)'; ctx.lineWidth = (3 + k % 3*2)*K;
+      const a0 = k*0.7 + relogio*0.15;
+      ctx.beginPath();
+      for (let s = 0; s <= 20; s++) { const t = s/20, a = a0 + t*1.4 + Math.sin(relogio + k)*0.2, rr = r*(1.0 + t*0.9); s ? ctx.lineTo(mx + Math.cos(a)*rr, my + Math.sin(a)*rr*0.8) : ctx.moveTo(mx + Math.cos(a)*rr, my + Math.sin(a)*rr*0.8); }
+      ctx.stroke();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = 'rgba(20,0,12,0.3)'; ctx.fillRect(-40, -40, W + 80, H + 80);
   }
+  ctx.restore();
 }
 function desenharTintaChao() {
-  const n = regiaoAtiva();
-  if (!n || n === 1) return;
-  const cor = { 2:'rgba(8,70,40,0.28)', 3:'rgba(10,20,60,0.3)', 4:'rgba(180,60,0,0.25)', 5:'rgba(150,0,15,0.22)' }[n];
+  const w = regiaoAtiva();
+  if (!w) return;
+  const cor = ['', 'rgba(255,120,150,0.2)', 'rgba(8,70,40,0.32)', 'rgba(60,110,60,0.34)', 'rgba(235,175,70,0.52)', 'rgba(225,242,255,0.5)',
+               'rgba(10,20,70,0.3)', 'rgba(30,200,255,0.2)', 'rgba(255,70,10,0.3)', 'rgba(255,255,255,0.5)', 'rgba(150,0,20,0.3)'][w];
   ctx.fillStyle = cor; ctx.fillRect(-40, HORIZONTE + 140*K, W + 80, H);
 }
-function desenharPonte() {
-  if (regiaoAtiva() !== 3) return;
-  const E = ARENA + 90, zf = Z_FRENTE - 6;
-  const topo = x => proj(x, 52, zf), pe = x => proj(x, -8, zf);
-  ctx.lineCap = 'round';
-  linha3(topo(-E), topo(E), '#2a1d12', 7*K);
-  linha3(proj(-E, 24, zf), proj(E, 24, zf), '#2a1d12', 5*K);
-  for (let x = -E; x <= E; x += 140) linha3(topo(x), pe(x), '#1d130b', 12*K);
-}
+function desenharPonte() { return; }
 function desenharRegiaoFrente() {
-  const n = regiaoAtiva();
-  if (n === 2) {                                       // névoa passando na frente
-    ctx.save();
+  const w = regiaoAtiva();
+  if (!w) return;
+  ctx.save();
+  if (w === 1) {                                           // pétalas
+    for (let i = 0; i < 70; i++) {
+      const x = (((acaso(i)*W*1.2 - relogio*(18 + acaso(i + 3)*26) + Math.sin(relogio*1.3 + i)*26) % (W + 40)) + W + 40) % (W + 40) - 20;
+      const y = ((acaso(i + 7)*H + relogio*(55 + acaso(i + 9)*70)) % (H + 40)) - 20;
+      ctx.fillStyle = i % 3 ? '#ffb0c8' : '#ff80a6'; ctx.globalAlpha = 0.9;
+      ctx.beginPath(); ctx.ellipse(x, y, 5*K + 2, 2.8*K + 1, relogio*1.5 + i, 0, Math.PI*2); ctx.fill();
+    }
+  } else if (w === 2) {                                    // névoa
     for (let i = 0; i < 6; i++) {
       const x = ((i*W/4 + relogio*(18 + i*5)) % (W + 600)) - 300, y = H*(0.48 + (i % 3)*0.11);
-      const g = ctx.createRadialGradient(x, y, 0, x, y, 300);
-      g.addColorStop(0, 'rgba(190,230,205,0.2)'); g.addColorStop(1, 'rgba(190,230,205,0)');
+      const g = ctx.createRadialGradient(x, y, 0, x, y, 300); g.addColorStop(0, 'rgba(190,230,205,0.2)'); g.addColorStop(1, 'rgba(190,230,205,0)');
       ctx.fillStyle = g; ctx.fillRect(x - 300, y - 120, 600, 240);
     }
-    ctx.restore();
-  } else if (n === 4) {
-    const g = ctx.createLinearGradient(0, H*0.6, 0, H);
-    g.addColorStop(0, 'rgba(255,90,10,0)'); g.addColorStop(1, `rgba(255,90,10,${0.2 + 0.05*Math.sin(relogio*9)})`);
-    ctx.fillStyle = g; ctx.fillRect(0, H*0.6, W, H*0.4);
-  } else if (n === 5) {
-    const g = ctx.createRadialGradient(W/2, H/2, H*0.4, W/2, H/2, H*1.1);
-    g.addColorStop(0, 'rgba(120,0,10,0)'); g.addColorStop(1, 'rgba(120,0,10,0.4)');
+  } else if (w === 3) {                                    // vaga-lumes e neblina
+    for (let i = 0; i < 4; i++) {
+      const x = ((i*W/3 + relogio*(10 + i*4)) % (W + 600)) - 300, y = H*(0.62 + (i % 2)*0.12);
+      const g = ctx.createRadialGradient(x, y, 0, x, y, 280); g.addColorStop(0, 'rgba(140,190,120,0.16)'); g.addColorStop(1, 'rgba(140,190,120,0)');
+      ctx.fillStyle = g; ctx.fillRect(x - 280, y - 100, 560, 200);
+    }
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 38; i++) {
+      const x = acaso(i)*W + Math.sin(relogio*0.6 + i*2.1)*50, y = H*(0.3 + acaso(i + 5)*0.6) + Math.cos(relogio*0.5 + i)*30, a = 0.5 + 0.5*Math.sin(relogio*2.4 + i*1.7);
+      const g = ctx.createRadialGradient(x, y, 0, x, y, 16*K + 4); g.addColorStop(0, `rgba(230,255,120,${0.9*a})`); g.addColorStop(1, 'rgba(180,255,80,0)');
+      ctx.fillStyle = g; ctx.fillRect(x - 20*K - 4, y - 20*K - 4, 40*K + 8, 40*K + 8);
+    }
+  } else if (w === 4) {                                    // tempestade de areia
+    ctx.fillStyle = `rgba(225,170,80,${0.2 + 0.06*Math.sin(relogio*0.8)})`; ctx.fillRect(0, 0, W, H);
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 110; i++) {
+      const x = ((acaso(i)*(W + 500) + relogio*(700 + acaso(i + 2)*600)) % (W + 500)) - 250, y = acaso(i + 4)*H, l = 40 + acaso(i + 6)*120;
+      ctx.strokeStyle = `rgba(248,222,160,${0.2 + acaso(i + 8)*0.3})`; ctx.lineWidth = 1 + acaso(i + 1)*2;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - l, y + l*0.06); ctx.stroke();
+    }
+  } else if (w === 5) {                                    // neve
+    ctx.fillStyle = '#fff';
+    for (let i = 0; i < 130; i++) {
+      const y = ((acaso(i)*H + relogio*(40 + acaso(i + 3)*70)) % (H + 20)) - 10;
+      const x = (((acaso(i + 5)*W + Math.sin(relogio*0.8 + i)*30 - relogio*14) % W) + W) % W;
+      ctx.globalAlpha = 0.6 + acaso(i + 7)*0.4; ctx.beginPath(); ctx.arc(x, y, (1 + acaso(i + 9)*2.4)*Math.max(0.8, K), 0, Math.PI*2); ctx.fill();
+    }
+  } else if (w === 6) {
+    const g = ctx.createRadialGradient(W/2, H/2, H*0.4, W/2, H/2, H*1.1); g.addColorStop(0, 'rgba(0,0,20,0)'); g.addColorStop(1, 'rgba(0,0,20,0.4)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  } else if (w === 7) {                                    // brilhos de cristal
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 55; i++) {
+      const x = acaso(i)*W, y = (((acaso(i + 3)*H - relogio*(10 + acaso(i + 6)*20)) % H) + H) % H, a = 0.5 + 0.5*Math.sin(relogio*3 + i*2);
+      ctx.fillStyle = `rgba(150,250,255,${0.8*a})`; ctx.fillRect(x - 1.5, y - 5*a, 3, 10*a); ctx.fillRect(x - 5*a, y - 1.5, 10*a, 3);
+    }
+  } else if (w === 8) {                                    // calor da lava
+    const g = ctx.createLinearGradient(0, H*0.6, 0, H);
+    g.addColorStop(0, 'rgba(255,90,10,0)'); g.addColorStop(1, `rgba(255,90,10,${0.34 + 0.06*Math.sin(relogio*9)})`);
+    ctx.fillStyle = g; ctx.fillRect(0, H*0.6, W, H*0.4);
+    ctx.fillStyle = '#ff7a1a'; ctx.globalCompositeOperation = 'lighter';
+    for (let x = -20; x < W + 40; x += 36) {
+      const i = x/36, h = (10 + Math.sin(relogio*4 + i*1.9)*6)*K;
+      ctx.globalAlpha = 0.7; ctx.fillRect(x, H - h, 26, h);
+    }
+  } else if (w === 9) {                                    // nuvens passando na frente
+    for (let i = 0; i < 4; i++) {
+      const x = ((i*W/3 + relogio*(40 + i*14)) % (W + 700)) - 350, y = H*(0.55 + (i % 2)*0.2);
+      const g = ctx.createRadialGradient(x, y, 0, x, y, 280); g.addColorStop(0, 'rgba(255,255,255,0.4)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g; ctx.fillRect(x - 280, y - 110, 560, 220);
+    }
+  } else if (w === 10) {                                   // energia escura
+    const g = ctx.createRadialGradient(W/2, H/2, H*0.4, W/2, H/2, H*1.1); g.addColorStop(0, 'rgba(120,0,10,0)'); g.addColorStop(1, 'rgba(120,0,10,0.45)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 70; i++) {
+      const t = ((relogio*(0.12 + acaso(i)*0.15) + acaso(i + 4)) % 1), x = acaso(i + 2)*W + Math.sin(t*9 + i)*40, y = H*(1.05 - t*1.15);
+      ctx.fillStyle = i % 3 ? `rgba(150,40,220,${0.6*(1 - t)})` : `rgba(255,40,70,${0.6*(1 - t)})`;
+      ctx.beginPath(); ctx.arc(x, y, (2 + acaso(i + 6)*4)*Math.max(0.8, K), 0, Math.PI*2); ctx.fill();
+    }
   }
+  ctx.restore();
 }
 
 
@@ -1673,7 +1946,7 @@ function golpeNoShogun(e, dir, fonte) {
   if ((e.mago || e.modo === 'mago') && fonte === 'rebate') dano = 6;     // o orbe devolvido machuca de verdade
   if (fonte === 'golpe' && dados.arma === 'dupla') dano = 2;
   if (fonte === 'golpe' && jogador.tipoGolpe === 'espada') dano += 0.1*nv('espada');
-  e.hp -= dano; e.flash = 0.12;
+  e.hp -= dano*(talAtivo('eclipse') ? 1.5 : 1); e.flash = 0.12;
   faiscas(e.x - dir*25, 120, e.z, dir, 28);
   tremor = Math.max(tremor, 12); congelar = 0.055; juiceAcerto(e.x - dir*25, 120, dir, fonte);
   combo++; tempoCombo = 3; melhorCombo = Math.max(melhorCombo, combo);
@@ -1755,7 +2028,7 @@ function usarPoder(i) {
 }
 
 function atualizarArsenal(dt) {
-  for (const p of listaJog()) { const rc = p === jogador ? recargas : p.recargas; for (let i = 0; i < 3; i++) rc[i] = Math.max(0, rc[i] - dt); p.escudo = Math.max(0, p.escudo - dt); }
+  for (const p of listaJog()) { const rc = p === jogador ? recargas : p.recargas; for (let i = 0; i < 3; i++) rc[i] = Math.max(0, rc[i] - dt*(p === jogador && talAtivo('raio') ? 1.5 : 1)); p.escudo = Math.max(0, p.escudo - dt); }
 
   for (const s of projeteis) {
     if (s.morto) continue;
@@ -1829,6 +2102,7 @@ function explodirBomba() {
 function ferirJogador(e) {
   const j = jogador;
   if (despertar > 0) return;
+  if (talAtivo('trovao') && tempoTrovao <= 0) { tempoTrovao = 25; j.invencivel = 0.6; pushTexto({ x:j.x, y:200, txt:'TROVÃO BLOQUEOU!', cor:'#9fd0ff', t:1, tam:24 }); SOM.metal(); return; }
   if (bombaPronta()) { explodirBomba(); return; }
   j.vida--; j.invencivel = 1.0;
   j.acao = 'ferido'; j.t = 0.32; j.buffer = 0;
@@ -1885,7 +2159,7 @@ function atualizarJogador(dt) {
   j.y = 0;
 
   if (j.acao === 'dash') {
-    const DUR = 0.095 * (1 - 0.06*nv('dash')) * (dados.arma === 'dupla' ? 0.55 : 1);
+    const DUR = 0.095 * (1 - 0.06*nvDash()) * (dados.arma === 'dupla' ? 0.55 : 1) * (talAtivo('vento') ? 0.8 : 1);
     j.t += dt;
     const k = Math.min(1, j.t / DUR);
     j.x = lerp(j.x0, j.x1, 1 - Math.pow(1-k, 3));
@@ -1947,9 +2221,9 @@ function atualizar(dtReal) {
     for (const r of rastroOlhos) r.t -= dt;
     rastroOlhos = rastroOlhos.filter(r => r.t > 0);
     if (combo !== comboFin) { if (combo > 0 && combo % 25 === 0) { finisher(); pushTexto({ x:jogador.x, y:230, txt:`COMBO ${combo}x!`, cor:'#ffd84a', t:1.2, tam:34 }); } comboFin = combo; }
-    if (tempoCombo > 0) { tempoCombo -= dt; if (tempoCombo <= 0) combo = 0; }
+    if (tempoCombo > 0) { tempoCombo -= dt*(talAtivo('gelo') ? 0.55 : 1); if (tempoCombo <= 0) combo = 0; }
     avisoOnda -= dt;
-    atualizarBarris(dt);
+    atualizarBarris(dt); tempoTrovao = Math.max(0, tempoTrovao - dt);
 
     const vivos = inimigos.filter(vivo).length;
     const maxVivos = Math.min(12, 3 + Math.floor(9*dificuldade(onda))) + (netCoop() ? 3*(listaJog().length - 1) : 0);
@@ -2017,6 +2291,18 @@ const CLIMAS = [
   { ceu:['#140205','#4a0a12','#8a1f1a','#160406'], lua:['#ff7a5c','#a50f16'], halo:[255,50,40],   monte:'#24070d', cratera:'#5c0509', estrelas:0.35 },
   { ceu:['#1c0a03','#5a2208','#b4500f','#1a0803'], lua:['#ffb36b','#c2540c'], halo:[255,140,50],  monte:'#2a0f06', cratera:'#6a2a08', estrelas:0.1 }
 ];
+CLIMAS.push(
+  { ceu:['#2b1740','#c2456b','#ff9a4a','#3a1830'], lua:['#fff0d0','#ffc98a'], halo:[255,170,110], monte:'#4a1c3a', cratera:'#e59a6b', estrelas:0.05 },
+  { ceu:['#04120c','#0c3322','#1a5a3a','#06150d'], lua:['#e6f5dc','#9bc79b'], halo:[150,220,160], monte:'#0a2418', cratera:'#7aa882', estrelas:0.25 },
+  { ceu:['#120a22','#3a2a5a','#3f6a4a','#0b1410'], lua:['#d8e8b8','#8fae6a'], halo:[170,220,120], monte:'#16201a', cratera:'#6a8a4a', estrelas:0.5 },
+  { ceu:['#6a3a0a','#d89a2a','#f6d27a','#8a5a1a'], lua:['#fff7d0','#ffe08a'], halo:[255,220,120], monte:'#a8661c', cratera:'#d9a64a', estrelas:0 },
+  { ceu:['#02081a','#0a2848','#1a5a6a','#0a1a28'], lua:['#e8f6ff','#a9cde8'], halo:[150,220,255], monte:'#12304a', cratera:'#7aa4c4', estrelas:0.9 },
+  { ceu:['#0a0e1a','#1b2440','#2a3150','#080b14'], lua:['#9aa8c4','#5d6a86'], halo:[130,150,200], monte:'#0f1524', cratera:'#43506a', estrelas:0 },
+  { ceu:['#050414','#12103a','#1d1a4a','#07061a'], lua:['#6ae8ff','#2a8ab0'], halo:[80,220,255], monte:'#0b0a2a', cratera:'#2a8ab0', estrelas:0.6 },
+  { ceu:['#1a0402','#6a1608','#e0521a','#2a0603'], lua:['#ffc27a','#d9501a'], halo:[255,110,40], monte:'#2c0a05', cratera:'#8a2a0a', estrelas:0 },
+  { ceu:['#5aa8f0','#8fd0ff','#d8f0ff','#bfe4ff'], lua:['#fffbe8','#fff2b0'], halo:[255,250,200], monte:'#9fc8e8', cratera:'#fff6c8', estrelas:0 },
+  { ceu:['#080006','#2a0612','#5a0a16','#0a0004'], lua:['#150005','#050001'], halo:[255,30,40], monte:'#14030a', cratera:'#3a0610', estrelas:0.3 }
+);
 const NOMES_CLIMA = ['', 'TEMPESTADE!', 'LUA DE SANGUE!'];
 const climaDosAbates = n => n >= 60 ? 2 : n >= 30 ? 1 : 0;
 function misturaCor(a, b, t) {
@@ -2038,15 +2324,16 @@ function zerarPartida() {
   gotas = []; brasas = []; relampago = null; tempoRelampago = 3;
 }
 function atualizarClima(dt) {
-  const alvo = modo === 'historia' && historia ? regiaoDe(historia.n).clima : climaDosAbates(abates);
+  const RH = modo === 'historia' && historia ? regiaoDe(historia.n) : null;
+  const alvo = RH ? RH.clima : climaDosAbates(abates);
   if (alvo !== climaAtual) {
     climaAtual = alvo;
     if (modo !== 'historia' && net.papel !== 'guest') pushTexto({ x:jogador.x, y:260, txt:NOMES_CLIMA[alvo], cor: alvo === 1 ? '#bcd6ff' : '#ff5a4a', t:2.0, tam:32 });
-    if (alvo === 1) { SOM.trovao(); tempoRelampago = 0.6; } else SOM.gongo();
+    if (alvo === 1) { SOM.trovao(); tempoRelampago = 0.6; } else if (!RH) SOM.gongo();
   }
   climaVisual += limitar(climaAtual - climaVisual, -dt*0.6, dt*0.6);
 
-  if (climaAtual === 1) {                    // chuva diagonal e relâmpagos
+  if (RH ? RH.chuva : climaAtual === 1) {                    // chuva diagonal e relâmpagos
     while (gotas.length < (modo === 'historia' ? 420 : 260)) gotas.push({ x:rand(-50, W + H*0.5), y:rand(-H, H), v:rand(850, 1300), c:rand(12, 26) });
     for (const g of gotas) {
       g.y += g.v*dt; g.x -= g.v*0.35*dt;
@@ -2064,8 +2351,8 @@ function atualizarClima(dt) {
   } else gotas = [];
   if (relampago) { relampago.t -= dt; if (relampago.t <= 0) relampago = null; }
 
-  if (climaAtual >= 2) {                     // brasas subindo do chão
-    while (brasas.length < (climaAtual === 3 ? 190 : 110)) brasas.push({ x:rand(0, W), y:rand(H*0.6, H + 60), v:rand(50, 150), r:rand(1.2, 3.8), f:rand(0, 6), vida:rand(0.3, 1) });
+  if (RH ? RH.brasas : climaAtual >= 2) {                     // brasas subindo do chão
+    while (brasas.length < (RH ? 190 : climaAtual === 3 ? 190 : 110)) brasas.push({ x:rand(0, W), y:rand(H*0.6, H + 60), v:rand(50, 150), r:rand(1.2, 3.8), f:rand(0, 6), vida:rand(0.3, 1) });
     for (const b of brasas) {
       b.y -= b.v*dt; b.x += Math.sin(relogio*2.5 + b.f)*28*dt; b.vida -= dt*0.28;
       if (b.vida <= 0) { b.x = rand(0, W); b.y = rand(H*0.68, H + 20); b.vida = 1; }
@@ -2103,7 +2390,7 @@ function desenharCeu() {
   }
   ctx.globalAlpha = 1;
 
-  const r = Math.min(W*0.24, H*0.23)*(regiaoAtiva() === 5 ? 1.7 : 1);
+  const r = Math.min(W*0.24, H*0.23)*(regiaoAtiva() === 10 ? 2.3 : 1);
   const mx = W/2 - camX*0.04*K, my = Math.max(r + 40, HORIZONTE - r*0.2);
   const halo = ctx.createRadialGradient(mx, my, r*0.8, mx, my, r*2.4);
   halo.addColorStop(0, `rgba(${cl.halo.join(',')},0.38)`); halo.addColorStop(1, `rgba(${cl.halo.join(',')},0)`);
@@ -3304,7 +3591,7 @@ function montarFases() {
 }
 function montarLoja() {
   el('saldoLoja').textContent = `Suas moedas: ${dados.moedas}`;
-  for (const [id, aba] of [['abaAtributos','atributos'], ['abaArmas','armas'], ['abaEstilo','estilo']]) el(id).setAttribute('aria-selected', String(abaLoja === aba));
+  for (const [id, aba] of [['abaAtributos','atributos'], ['abaArmas','armas'], ['abaEstilo','estilo'], ['abaTalismas','talismas']]) el(id).setAttribute('aria-selected', String(abaLoja === aba));
   const caixa = el('itensLoja'); caixa.innerHTML = '';
   const titulo = (txt, nota) => { const h = document.createElement('h3'); h.className = 'sec'; h.innerHTML = txt + (nota ? ` <small>${nota}</small>` : ''); caixa.appendChild(h); };
   const novaLinha = (html, id, rotulo, bloqueado, acao, verde) => {
@@ -3325,7 +3612,7 @@ function montarLoja() {
       () => { if (!tem) { dados.moedas -= info.preco; dados.armas[chave] = true; equipar(true); } else equipar(!equipada); }, equipada);
   };
   if (abaLoja === 'atributos') {
-    titulo('Atributos', 'níveis de 1 a 10');
+    titulo('Atributos', 'níveis de 1 a ' + PRECOS.length);
     for (const [chave, m] of Object.entries(MELHORIAS)) {
       const n = nv(chave), max = n >= PRECOS.length, preco = PRECOS[n];
       novaLinha(`<b>${m.nome}</b> <span class="nivel">${'■'.repeat(n)}${'□'.repeat(PRECOS.length - n)}</span> <small style="display:inline">nível ${n}/${PRECOS.length}</small><small>${m.desc}</small>`,
@@ -3348,6 +3635,16 @@ function montarLoja() {
     }
     titulo('Poderes passivos', 'funcionam sozinhos na luta');
     for (const [chave, p] of Object.entries(PASSIVOS)) item(chave, p, 'poder-', !!dados.equip[chave], v => { dados.equip[chave] = v; });
+    return;
+  }
+  if (abaLoja === 'talismas') {
+    titulo('Talismãs', 'um por vez · vêm dos chefes de cada mundo');
+    TAL_ORDEM.forEach((id, i) => {
+      const t = TALISMAS[id], tem = !!dados.talismas[id], usando = dados.talisma === id;
+      const b = novaLinha(`<b>${t.nome}</b><small>${t.desc}</small>${tem ? '' : `<small style="color:#ffb3b3">Derrote o chefe do mundo ${i + 1}: ${MUNDOS[i].chefe} (fase ${(i + 1)*30})</small>`}`, 'tal-' + id,
+        !tem ? 'BLOQUEADO' : usando ? 'EQUIPADO' : 'EQUIPAR', !tem, () => { dados.talisma = usando ? null : id; });
+      if (usando) b.classList.add('equipada');
+    });
     return;
   }
   titulo('Auras de Chakra', 'uma por vez');
@@ -3472,6 +3769,7 @@ el('bLoja').addEventListener('click', () => abrirPainel('loja'));
 el('abaAtributos').addEventListener('click', () => { abaLoja = 'atributos'; montarLoja(); });
 el('abaEstilo').addEventListener('click', () => { abaLoja = 'estilo'; montarLoja(); });
 el('abaArmas').addEventListener('click', () => { abaLoja = 'armas'; montarLoja(); });
+el('abaTalismas').addEventListener('click', () => { abaLoja = 'talismas'; montarLoja(); });
 el('bOpcoes').addEventListener('click', () => abrirPainel('opcoes'));
 el('bOpcoesPausa').addEventListener('click', () => abrirPainel('opcoes'));
 el('bFases').addEventListener('click', () => { estado = 'fases'; capitulo = Math.floor((faseAtual()-1)/10); montarFases(); mostrarTelas(); });
@@ -3668,11 +3966,11 @@ function golpeDuelo(j) {
   const o = listaJog().find(q => q !== j && !q.morto);
   const d = o ? (o.x - j.x)*j.dir : -999;
   if (o && d > -30 && d <= 150) {
-    j.acao = 'golpe'; j.t = 0.13*(1 - 0.05*nv('dash')); j.invencivel = Math.max(j.invencivel, 0.16);
+    j.acao = 'golpe'; j.t = 0.13*(1 - 0.05*nvDash()); j.invencivel = Math.max(j.invencivel, 0.16);
     danoDuelo(j, o, 'golpe');
     return;
   }
-  j.acao = 'erro'; j.t = 0.55 - 0.04*nv('dash'); j.buffer = 0;
+  j.acao = 'erro'; j.t = 0.55 - 0.04*nvDash(); j.buffer = 0;
   pushTexto({ x:j.x, y:160, txt:'ERROU!', cor:'#ff8d8d', t:0.7, tam:22 });
   SOM.vento();
 }
@@ -4408,6 +4706,8 @@ el('bBau').addEventListener('click', abrirBau);
 setInterval(atualizarBauBotao, 500); atualizarBauBotao();
 
 function aplicarBonusFuria() {
+  tempoTrovao = 0;
+  if (talAtivo('chama')) furia = Math.max(furia, 50);
   if (!dados.bonusFuria) return;
   dados.bonusFuria = false; salvarDados(); atualizarBauBotao();
   furia = 100;
