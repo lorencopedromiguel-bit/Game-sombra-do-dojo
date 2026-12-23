@@ -104,6 +104,15 @@
   @keyframes brilhoOuro { 50% { text-shadow:0 0 14px #fff2a0, 0 0 26px #ffb300; } }
   .avatares { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; } .avatares .foto { width:46px; height:46px; font-size:24px; cursor:pointer; border-width:3px; } .avatares .foto.sel { border-color:#6fe3ff; box-shadow:0 0 10px #6fe3ff; }
   .campo { padding:11px; border-radius:8px; border:2px solid #444a80; background:#0b0c1e; color:#fff; font-weight:800; width:100%; box-sizing:border-box; }
+  .seg { display:flex; gap:4px; flex:none !important; } .item .seg button { min-width:0; padding:10px 9px; font-size:12px; }
+  .hudB { position:fixed; width:84px; height:84px; margin:-42px 0 0 -42px; border-radius:50%; border:3px solid #6fe3ff; background:radial-gradient(#2a7fd0cc,#0b0c1ecc); color:#fff; font-weight:900; font-size:12px; line-height:1.15; letter-spacing:.5px; touch-action:none; user-select:none; -webkit-user-select:none; pointer-events:auto; display:flex; align-items:center; justify-content:center; text-align:center; }
+  .hudB.on { background:radial-gradient(#ffd84acc,#a05a00cc); border-color:#ffd84a; }
+  .hudB[data-id=esp] { border-color:#ff3b4a; background:radial-gradient(#ff3b4acc,#2a0b14cc); }
+  #hudEditor { position:fixed; inset:0; z-index:15; display:none; background:rgba(3,4,14,.88); background-image:linear-gradient(#ffffff10 1px,transparent 1px),linear-gradient(90deg,#ffffff10 1px,transparent 1px); background-size:40px 40px; }
+  #hudEditor.ativo { display:block; }
+  #hudEditor .hudB { cursor:grab; } #hudEditor .hudB.sel { outline:4px dashed #ffd84a; outline-offset:4px; }
+  #hudPainel { position:absolute; left:50%; top:12px; transform:translateX(-50%); width:min(440px,94vw); background:#12142e; border:2px solid #6fe3ff; border-radius:14px; padding:12px 16px; display:flex; flex-direction:column; gap:8px; z-index:2; text-align:center; }
+  #hudPainel label { display:flex; align-items:center; gap:10px; font-size:13px; font-weight:800; } #hudPainel input[type=range] { flex:1; } #hudPainel .lin { display:flex; gap:8px; } #hudPainel .lin button { flex:1; padding:11px; border:0; border-radius:8px; font-weight:800; background:#33375e; color:#fff; } #hudPainel .lin button.v { background:#2e9e57; }
   .link { background:none; border:0; color:#cfd3f5; font-size:14px; text-decoration:underline; }
   #saldoMenu, #saldoLoja { color:#ffd84a; font-weight:800; font-size:17px; }
   @media (max-width:760px) { #telaMenu { align-items:center; justify-content:safe flex-end; padding:16px; } #telaMenu h1, .menu { text-align:center; } }
@@ -368,6 +377,9 @@
     <h2>Opções</h2>
     <div class="item"><div><b>Tremor de tela</b><small>Screen shake nos golpes</small></div><button id="oTremor"></button></div>
     <div class="item"><div><b>Efeitos sonoros</b><small>Cortes e impactos</small></div><button id="oSom"></button></div>
+    <div class="item"><div><b>Gráficos</b><small id="gDesc"></small></div><div class="seg" id="gSeg"><button data-g="baixo">BAIXO</button><button data-g="medio">MÉDIO</button><button data-g="ultra">ULTRA</button></div></div>
+    <div class="item"><div><b>Botões na tela</b><small>Atacar, Especial e Auto-Bot</small></div><button id="oBotoes"></button></div>
+    <button class="secundario" id="bHud">PERSONALIZAR HUD</button>
     <div class="item"><div><b>Analógico na tela</b><small>Direcional e botões de pular/abaixar</small></div><button id="oAnalog"></button></div>
     <div class="item"><div><b>Cor da faixa</b><small id="nomeCor"></small></div><div id="cores"></div></div>
     <button class="secundario" data-fechar>FECHAR</button>
@@ -414,7 +426,16 @@
     <button class="secundario" data-fechar>FECHAR</button>
   </div>
 </div>
+<div id="hudEditor">
+  <div id="hudPainel">
+    <b id="hudDica">Arraste os botões. Toque num botão para ajustar.</b>
+    <label>Tamanho <input type="range" id="hudTam" min="50" max="150" step="1"><span id="hudTamV" style="width:42px"></span></label>
+    <label>Opacidade <input type="range" id="hudOpa" min="20" max="100" step="1"><span id="hudOpaV" style="width:42px"></span></label>
+    <div class="lin"><button class="v" id="hudSalvar">Salvar HUD</button><button id="hudReset">Restaurar Padrão</button><button id="hudCancel">Cancelar</button></div>
+  </div>
+</div>
 <div id="controleTela">
+  <div id="hudBotoes"></div>
   <div id="analog"><div id="analogBola"></div></div>
   <button class="bAcao" id="bPular">PULAR</button>
   <button class="bAcao" id="bAbaixar">ABAIXAR</button>
@@ -440,6 +461,12 @@
 "use strict";
 const canvas = document.getElementById('jogo');
 const ctx = canvas.getContext('2d');
+const QUAL = { baixo:{ nivel:0, blur:0, part:0.2, max:60, tremor:0 }, medio:{ nivel:1, blur:0.5, part:0.6, max:220, tremor:0.5 }, ultra:{ nivel:2, blur:1, part:1, max:700, tremor:1 } };
+let Q = QUAL.ultra;
+{ const d = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'shadowBlur');
+  Object.defineProperty(ctx, 'shadowBlur', { configurable:true, get() { return d.get.call(ctx); }, set(v) { d.set.call(ctx, v * Q.blur); } }); }
+const HUD_IDS = ['esq','dir','esp','bot'], HUD_ROT = { esq:'◀ ATACAR', dir:'ATACAR ▶', esp:'ESPECIAL', bot:'AUTO-BOT' };
+const HUD_PADRAO = { esq:{ x:0.13, y:0.52, t:1, o:0.85 }, dir:{ x:0.87, y:0.52, t:1, o:0.85 }, esp:{ x:0.87, y:0.30, t:1, o:0.85 }, bot:{ x:0.13, y:0.30, t:0.8, o:0.85 } };
 
 /* ===================== CONSTANTES ===================== */
 const ARENA = 800;          // metade da largura do telhado
@@ -559,7 +586,7 @@ const EVOLUCOES = {
 };
 function lerDados() {
   const d = { moedas:0, arma:'padrao', armas:{ padrao:true }, equip:{ bomba:false, clone:false }, estilo:{ aura:null, acessorio:null },
-              melhorias:{ espada:0, dash:0, furia:0, ganancia:0 }, opcoes:{ tremor:true, som:true, faixa:'vermelha', analogico:true }, bauProx:0, bonusFuria:false, talismas:{}, talisma:null, evo:3, evoCompra:{ 4:false, 8:false }, xp:0, stats:{ abates:0, fases:0, combo:0 }, adm:false, nome:'', god:false, hitkill:false, conta:{ logado:false, tipo:'', foto:'av:0' } };
+              melhorias:{ espada:0, dash:0, furia:0, ganancia:0 }, opcoes:{ tremor:true, som:true, faixa:'vermelha', analogico:true, grafico:'ultra', botoes:true }, hud:JSON.parse(JSON.stringify(HUD_PADRAO)), bauProx:0, bonusFuria:false, talismas:{}, talisma:null, evo:3, evoCompra:{ 4:false, 8:false }, xp:0, stats:{ abates:0, fases:0, combo:0 }, adm:false, nome:'', god:false, hitkill:false, conta:{ logado:false, tipo:'', foto:'av:0' } };
   try {
     const g = JSON.parse(localStorage.getItem('sombraDojoNotebook'));
     if (g) {
@@ -573,7 +600,10 @@ function lerDados() {
         const f = g.conta.foto; if (typeof f === 'string' && (/^av:[0-5]$/.test(f) || (/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(f) && f.length < 300000))) d.conta.foto = f; }
       d.nome = typeof g.nome === 'string' ? g.nome.replace(/[<>&"']/g, '').slice(0, 14) : '';
       for (const k in d.stats) d.stats[k] = Math.max(0, Math.floor(Number(g.stats && g.stats[k]) || 0));
-      d.opcoes.analogico = d.opcoes.analogico !== false;
+      d.opcoes.analogico = d.opcoes.analogico !== false; d.opcoes.botoes = d.opcoes.botoes !== false;
+      if (!QUAL[d.opcoes.grafico]) d.opcoes.grafico = 'ultra';
+      const lim = (v, a, b) => Math.max(a, Math.min(b, v));
+      for (const k of HUD_IDS) { const h = g.hud && g.hud[k]; if (h) d.hud[k] = { x:lim(+h.x || HUD_PADRAO[k].x, 0.03, 0.97), y:lim(+h.y || HUD_PADRAO[k].y, 0.03, 0.97), t:lim(+h.t || 1, 0.5, 1.5), o:lim(+h.o || 0.85, 0.2, 1) }; }
       if (g.evoCompra) { d.evoCompra[4] = !!g.evoCompra[4]; d.evoCompra[8] = !!g.evoCompra[8]; }
       if (EVOLUCOES[g.evo] && (g.evo === 3 || d.evoCompra[g.evo])) d.evo = g.evo;
       for (const k of TAL_ORDEM) if (g.talismas && g.talismas[k]) d.talismas[k] = true;
@@ -590,6 +620,8 @@ function lerDados() {
   return d;
 }
 const dados = lerDados();
+function aplicarQualidade() { Q = QUAL[dados.opcoes.grafico] || QUAL.ultra; }
+aplicarQualidade();
 function salvarDados() { try { localStorage.setItem('sombraDojoNotebook', JSON.stringify(dados)); } catch (e) {} }
 const PATENTES = [[1,'Aprendiz','#b9bddc'],[5,'Genin','#7ad1ff'],[10,'Chunin','#6dff9a'],[20,'Jonin','#ffd84a'],[35,'Anbu','#ff9a3c'],[50,'Mestre','#ff5a64'],[70,'Sensei','#c9a2ff'],[90,'Lenda','#ffffff']];
 const NIV_MAX = 100, xpDoNivel = n => 50*(n-1)*(n-1);
@@ -602,6 +634,7 @@ function ganharXP(v) {
     salvarDados();
   }
 }
+let autoBot = false, tBot = 0, hudSel = null, hudRasc = null;
 let ultAbates = 0, cdPulo = 0, tSalvaXp = 0, stickDir = 0;
 function pular() {
   if (net.ativo && net.papel === 'guest') return;
@@ -2281,6 +2314,7 @@ function fimDeJogo() { if (modo === 'historia' && historia) encerrarHistoria(fal
 
 function faiscas(x, y, z, dir, n) {
   fx('f', x|0, y|0, z|0, dir, n);
+  n = Math.ceil(n * Q.part);
   for (let i = 0; i < n; i++) {
     const a = rand(-1.3, 1.3), v = rand(120, 620);
     particulas.push({ x, y, z, vx:Math.cos(a)*v*dir, vy:Math.sin(a)*v + 80, vz:rand(-220, 220),
@@ -2296,6 +2330,14 @@ function atualizarJogador(dt) {
   j.invencivel = Math.max(0, j.invencivel - dt);
   let alvo = POSES.guarda, vel = 18;
   j.y = 0;
+  if (autoBot && !(net.ativo && net.papel === 'guest') && !j.morto) {
+    tBot -= dt;
+    if (tBot <= 0) {
+      tBot = 0.22; let alvoB = null, dm = 760;
+      for (const e of inimigos) if (vivo(e)) { const d = Math.abs(e.x - j.x); if (d < dm) { dm = d; alvoB = e; } }
+      if (alvoB) { if (furia >= 100) especial(); atacar(alvoB.x >= j.x ? 1 : -1); }
+    }
+  }
   cdPulo = Math.max(0, cdPulo - dt); j.salto = Math.max(0, (j.salto || 0) - dt);
   if (abates < ultAbates) ultAbates = abates;
   if (abates > ultAbates) { dados.stats.abates += abates - ultAbates; ganharXP((abates - ultAbates)*4); ultAbates = abates; }
@@ -2309,7 +2351,7 @@ function atualizarJogador(dt) {
     j.x = lerp(j.x0, j.x1, 1 - Math.pow(1-k, 3));
     alvo = POSES[j.tipoGolpe]; vel = 40;
     if (j.tipoGolpe === 'chute') j.y = Math.sin(k*Math.PI*0.7)*34;
-    fantasmas.push({ j:juntasNoMundo(j, j.pose), t:0.3, h:(relogio*1400) % 360 });
+    if (Q.nivel > 0) fantasmas.push({ j:juntasNoMundo(j, j.pose), t:0.3, h:(relogio*1400) % 360 });
     if (k >= 1) resolverGolpe();
   } else if (j.acao !== 'livre') {
     j.t -= dt;
@@ -2422,6 +2464,7 @@ function atualizar(dtReal) {
     p.vx *= Math.pow(0.12, dt);
   }
   particulas = particulas.filter(p => p.vida > 0);
+  if (particulas.length > Q.max) particulas.splice(0, particulas.length - Q.max);
   for (const t of textos) { t.t -= dt; t.y += 45*dt; }
   textos = textos.filter(t => t.t > 0);
   for (const f of fantasmas) f.t -= dt;
@@ -2514,6 +2557,7 @@ function atualizarClima(dt) {
   } else brasas = [];
 }
 function desenharClima() {
+  if (Q.nivel === 0) return;
   if (gotas.length) {
     ctx.strokeStyle = 'rgba(170,200,255,0.38)'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
     ctx.beginPath();
@@ -2847,6 +2891,7 @@ function cloneDoMenu() { return { x:jogador.x - 105, y:jogador.y, z:-25, dir:1, 
 
 const AURA_COR = { fogo:{ n:'255,90,20' }, eletrica:{ n:'70,170,255' }, sombria:{ n:'150,60,255' }, dourada:{ n:'255,200,60' } };
 function desenharAura() {
+  if (Q.nivel === 0) return;
   const des = despertar > 0, k = des ? 'fogo' : auraDe(jogador);
   if (!k) return;
   const I = des ? 2 : 1;
@@ -3469,7 +3514,7 @@ function desenharIntro() {
     return;
   }
   ctx.save();
-  if (dados.opcoes.tremor && tremor > 0) ctx.translate(rand(-tremor, tremor), rand(-tremor, tremor));
+  if (dados.opcoes.tremor && tremor > 0) ctx.translate(rand(-tremor, tremor)*Q.tremor, rand(-tremor, tremor)*Q.tremor);
   if (t < T_LUA) olhosDaPose(t);
   else if (t < T_TITULO) { cenaAte3s5(t); petalasRapidas(t); }
   else {
@@ -3525,6 +3570,7 @@ function atualizarMenu(dt) {
   if (estado !== 'intro') atualizarPoeira(dt);
 }
 function desenharPetalas() {
+  if (Q.nivel === 0) return;
   for (const p of petalas) {
     ctx.save();
     ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(1, 0.35 + Math.abs(Math.sin(relogio*2 + p.f))*0.65);
@@ -3658,7 +3704,7 @@ function desenhar() {
   if (estado === 'menu' || estado === 'fases' || estado === 'mapa') { desenharCenaMenu(); return; }
   atualizarBotoes();
   ctx.save();
-  if (dados.opcoes.tremor && tremor > 0 && estado !== 'pausa') ctx.translate(rand(-tremor, tremor), rand(-tremor, tremor));
+  if (dados.opcoes.tremor && tremor > 0 && estado !== 'pausa') ctx.translate(rand(-tremor, tremor)*Q.tremor, rand(-tremor, tremor)*Q.tremor);
   if (zoomT > 0) {                                    // zoom leve no ninja durante a câmera lenta
     const p = proj(jogador.x, 70, jogador.z), z = 1 + 0.16*Math.sin(Math.PI*(1 - zoomT));
     ctx.translate(p.x, p.y); ctx.scale(z, z); ctx.translate(-p.x, -p.y);
@@ -3791,7 +3837,48 @@ function montarLoja() {
   titulo('Acessórios', 'um por vez');
   for (const [chave, a] of Object.entries(ACESSORIOS)) item(chave, a, 'acess-', dados.estilo.acessorio === chave, v => { dados.estilo.acessorio = v ? chave : null; });
 }
+function aplicarHud(raiz) {
+  for (const b of raiz.querySelectorAll('.hudB')) {
+    const h = (raiz === document.getElementById('hudEditor') ? hudRasc : dados.hud)[b.dataset.id];
+    b.style.left = h.x*100 + 'vw'; b.style.top = h.y*100 + 'vh'; b.style.transform = `scale(${h.t})`; b.style.opacity = h.o;
+  }
+}
+function criarBotoesHud(raiz, editor) {
+  for (const id of HUD_IDS) {
+    const b = document.createElement('button'); b.className = 'hudB'; b.dataset.id = id; b.textContent = HUD_ROT[id]; raiz.appendChild(b);
+    if (!editor) b.addEventListener('pointerdown', ev => {
+      ev.preventDefault();
+      if (id === 'esq') atacar(-1); else if (id === 'dir') atacar(1); else if (id === 'esp') especial();
+      else { autoBot = !autoBot; b.classList.toggle('on', autoBot); b.textContent = autoBot ? 'BOT LIGADO' : 'AUTO-BOT'; }
+    });
+    else {
+      let arrasta = false;
+      b.addEventListener('pointerdown', ev => { ev.preventDefault(); b.setPointerCapture(ev.pointerId); arrasta = true; selecionarHud(id); });
+      b.addEventListener('pointermove', ev => { if (!arrasta) return; const h = hudRasc[id]; h.x = limitar(ev.clientX/innerWidth, 0.04, 0.96); h.y = limitar(ev.clientY/innerHeight, 0.06, 0.96); aplicarHud(el('hudEditor')); });
+      for (const t of ['pointerup','pointercancel']) b.addEventListener(t, () => { arrasta = false; });
+    }
+  }
+}
+function selecionarHud(id) {
+  hudSel = id;
+  for (const b of el('hudEditor').querySelectorAll('.hudB')) b.classList.toggle('sel', b.dataset.id === id);
+  el('hudTam').value = Math.round(hudRasc[id].t*100); el('hudOpa').value = Math.round(hudRasc[id].o*100);
+  el('hudTamV').textContent = el('hudTam').value + '%'; el('hudOpaV').textContent = el('hudOpa').value + '%';
+  el('hudTam').disabled = el('hudOpa').disabled = false; el('hudDica').textContent = 'Editando: ' + HUD_ROT[id];
+}
+function abrirEditorHud() {
+  hudRasc = JSON.parse(JSON.stringify(dados.hud)); hudSel = null;
+  el('hudEditor').querySelectorAll('.hudB').forEach(b => b.remove());
+  criarBotoesHud(el('hudEditor'), true); aplicarHud(el('hudEditor'));
+  el('hudTam').disabled = el('hudOpa').disabled = true; el('hudDica').textContent = 'Arraste os botões. Toque num botão para ajustar.';
+  el('hudTamV').textContent = el('hudOpaV').textContent = '';
+  abrirPainel('hud');
+}
 function montarOpcoes() {
+  const g = dados.opcoes.grafico;
+  for (const b of el('gSeg').children) b.setAttribute('aria-pressed', String(b.dataset.g === g));
+  el('gDesc').textContent = { baixo:'Sem brilhos, clima e rastros. Para celular fraco.', medio:'Partículas básicas, fundo leve.', ultra:'Todos os efeitos no máximo.' }[g];
+  el('oBotoes').textContent = dados.opcoes.botoes ? 'LIGADO' : 'DESLIGADO'; el('oBotoes').setAttribute('aria-pressed', String(!!dados.opcoes.botoes));
   el('oAnalog').textContent = dados.opcoes.analogico !== false ? 'LIGADO' : 'DESLIGADO'; el('oAnalog').setAttribute('aria-pressed', String(dados.opcoes.analogico !== false));
   for (const [id, chave] of [['oTremor','tremor'], ['oSom','som']]) {
     el(id).textContent = dados.opcoes[chave] ? 'LIGADO' : 'DESLIGADO';
@@ -3884,6 +3971,9 @@ function mostrarTelas() {
   el('telaFim').classList.toggle('oculta', estado !== 'fim' && estado !== 'vitoria');
   el('painelLoja').classList.toggle('oculta', painel !== 'loja');
   el('painelOpcoes').classList.toggle('oculta', painel !== 'opcoes');
+  el('hudEditor').classList.toggle('ativo', painel === 'hud');
+  el('hudBotoes').style.display = estado === 'jogando' && dados.opcoes.botoes ? 'block' : 'none';
+  if (estado !== 'jogando' && autoBot) { autoBot = false; const bb = document.querySelector('#hudBotoes [data-id=bot]'); if (bb) { bb.classList.remove('on'); bb.textContent = HUD_ROT.bot; } }
   el('barra').classList.toggle('ativo', estado === 'jogando');
   el('bPausa').classList.toggle('ativo', estado === 'jogando');
   el('subJogar').textContent = `Fase ${faseAtual()}${ehChefe(faseAtual()) ? ' (chefe)' : ''}`;
@@ -3953,6 +4043,15 @@ el('bOpcoes').addEventListener('click', () => abrirPainel('opcoes'));
 el('bOpcoesPausa').addEventListener('click', () => abrirPainel('opcoes'));
 el('bFases').addEventListener('click', () => { estado = 'fases'; capitulo = Math.floor((faseAtual()-1)/10); montarFases(); mostrarTelas(); });
 document.querySelectorAll('[data-fechar]').forEach(b => b.addEventListener('click', () => { painel = null; mostrarTelas(); }));
+criarBotoesHud(el('hudBotoes'), false); aplicarHud(el('hudBotoes'));
+for (const b of el('gSeg').children) b.addEventListener('click', () => { dados.opcoes.grafico = b.dataset.g; aplicarQualidade(); salvarDados(); montarOpcoes(); });
+el('oBotoes').addEventListener('click', () => { dados.opcoes.botoes = !dados.opcoes.botoes; salvarDados(); montarOpcoes(); });
+el('bHud').addEventListener('click', abrirEditorHud);
+el('hudTam').addEventListener('input', ev => { if (!hudSel) return; hudRasc[hudSel].t = ev.target.value/100; el('hudTamV').textContent = ev.target.value + '%'; aplicarHud(el('hudEditor')); });
+el('hudOpa').addEventListener('input', ev => { if (!hudSel) return; hudRasc[hudSel].o = ev.target.value/100; el('hudOpaV').textContent = ev.target.value + '%'; aplicarHud(el('hudEditor')); });
+el('hudSalvar').addEventListener('click', () => { dados.hud = hudRasc; salvarDados(); aplicarHud(el('hudBotoes')); abrirPainel('opcoes'); });
+el('hudReset').addEventListener('click', () => { hudRasc = JSON.parse(JSON.stringify(HUD_PADRAO)); hudSel ? selecionarHud(hudSel) : 0; aplicarHud(el('hudEditor')); });
+el('hudCancel').addEventListener('click', () => abrirPainel('opcoes'));
 el('oAnalog').addEventListener('click', () => { dados.opcoes.analogico = !(dados.opcoes.analogico !== false); salvarDados(); montarOpcoes(); });
 let rasc = { foto:'av:0', nome:'', tipo:'' }, modoConta = 'editar';
 function montarConta() {
@@ -4525,7 +4624,7 @@ function atualizarEspelho(dt) {
     else if (p.acao === 'especial') alvo = POSES.especial;
     else { const r = copiarPose(POSES.guarda), b = Math.sin(relogio*3.4)*2; for (const n of ['pescoco','cabeca','maoF','maoT','cotF','cotT']) r[n][1] += b; alvo = r; }
     aproximarPose(p.pose, alvo, Math.min(1, dt*vel));
-    if (p.acao === 'dash') fantasmas.push({ j:juntasNoMundo(p, p.pose), t:0.16 });
+    if (p.acao === 'dash' && Q.nivel > 0) fantasmas.push({ j:juntasNoMundo(p, p.pose), t:0.16 });
     comJogador(p, () => atualizarFaixa(dt));
   }
   for (const e of inimigos) {
@@ -5091,6 +5190,7 @@ function rachaduras(p) {
   ctx.restore();
 }
 function chaoEvo(p, evo) {
+  if (Q.nivel === 0) return;
   if (evo >= 8) rachaduras(p);
   if (evo >= 4) circuloMagico(p);
   nevoaPes(p);
@@ -5133,6 +5233,7 @@ function pedrasLev(bc, p, s, fase, n, R, H, cor) {
   }
 }
 function auraBoss(e, cor, esc, fase) {
+  if (Q.nivel === 0) return;
   const p = proj(e.x, Math.max(0, e.y), e.z), s = p.s*esc, rgb = rgbN(cor), bc = { x:p.x, y:p.y - 75*s };
   ctx.save();
   if (fase === 0) {
