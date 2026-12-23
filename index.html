@@ -76,6 +76,18 @@
   .gradeFases .cel.feita { border-color:#e0b24a; } .gradeFases .cel.bossm { color:#ffd84a; } .gradeFases .cel.bosss { color:#ff8a6a; border-color:#ff8a6a; }
   .gradeFases .cel.sel { background:#fff; color:#1a0f08; } .gradeFases .cel:disabled { opacity:.35; }
   .no.bossm .num { box-shadow:0 0 0 3px #ffd84a88; } .no.bosss .num { box-shadow:0 0 0 4px #ff6a4acc, 0 0 16px #ff6a4a; }
+  #controleTela { position:fixed; inset:0; display:none; pointer-events:none; z-index:3; }
+  #controleTela.ativo { display:block; }
+  #analog { position:absolute; left:22px; bottom:22px; width:132px; height:132px; border-radius:50%; pointer-events:auto; touch-action:none; background:radial-gradient(#1b1f4a99,#0b0c1ecc); border:3px solid #6fe3ff88; box-shadow:0 0 18px #46c8ff55 inset; }
+  #analog::before { content:'◀        ▶'; position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); text-align:center; color:#6fe3ff77; font-size:14px; white-space:pre; }
+  #analog::after { content:'▲\A\A\A▼'; white-space:pre; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; color:#6fe3ff44; font-size:12px; line-height:.8; }
+  #analogBola { position:absolute; left:50%; top:50%; width:56px; height:56px; margin:-28px 0 0 -28px; border-radius:50%; background:radial-gradient(#9ff0ff,#2a7fd0); border:2px solid #fff; box-shadow:0 0 14px #46c8ff; z-index:1; }
+  .bAcao { position:absolute; right:22px; width:96px; height:62px; border-radius:14px; pointer-events:auto; touch-action:none; border:2px solid #6fe3ff; background:#0b0c1ecc; color:#fff; font-weight:900; letter-spacing:1px; font-size:14px; user-select:none; }
+  .bAcao.on { background:#2a7fd0; }
+  #bPular { bottom:98px; } #bAbaixar { bottom:22px; }
+  #telaMenu { gap:9px; } .menu { padding:11px 24px !important; } #telaMenu h1 { margin-bottom:4px; }
+  .barraXp { flex:none !important; height:12px; background:#33375e; border-radius:6px; overflow:hidden; } .barraXp i { display:block; height:100%; background:linear-gradient(90deg,#ff3b4a,#ffd84a); }
+  .perfilGrade { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .perfilGrade div { background:#1c1f42; border-radius:10px; padding:10px; } .perfilGrade b { display:block; font-size:20px; } .perfilGrade small { color:#b9bddc; font-size:12px; }
   .link { background:none; border:0; color:#cfd3f5; font-size:14px; text-decoration:underline; }
   #saldoMenu, #saldoLoja { color:#ffd84a; font-weight:800; font-size:17px; }
   @media (max-width:760px) { #telaMenu { align-items:center; justify-content:safe flex-end; padding:16px; } #telaMenu h1, .menu { text-align:center; } }
@@ -215,9 +227,10 @@
   <button class="menu" id="bOnline">JOGAR ONLINE<small id="subOnline">Com amigos, em qualquer lugar</small></button>
   <button class="menu" id="bLoja">LOJA DE MELHORIAS<small>Gaste suas moedas</small></button>
   <button class="menu" id="bOpcoes">OPÇÕES<small>Tremor, som e faixa</small></button>
+  <button class="menu" id="bPerfil">PERFIL<small id="subPerfil"></small></button>
   <div id="saldoMenu"></div>
-  <button class="link" id="bFases">Escolher fase</button>
-  <p style="color:#b9bddc;text-align:right">← → ou A D: atacar &nbsp; Espaço: especial &nbsp; Q W E: poderes</p>
+  <button class="link" id="bFases">Escolher fase</button> <button class="link" id="bAdm">ADM</button>
+  <p style="color:#b9bddc;text-align:right">← → ou A D: atacar &nbsp; Espaço: especial &nbsp; Q W E: poderes &nbsp; ↑ pular &nbsp; ↓ abaixar</p>
   <button id="bBau" class="pronto" aria-label="Baú Ninja">
     <svg viewBox="0 0 64 56" width="54" height="48" aria-hidden="true"><use href="#iconeBau"/></svg>
     <span><b>BAÚ NINJA</b><small id="bauSub"></small><small id="bauBonus" class="oculta">🔥 Fúria cheia na próxima partida</small></span>
@@ -331,9 +344,42 @@
     <h2>Opções</h2>
     <div class="item"><div><b>Tremor de tela</b><small>Screen shake nos golpes</small></div><button id="oTremor"></button></div>
     <div class="item"><div><b>Efeitos sonoros</b><small>Cortes e impactos</small></div><button id="oSom"></button></div>
+    <div class="item"><div><b>Analógico na tela</b><small>Direcional e botões de pular/abaixar</small></div><button id="oAnalog"></button></div>
     <div class="item"><div><b>Cor da faixa</b><small id="nomeCor"></small></div><div id="cores"></div></div>
     <button class="secundario" data-fechar>FECHAR</button>
   </div>
+</div>
+
+<div id="painelPerfil" class="painel oculta">
+  <div class="caixa">
+    <h2>Perfil</h2>
+    <div class="item"><div><b>Apelido</b></div><input id="pNome" maxlength="14" placeholder="Ninja" style="flex:1;min-width:0;padding:10px;border-radius:8px;border:2px solid #444a80;background:#0b0c1e;color:#fff;font-weight:800"></div>
+    <div id="pCorpo"></div>
+    <button class="secundario" data-fechar>FECHAR</button>
+  </div>
+</div>
+<div id="painelAdm" class="painel oculta">
+  <div class="caixa">
+    <h2>Painel ADM</h2>
+    <div id="admLogin">
+      <div class="item"><div><b>Código de ADM</b><small id="admMsg">Só o dono do jogo tem o código.</small></div></div>
+      <input id="admCod" type="password" placeholder="Digite o código" autocomplete="off" style="padding:12px;border-radius:8px;border:2px solid #444a80;background:#0b0c1e;color:#fff;font-weight:800;margin:8px 0">
+      <button class="principal" id="admOk">ENTRAR</button>
+    </div>
+    <div id="admFerr" class="oculta">
+      <div class="item"><div><b>Liberar todas as skins</b><small>Armas, auras, acessórios, evolução 4D/8D e talismãs</small></div><button id="admSkins">LIBERAR</button></div>
+      <div class="item"><div><b>+10.000 moedas</b></div><button id="admMoedas">DAR</button></div>
+      <div class="item"><div><b>Liberar as 300 fases</b></div><button id="admFases">LIBERAR</button></div>
+      <div class="item"><div><b>Subir 10 níveis</b><small id="admNivel"></small></div><button id="admNiv">SUBIR</button></div>
+      <div class="item"><div><b>Sair do modo ADM</b></div><button id="admSair">SAIR</button></div>
+    </div>
+    <button class="secundario" data-fechar>FECHAR</button>
+  </div>
+</div>
+<div id="controleTela">
+  <div id="analog"><div id="analogBola"></div></div>
+  <button class="bAcao" id="bPular">PULAR</button>
+  <button class="bAcao" id="bAbaixar">ABAIXAR</button>
 </div>
 
 <div id="telaPausa" class="tela oculta">
@@ -475,7 +521,7 @@ const EVOLUCOES = {
 };
 function lerDados() {
   const d = { moedas:0, arma:'padrao', armas:{ padrao:true }, equip:{ bomba:false, clone:false }, estilo:{ aura:null, acessorio:null },
-              melhorias:{ espada:0, dash:0, furia:0, ganancia:0 }, opcoes:{ tremor:true, som:true, faixa:'vermelha' }, bauProx:0, bonusFuria:false, talismas:{}, talisma:null, evo:3, evoCompra:{ 4:false, 8:false } };
+              melhorias:{ espada:0, dash:0, furia:0, ganancia:0 }, opcoes:{ tremor:true, som:true, faixa:'vermelha', analogico:true }, bauProx:0, bonusFuria:false, talismas:{}, talisma:null, evo:3, evoCompra:{ 4:false, 8:false }, xp:0, stats:{ abates:0, fases:0, combo:0 }, adm:false, nome:'' };
   try {
     const g = JSON.parse(localStorage.getItem('sombraDojoNotebook'));
     if (g) {
@@ -483,6 +529,10 @@ function lerDados() {
       for (const k in d.melhorias) d.melhorias[k] = Math.max(0, Math.min(PRECOS.length, Math.floor(Number(g.melhorias && g.melhorias[k]) || 0)));
       Object.assign(d.opcoes, g.opcoes);
       d.bauProx = Math.min(Math.max(0, Number(g.bauProx) || 0), Date.now() + 180000); d.bonusFuria = !!g.bonusFuria;
+      d.xp = Math.max(0, Math.min(490050, Math.floor(Number(g.xp) || 0))); d.adm = g.adm === true;
+      d.nome = typeof g.nome === 'string' ? g.nome.replace(/[<>&"']/g, '').slice(0, 14) : '';
+      for (const k in d.stats) d.stats[k] = Math.max(0, Math.floor(Number(g.stats && g.stats[k]) || 0));
+      d.opcoes.analogico = d.opcoes.analogico !== false;
       if (g.evoCompra) { d.evoCompra[4] = !!g.evoCompra[4]; d.evoCompra[8] = !!g.evoCompra[8]; }
       if (EVOLUCOES[g.evo] && (g.evo === 3 || d.evoCompra[g.evo])) d.evo = g.evo;
       for (const k of TAL_ORDEM) if (g.talismas && g.talismas[k]) d.talismas[k] = true;
@@ -500,6 +550,25 @@ function lerDados() {
 }
 const dados = lerDados();
 function salvarDados() { try { localStorage.setItem('sombraDojoNotebook', JSON.stringify(dados)); } catch (e) {} }
+const PATENTES = [[1,'Aprendiz','#b9bddc'],[5,'Genin','#7ad1ff'],[10,'Chunin','#6dff9a'],[20,'Jonin','#ffd84a'],[35,'Anbu','#ff9a3c'],[50,'Mestre','#ff5a64'],[70,'Sensei','#c9a2ff'],[90,'Lenda','#ffffff']];
+const NIV_MAX = 100, xpDoNivel = n => 50*(n-1)*(n-1);
+const nivelDe = xp => Math.min(NIV_MAX, Math.floor(Math.sqrt(Math.max(0, xp)/50)) + 1);
+const patenteDe = n => { let p = PATENTES[0]; for (const q of PATENTES) if (n >= q[0]) p = q; return p; };
+function ganharXP(v) {
+  const a = nivelDe(dados.xp); dados.xp = Math.min(xpDoNivel(NIV_MAX), dados.xp + Math.round(v)); const b = nivelDe(dados.xp);
+  if (b > a) {
+    try { pushTexto({ x:jogador.x, y:250, txt:'NÍVEL ' + b + '!  ' + patenteDe(b)[1].toUpperCase(), cor:'#ffd84a', t:1.6, tam:30 }); } catch (e) {}
+    salvarDados();
+  }
+}
+let ultAbates = 0, cdPulo = 0, tSalvaXp = 0, stickDir = 0;
+function pular() {
+  if (net.ativo && net.papel === 'guest') return;
+  const j = jogador;
+  if (estado !== 'jogando' || congeladoHist() || j.morto || j.acao !== 'livre' || j.salto > 0 || cdPulo > 0) return;
+  j.salto = 0.55; j.saltoMax = 0.55; cdPulo = 0.9; j.agacha = false; SOM.arremesso && SOM.arremesso();
+}
+function abaixar(v) { if (net.ativo && net.papel === 'guest') return; jogador.agacha = !!v && estado === 'jogando'; }
 const nv = k => dados.melhorias[k];
 const nvDash = () => Math.min(10, dados.melhorias.dash);
 const talAtivo = id => dados.talisma === id && !!dados.talismas[id];
@@ -695,7 +764,7 @@ let tremor = 0, congelar = 0, lento = 0, clarao = 0, vermelho = 0, relogio = 0, 
 
 function novoJogador() {
   return { x:0, y:0, z:0, dir:1, vida:VIDA_MAX, acao:'livre', t:0, golpe:0, tipoGolpe:'soco', alvo:null,
-           x0:0, x1:0, invencivel:0, escudo:0, buffer:0, pose:copiarPose(POSES.guarda), faixa:null };
+           x0:0, x1:0, invencivel:0, escudo:0, buffer:0, salto:0, saltoMax:0.55, agacha:false, pose:copiarPose(POSES.guarda), faixa:null };
 }
 
 function limpar() {
@@ -851,7 +920,7 @@ function atualizarChefe(e, dt) {
         e.estado = 'golpeando'; e.t = 0.3;
         if (dist <= alcance + 40) {
           if (jogador.escudo > 0) { e.estado = 'atordoado'; e.t = 0.6; e.vx = -e.dir*420; SOM.metal(); }
-          else if (jogador.invencivel <= 0 && jogador.acao !== 'dash' && jogador.acao !== 'especial') ferirJogador(e);
+          else if (jogador.invencivel <= 0 && !(jogador.salto > 0) && jogador.acao !== 'dash' && jogador.acao !== 'especial') ferirJogador(e);
         }
       }
     }
@@ -1002,7 +1071,7 @@ function atualizarInimigo(e, dt) {
       } else if (jogador.escudo > 0) {              // o escudo repele o atacante
         e.estado = 'atordoado'; e.t = 0.6; e.vx = -e.dir*480;
         faiscas(jogador.x + (e.x > jogador.x ? 45 : -45), 85, 0, -e.dir, 14); SOM.metal();
-      } else if (jogador.invencivel <= 0 && jogador.acao !== 'dash' && jogador.acao !== 'especial') ferirJogador(e);
+      } else if (jogador.invencivel <= 0 && !(jogador.salto > 0) && jogador.acao !== 'dash' && jogador.acao !== 'especial') ferirJogador(e);
     }
   } else if (e.estado === 'golpeando') {
     alvo = POSES.ataque;
@@ -1480,6 +1549,8 @@ function encerrarHistoria(venceu) {
     const primeira = !hist.concluidas[n-1];
     const premio = primeira ? R.rec : Math.round(R.rec*0.25);
     historia.premio = premio; dados.moedas += premio;
+    if (primeira) dados.stats.fases++;
+    ganharXP(primeira ? 100 + n*2 : 25);
     hist.concluidas[n-1] = true; hist.liberada = Math.max(hist.liberada, Math.min(TOTAL_HIST, n + 1));
     if (n === 5 && !dados.armas.dourada) { dados.armas.dourada = true; extra = '<br><b style="color:#ffd84a;font-size:20px">AURA DOURADA DESBLOQUEADA!</b><br><small>Equipe na Loja, aba Estilo.</small>'; }
     if (R.boss === 'super') {
@@ -1932,7 +2003,7 @@ function atualizarShogun(e, dt) {
       const d = (jogador.x - e.x)*e.dir;
       if (d > -30 && d <= GOLPE_SHOGUN) {
         if (jogador.escudo > 0) { jogador.escudo = 0; SOM.metal(); pushTexto({ x:jogador.x, y:170, txt:'ESCUDO QUEBRADO!', cor:'#c9a2ff', t:0.9, tam:20 }); jogador.invencivel = 0.6; }
-        else if (jogador.invencivel <= 0 && jogador.acao !== 'dash' && jogador.acao !== 'especial') {
+        else if (jogador.invencivel <= 0 && !(jogador.salto > 0) && jogador.acao !== 'dash' && jogador.acao !== 'especial') {
           if (!bombaPronta()) jogador.vida = Math.max(1, jogador.vida - 1);   // golpe pesado: tira 2 vidas
           ferirJogador(e);
         }
@@ -2120,6 +2191,7 @@ function explodirBomba() {
 function ferirJogador(e) {
   const j = jogador;
   if (despertar > 0) return;
+  if (j.salto > 0 || (j.agacha && e && e.estado === undefined)) { pushTexto({ x:j.x, y:200, txt:'ESQUIVOU!', cor:'#6fe3ff', t:0.7, tam:22 }); return; }
   if (talAtivo('trovao') && tempoTrovao <= 0) { tempoTrovao = 25; j.invencivel = 0.6; pushTexto({ x:j.x, y:200, txt:'TROVÃO BLOQUEOU!', cor:'#9fd0ff', t:1, tam:24 }); SOM.metal(); return; }
   if (bombaPronta()) { explodirBomba(); return; }
   j.vida--; j.invencivel = 1.0;
@@ -2142,6 +2214,7 @@ function encerrar(venceu) {
   const estrelas = jogador.vida >= 5 ? 3 : jogador.vida >= 3 ? 2 : 1;
   if (venceu) progresso.estrelas[i] = Math.max(progresso.estrelas[i] || 0, estrelas);
   salvarProgresso();
+  if (venceu) ganharXP(40 + onda*2);
   const ultima = onda === TOTAL_FASES;
   document.getElementById('tituloFim').innerHTML = !venceu ? 'Game Over<span>Você caiu</span>'
     : ultima ? 'Dojo<span>Conquistado!</span>' : `Fase ${onda}<span>Concluída!</span>`;
@@ -2175,6 +2248,11 @@ function atualizarJogador(dt) {
   j.invencivel = Math.max(0, j.invencivel - dt);
   let alvo = POSES.guarda, vel = 18;
   j.y = 0;
+  cdPulo = Math.max(0, cdPulo - dt); j.salto = Math.max(0, (j.salto || 0) - dt);
+  if (abates < ultAbates) ultAbates = abates;
+  if (abates > ultAbates) { dados.stats.abates += abates - ultAbates; ganharXP((abates - ultAbates)*4); ultAbates = abates; }
+  if (combo > dados.stats.combo) dados.stats.combo = combo;
+  tSalvaXp += dt; if (tSalvaXp > 6) { tSalvaXp = 0; salvarDados(); }
 
   if (j.acao === 'dash') {
     const DUR = 0.095 * (1 - 0.06*nvDash()) * (dados.arma === 'dupla' ? 0.55 : 1) * (talAtivo('vento') ? 0.8 : 1);
@@ -2200,6 +2278,16 @@ function atualizarJogador(dt) {
     const resp = copiarPose(POSES.guarda), b = Math.sin(relogio*3.4)*2;
     for (const n of ['pescoco','cabeca','maoF','maoT','cotF','cotT']) resp[n][1] += b;
     alvo = resp;
+  }
+  if (j.acao === 'livre' && !j.morto) {
+    if (j.salto > 0) {
+      const k = 1 - j.salto/j.saltoMax; j.y = Math.sin(k*Math.PI)*78;
+      alvo = copiarPose(alvo); alvo.joeF[1] += 26; alvo.peF[1] += 38; alvo.joeT[1] += 22; alvo.peT[1] += 30; alvo.maoF[1] += 14; alvo.maoT[1] += 14; vel = 28;
+    } else if (j.agacha) {
+      alvo = copiarPose(alvo);
+      for (const n of ['quadril','pescoco','cabeca','cotF','maoF','cotT','maoT']) alvo[n][1] -= n === 'quadril' ? 20 : 28;
+      alvo.joeF[0] += 16; alvo.joeF[1] -= 4; alvo.joeT[0] -= 6; vel = 30;
+    }
   }
   aproximarPose(j.pose, alvo, Math.min(1, dt*vel));
 }
@@ -3441,6 +3529,7 @@ function desenharHUD() {
   texto(String(pontos).padStart(6, '0'), W - 16, 34*u, 28*u, '#fff', 'right');
   texto(`RECORDE ${Math.max(recorde, pontos)}`, W - 16, 58*u, 14*u, '#ffd86b', 'right');
 
+  { const nvl = nivelDe(dados.xp), pt = patenteDe(nvl); texto(`NV ${nvl} · ${pt[1].toUpperCase()}`, 70, 106*u, 13*u, pt[2]); }
   desenharHUDOnline(u);
   texto(`ELIMINAÇÕES ${abates}`, 16, 136*u, 13*u, '#e8e8f5');
   if (!temShogun() && modo !== 'historia' && modo !== 'duelo') texto(`Chefão em ${Math.max(0, proximoShogun - abates)}`, 16, 154*u, 12*u, '#ff9aa0');
@@ -3655,6 +3744,7 @@ function montarLoja() {
   for (const [chave, a] of Object.entries(ACESSORIOS)) item(chave, a, 'acess-', dados.estilo.acessorio === chave, v => { dados.estilo.acessorio = v ? chave : null; });
 }
 function montarOpcoes() {
+  el('oAnalog').textContent = dados.opcoes.analogico !== false ? 'LIGADO' : 'DESLIGADO'; el('oAnalog').setAttribute('aria-pressed', String(dados.opcoes.analogico !== false));
   for (const [id, chave] of [['oTremor','tremor'], ['oSom','som']]) {
     el(id).textContent = dados.opcoes[chave] ? 'LIGADO' : 'DESLIGADO';
     el(id).setAttribute('aria-pressed', String(!!dados.opcoes[chave]));
@@ -3669,8 +3759,32 @@ function montarOpcoes() {
     caixa.appendChild(b);
   }
 }
+function montarPerfil() {
+  const nvl = nivelDe(dados.xp), pt = patenteDe(nvl), a = xpDoNivel(nvl), b = xpDoNivel(Math.min(NIV_MAX, nvl+1));
+  const pct = nvl >= NIV_MAX ? 100 : Math.round((dados.xp - a)/(b - a)*100);
+  const nTal = Object.keys(dados.talismas).length, concl = hist.concluidas.filter(Boolean).length;
+  el('pNome').value = dados.nome || '';
+  el('pCorpo').innerHTML = `<div class="item" style="flex-direction:column;align-items:stretch"><div style="display:flex;justify-content:space-between"><b style="font-size:22px;color:${pt[2]}">${pt[1].toUpperCase()}</b><b style="font-size:22px">NÍVEL ${nvl}</b></div>
+    <div class="barraXp"><i style="width:${pct}%"></i></div><small>${nvl >= NIV_MAX ? 'Nível máximo!' : (dados.xp - a) + ' / ' + (b - a) + ' XP para o nível ' + (nvl+1)}</small></div>
+    <div class="perfilGrade">
+      <div><b>${dados.stats.abates}</b><small>Inimigos derrotados</small></div>
+      <div><b>${concl}/${TOTAL_HIST}</b><small>Fases da História</small></div>
+      <div><b>${dados.stats.combo}</b><small>Maior combo</small></div>
+      <div><b>${Math.floor(dados.moedas)}</b><small>Moedas</small></div>
+      <div><b>${nTal}/10</b><small>Talismãs</small></div>
+      <div><b>${dados.evo}D</b><small>Evolução visual</small></div>
+    </div>` + (dados.adm ? '<p style="color:#6dff9a">Modo ADM ativo</p>' : '');
+}
+function montarAdm() {
+  el('admLogin').classList.toggle('oculta', dados.adm);
+  el('admFerr').classList.toggle('oculta', !dados.adm);
+  el('admNivel').textContent = 'Agora: nível ' + nivelDe(dados.xp);
+  el('admMsg').textContent = 'Só o dono do jogo tem o código.'; el('admCod').value = '';
+}
 function abrirPainel(nome) {
   painel = nome;
+  if (nome === 'perfil') montarPerfil();
+  if (nome === 'adm') montarAdm();
   if (nome === 'loja') montarLoja();
   if (nome === 'opcoes') montarOpcoes();
   if (nome === 'modo' || nome === 'online') mostrarTelas();
@@ -3690,6 +3804,11 @@ function mostrarTelas() {
   el('bProxima').classList.toggle('oculta', conv);
   el('netEspera').classList.toggle('oculta', !(conv && (estado === 'fim' || estado === 'vitoria')));
   el('painelOnline').classList.toggle('oculta', painel !== 'online');
+  el('painelPerfil').classList.toggle('oculta', painel !== 'perfil');
+  el('painelAdm').classList.toggle('oculta', painel !== 'adm');
+  { const nvl = nivelDe(dados.xp); el('subPerfil').textContent = 'Nível ' + nvl + ' · ' + patenteDe(nvl)[1]; }
+  el('controleTela').classList.toggle('ativo', estado === 'jogando' && dados.opcoes.analogico !== false);
+  if (estado !== 'jogando') { jogador && (jogador.agacha = false); }
   if (painel === 'online') netDesenharPainel();
   el('bPausa').textContent = net.ativo ? 'SAIR' : 'II';
   el('subOnline').textContent = net.ativo ? 'Sala ' + net.codigo + ' · ' + net.roster.length + ' jogador(es)' : 'Com amigos, em qualquer lugar';
@@ -3775,6 +3894,57 @@ el('bOpcoes').addEventListener('click', () => abrirPainel('opcoes'));
 el('bOpcoesPausa').addEventListener('click', () => abrirPainel('opcoes'));
 el('bFases').addEventListener('click', () => { estado = 'fases'; capitulo = Math.floor((faseAtual()-1)/10); montarFases(); mostrarTelas(); });
 document.querySelectorAll('[data-fechar]').forEach(b => b.addEventListener('click', () => { painel = null; mostrarTelas(); }));
+el('oAnalog').addEventListener('click', () => { dados.opcoes.analogico = !(dados.opcoes.analogico !== false); salvarDados(); montarOpcoes(); });
+el('bPerfil').addEventListener('click', () => abrirPainel('perfil'));
+el('bAdm').addEventListener('click', () => abrirPainel('adm'));
+el('pNome').addEventListener('input', ev => { dados.nome = ev.target.value.replace(/[<>&"']/g, '').slice(0, 14); salvarDados(); });
+function admEntrar() {
+  if (el('admCod').value.trim().toLowerCase() === 'miguel') { dados.adm = true; salvarDados(); montarAdm(); }
+  else { el('admMsg').textContent = 'Código errado.'; el('admMsg').style.color = '#ff5a64'; el('admCod').value = ''; }
+}
+el('admOk').addEventListener('click', admEntrar);
+el('admCod').addEventListener('keydown', ev => { if (ev.key === 'Enter') admEntrar(); });
+function admMsg(t) { el('admNivel').textContent = t; }
+el('admSkins').addEventListener('click', () => {
+  if (!dados.adm) return;
+  for (const k in ARSENAL_CHAVES) dados.armas[k] = true;
+  dados.evoCompra[4] = dados.evoCompra[8] = true;
+  for (const k of TAL_ORDEM) dados.talismas[k] = true;
+  salvarDados(); el('admSkins').textContent = 'FEITO!';
+});
+el('admMoedas').addEventListener('click', () => { if (dados.adm) { dados.moedas += 10000; salvarDados(); el('admMoedas').textContent = 'FEITO!'; } });
+el('admFases').addEventListener('click', () => { if (dados.adm) { hist.liberada = TOTAL_HIST; salvarHistoria(); el('admFases').textContent = 'FEITO!'; } });
+el('admNiv').addEventListener('click', () => { if (dados.adm) { dados.xp = Math.max(dados.xp, xpDoNivel(Math.min(NIV_MAX, nivelDe(dados.xp) + 10))); salvarDados(); admMsg('Agora: nível ' + nivelDe(dados.xp)); } });
+el('admSair').addEventListener('click', () => { dados.adm = false; salvarDados(); montarAdm(); });
+{ // analógico na tela
+  const an = el('analog'), bola = el('analogBola'); let id = null, rep_ = 0;
+  const R = 46;
+  function mover(ev) {
+    const r = an.getBoundingClientRect(); let dx = ev.clientX - (r.left + r.width/2), dy = ev.clientY - (r.top + r.height/2);
+    const d = Math.hypot(dx, dy) || 1, f = Math.min(1, R/d); dx *= f; dy *= f;
+    bola.style.transform = `translate(${dx}px,${dy}px)`;
+    const nd = dx > R*0.5 ? 1 : dx < -R*0.5 ? -1 : 0;
+    if (nd !== stickDir) { stickDir = nd; rep_ = 0.3; if (nd) atacar(nd); }
+    if (dy < -R*0.6) { if (!an._cima) { an._cima = true; pular(); } } else an._cima = false;
+    abaixar(dy > R*0.6);
+  }
+  function soltar() { id = null; stickDir = 0; an._cima = false; abaixar(false); bola.style.transform = ''; }
+  an.addEventListener('pointerdown', ev => { ev.preventDefault(); id = ev.pointerId; an.setPointerCapture(id); mover(ev); });
+  an.addEventListener('pointermove', ev => { if (ev.pointerId === id) mover(ev); });
+  an.addEventListener('pointerup', ev => { if (ev.pointerId === id) soltar(); });
+  an.addEventListener('pointercancel', soltar);
+  setInterval(() => { if (stickDir && estado === 'jogando') atacar(stickDir); }, 300);
+  const bp = el('bPular'), ba = el('bAbaixar');
+  bp.addEventListener('pointerdown', ev => { ev.preventDefault(); pular(); });
+  ba.addEventListener('pointerdown', ev => { ev.preventDefault(); ba.setPointerCapture(ev.pointerId); ba.classList.add('on'); abaixar(true); });
+  for (const t of ['pointerup','pointercancel']) ba.addEventListener(t, () => { ba.classList.remove('on'); abaixar(false); });
+}
+window.addEventListener('keydown', ev => {
+  if (estado !== 'jogando' || painel || ev.repeat) return;
+  if (ev.code === 'ArrowUp' || ev.code === 'KeyX') pular();
+  else if (ev.code === 'ArrowDown' || ev.code === 'KeyC') abaixar(true);
+});
+window.addEventListener('keyup', ev => { if (ev.code === 'ArrowDown' || ev.code === 'KeyC') abaixar(false); });
 el('oTremor').addEventListener('click', () => { dados.opcoes.tremor = !dados.opcoes.tremor; salvarDados(); montarOpcoes(); });
 el('oSom').addEventListener('click', () => {
   dados.opcoes.som = !dados.opcoes.som; mudo = !dados.opcoes.som; salvarDados(); montarOpcoes();
