@@ -88,6 +88,22 @@
   #telaMenu { gap:9px; } .menu { padding:11px 24px !important; } #telaMenu h1 { margin-bottom:4px; }
   .barraXp { flex:none !important; height:12px; background:#33375e; border-radius:6px; overflow:hidden; } .barraXp i { display:block; height:100%; background:linear-gradient(90deg,#ff3b4a,#ffd84a); }
   .perfilGrade { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .perfilGrade div { background:#1c1f42; border-radius:10px; padding:10px; } .perfilGrade b { display:block; font-size:20px; } .perfilGrade small { color:#b9bddc; font-size:12px; }
+  #telaLogin { position:fixed; inset:0; z-index:9; display:none; flex-direction:column; align-items:center; justify-content:center; gap:14px; background:radial-gradient(ellipse at 50% 30%,#2a1840,#07081a 70%); padding:20px; }
+  #telaLogin.ativo { display:flex; }
+  #telaLogin h1 { text-align:center; margin-bottom:12px; }
+  .bLogin { width:min(340px,100%); display:flex; align-items:center; justify-content:center; gap:12px; padding:14px 18px; border:0; border-radius:12px; font-size:16px; font-weight:800; cursor:pointer; box-shadow:0 4px 18px #0008; transition:transform .12s; }
+  .bLogin:hover { transform:scale(1.04); } .bLogin svg { width:22px; height:22px; }
+  #bGoogle { background:#fff; color:#222; } #bApple { background:#000; color:#fff; border:1px solid #555; } #bConvidado { background:#2a2f5e; color:#fff; border:1px solid #6a70b0; }
+  #cartaoPerfil { position:fixed; left:16px; top:16px; z-index:4; display:flex; align-items:center; gap:12px; padding:8px 18px 8px 8px; border-radius:40px; background:linear-gradient(#1b1f4acc,#0b0c1ecc); border:2px solid #ffffff44; color:#fff; text-align:left; cursor:pointer; }
+  #cartaoPerfil:hover { border-color:#6fe3ff; } #cartaoPerfil b { display:block; font-size:16px; letter-spacing:1px; } #cartaoPerfil small { color:#cfd3f5; font-size:12px; font-weight:700; }
+  .foto { display:inline-flex; align-items:center; justify-content:center; width:54px; height:54px; border-radius:50%; background-size:cover; background-position:center; border:3px solid #fff; font-size:28px; flex:none; }
+  .foto.grande { width:96px; height:96px; font-size:50px; margin:0 auto; }
+  .foto.adm { border:3px solid #ffd84a; animation:bordaOuro 1.4s linear infinite; }
+  @keyframes bordaOuro { 0%,100% { box-shadow:0 0 6px #ffd84a, 0 0 14px #ff9a00; border-color:#ffd84a; } 50% { box-shadow:0 0 16px #fff2a0, 0 0 30px #ffb300; border-color:#fff2a0; } }
+  .tagAdm { color:#ffd84a; font-weight:900; text-shadow:0 0 8px #ffb300, 0 0 16px #ff9a00; letter-spacing:1px; animation:brilhoOuro 1.6s ease-in-out infinite; }
+  @keyframes brilhoOuro { 50% { text-shadow:0 0 14px #fff2a0, 0 0 26px #ffb300; } }
+  .avatares { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; } .avatares .foto { width:46px; height:46px; font-size:24px; cursor:pointer; border-width:3px; } .avatares .foto.sel { border-color:#6fe3ff; box-shadow:0 0 10px #6fe3ff; }
+  .campo { padding:11px; border-radius:8px; border:2px solid #444a80; background:#0b0c1e; color:#fff; font-weight:800; width:100%; box-sizing:border-box; }
   .link { background:none; border:0; color:#cfd3f5; font-size:14px; text-decoration:underline; }
   #saldoMenu, #saldoLoja { color:#ffd84a; font-weight:800; font-size:17px; }
   @media (max-width:760px) { #telaMenu { align-items:center; justify-content:safe flex-end; padding:16px; } #telaMenu h1, .menu { text-align:center; } }
@@ -221,15 +237,23 @@
 </div>
 <button id="bPausa" aria-label="Pausar">II</button>
 
+<div id="telaLogin">
+  <h1>Stickman<span>Sombra do Dojo</span></h1>
+  <button class="bLogin" id="bGoogle"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 010-9.4l-7.9-6.1a24 24 0 000 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Continuar com Google</button>
+  <button class="bLogin" id="bApple"><svg viewBox="0 0 24 24" fill="#fff"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.300-.8 1.500 0 2 .8 3.300.8 1.400 0 2.300-1.200 3.100-2.500 1-1.400 1.400-2.800 1.400-2.900-.1 0-2.800-1.100-2.800-4.100zM13.900 5.200c.7-.9 1.200-2 1-3.200-1 .1-2.300.7-3 1.600-.7.800-1.200 2-1.100 3.100 1.100.1 2.300-.6 3.100-1.500z"/></svg>Continuar com Apple / iPhone</button>
+  <button class="bLogin" id="bConvidado">Jogar como Convidado</button>
+  <p style="color:#8a8fb5;font-size:12px;max-width:340px;text-align:center">Seu perfil fica salvo só neste navegador.</p>
+</div>
+<div id="cartaoPerfil" class="oculta" role="button" tabindex="0"><span class="foto" id="cFoto"></span><span><b id="cNome"></b><small id="cNivel"></small></span></div>
+
 <div id="telaMenu" class="oculta">
   <h1>Stickman<span>Sombra do Dojo</span></h1>
   <button class="menu" id="bJogar">JOGAR<small id="subJogar"></small></button>
   <button class="menu" id="bOnline">JOGAR ONLINE<small id="subOnline">Com amigos, em qualquer lugar</small></button>
   <button class="menu" id="bLoja">LOJA DE MELHORIAS<small>Gaste suas moedas</small></button>
   <button class="menu" id="bOpcoes">OPÇÕES<small>Tremor, som e faixa</small></button>
-  <button class="menu" id="bPerfil">PERFIL<small id="subPerfil"></small></button>
   <div id="saldoMenu"></div>
-  <button class="link" id="bFases">Escolher fase</button> <button class="link" id="bAdm">ADM</button>
+  <button class="link" id="bFases">Escolher fase</button> <button class="link oculta" id="bAdm" style="color:#ffd84a;font-weight:900;text-decoration:none">👑 Painel ADM</button>
   <p style="color:#b9bddc;text-align:right">← → ou A D: atacar &nbsp; Espaço: especial &nbsp; Q W E: poderes &nbsp; ↑ pular &nbsp; ↓ abaixar</p>
   <button id="bBau" class="pronto" aria-label="Baú Ninja">
     <svg viewBox="0 0 64 56" width="54" height="48" aria-hidden="true"><use href="#iconeBau"/></svg>
@@ -350,10 +374,26 @@
   </div>
 </div>
 
+<div id="painelConta" class="painel oculta" style="z-index:12">
+  <div class="caixa">
+    <h2 id="contaTitulo">Editar Perfil</h2>
+    <span class="foto grande" id="contaFoto"></span>
+    <div class="avatares" id="contaAvatares"></div>
+    <button class="secundario" id="contaFotoBt">📷 ESCOLHER FOTO DO APARELHO</button>
+    <input type="file" id="contaArq" accept="image/*" class="oculta">
+    <input class="campo" id="contaNome" maxlength="14" placeholder="Seu nickname">
+    <div id="contaExtra">
+      <div class="item"><div><b>Acesso do Criador</b><small id="contaAdmMsg">Senha ADM</small></div><input class="campo" id="contaAdmSenha" type="password" placeholder="••••••" autocomplete="off" style="width:120px"></div>
+      <button class="secundario" id="contaStats">VER ESTATÍSTICAS</button>
+      <button class="secundario" id="contaSair" style="border-color:#ff5a64;color:#ff9aa0">SAIR DA CONTA</button>
+    </div>
+    <button class="principal" id="contaOk">SALVAR</button>
+    <button class="secundario" data-fechar id="contaFechar">FECHAR</button>
+  </div>
+</div>
 <div id="painelPerfil" class="painel oculta">
   <div class="caixa">
     <h2>Perfil</h2>
-    <div class="item"><div><b>Apelido</b></div><input id="pNome" maxlength="14" placeholder="Ninja" style="flex:1;min-width:0;padding:10px;border-radius:8px;border:2px solid #444a80;background:#0b0c1e;color:#fff;font-weight:800"></div>
     <div id="pCorpo"></div>
     <button class="secundario" data-fechar>FECHAR</button>
   </div>
@@ -361,12 +401,10 @@
 <div id="painelAdm" class="painel oculta">
   <div class="caixa">
     <h2>Painel ADM</h2>
-    <div id="admLogin">
-      <div class="item"><div><b>Código de ADM</b><small id="admMsg">Só o dono do jogo tem o código.</small></div></div>
-      <input id="admCod" type="password" placeholder="Digite o código" autocomplete="off" style="padding:12px;border-radius:8px;border:2px solid #444a80;background:#0b0c1e;color:#fff;font-weight:800;margin:8px 0">
-      <button class="principal" id="admOk">ENTRAR</button>
-    </div>
+    <div id="admLogin" class="oculta"><small id="admMsg"></small><input id="admCod" class="oculta"><button id="admOk" class="oculta"></button></div>
     <div id="admFerr" class="oculta">
+      <div class="item"><div><b>👑 Invencibilidade (God Mode)</b><small>Nenhum golpe te machuca</small></div><button id="admGod"></button></div>
+      <div class="item"><div><b>👑 Hit-Kill</b><small>Mata chefes com 1 golpe</small></div><button id="admHit"></button></div>
       <div class="item"><div><b>Liberar todas as skins</b><small>Armas, auras, acessórios, evolução 4D/8D e talismãs</small></div><button id="admSkins">LIBERAR</button></div>
       <div class="item"><div><b>+10.000 moedas</b></div><button id="admMoedas">DAR</button></div>
       <div class="item"><div><b>Liberar as 300 fases</b></div><button id="admFases">LIBERAR</button></div>
@@ -521,7 +559,7 @@ const EVOLUCOES = {
 };
 function lerDados() {
   const d = { moedas:0, arma:'padrao', armas:{ padrao:true }, equip:{ bomba:false, clone:false }, estilo:{ aura:null, acessorio:null },
-              melhorias:{ espada:0, dash:0, furia:0, ganancia:0 }, opcoes:{ tremor:true, som:true, faixa:'vermelha', analogico:true }, bauProx:0, bonusFuria:false, talismas:{}, talisma:null, evo:3, evoCompra:{ 4:false, 8:false }, xp:0, stats:{ abates:0, fases:0, combo:0 }, adm:false, nome:'' };
+              melhorias:{ espada:0, dash:0, furia:0, ganancia:0 }, opcoes:{ tremor:true, som:true, faixa:'vermelha', analogico:true }, bauProx:0, bonusFuria:false, talismas:{}, talisma:null, evo:3, evoCompra:{ 4:false, 8:false }, xp:0, stats:{ abates:0, fases:0, combo:0 }, adm:false, nome:'', god:false, hitkill:false, conta:{ logado:false, tipo:'', foto:'av:0' } };
   try {
     const g = JSON.parse(localStorage.getItem('sombraDojoNotebook'));
     if (g) {
@@ -530,6 +568,9 @@ function lerDados() {
       Object.assign(d.opcoes, g.opcoes);
       d.bauProx = Math.min(Math.max(0, Number(g.bauProx) || 0), Date.now() + 180000); d.bonusFuria = !!g.bonusFuria;
       d.xp = Math.max(0, Math.min(490050, Math.floor(Number(g.xp) || 0))); d.adm = g.adm === true;
+      d.god = g.god === true; d.hitkill = g.hitkill === true;
+      if (g.conta) { d.conta.logado = g.conta.logado === true; d.conta.tipo = ['google','apple','convidado'].includes(g.conta.tipo) ? g.conta.tipo : '';
+        const f = g.conta.foto; if (typeof f === 'string' && (/^av:[0-5]$/.test(f) || (/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(f) && f.length < 300000))) d.conta.foto = f; }
       d.nome = typeof g.nome === 'string' ? g.nome.replace(/[<>&"']/g, '').slice(0, 14) : '';
       for (const k in d.stats) d.stats[k] = Math.max(0, Math.floor(Number(g.stats && g.stats[k]) || 0));
       d.opcoes.analogico = d.opcoes.analogico !== false;
@@ -569,6 +610,11 @@ function pular() {
   j.salto = 0.55; j.saltoMax = 0.55; cdPulo = 0.9; j.agacha = false; SOM.arremesso && SOM.arremesso();
 }
 function abaixar(v) { if (net.ativo && net.papel === 'guest') return; jogador.agacha = !!v && estado === 'jogando'; }
+const ADM_SENHA = 'DONO2026';   // <<< troque a senha de dono aqui
+const AVATARES = [['🥷','#c8242f'],['🥷','#2a7fd0'],['🥷','#2e9e57'],['🥷','#8a3fd0'],['🥷','#d08a1f'],['🥷','#444a60']];
+function estiloFoto(f) { if (/^av:/.test(f)) return 'background:' + AVATARES[+f.slice(3)][1]; return 'background-image:url(' + f + ')'; }
+function pintarFoto(elem, f, adm) { elem.className = elem.className.replace(/ ?adm/g, '') + (adm ? ' adm' : ''); elem.setAttribute('style', estiloFoto(f)); elem.textContent = /^av:/.test(f) ? AVATARES[+f.slice(3)][0] : ''; }
+function nomeJogador() { return dados.nome || 'Ninja'; }
 const nv = k => dados.melhorias[k];
 const nvDash = () => Math.min(10, dados.melhorias.dash);
 const talAtivo = id => dados.talisma === id && !!dados.talismas[id];
@@ -1235,6 +1281,7 @@ function soltarItem(e, item, dir) {
 
 function acertar(e, dir, fonte) {
   if (!vivo(e)) return;
+  if (dados.adm && dados.hitkill) e.hp = Math.min(e.hp, 0.5);
   if (e.shogun) { golpeNoShogun(e, dir, fonte); return; }
   const comLamina = fonte === 'golpe' && jogador.tipoGolpe === 'espada';
   const dupla = fonte === 'golpe' && dados.arma === 'dupla';
@@ -2191,6 +2238,7 @@ function explodirBomba() {
 function ferirJogador(e) {
   const j = jogador;
   if (despertar > 0) return;
+  if (dados.adm && dados.god) return;
   if (j.salto > 0 || (j.agacha && e && e.estado === undefined)) { pushTexto({ x:j.x, y:200, txt:'ESQUIVOU!', cor:'#6fe3ff', t:0.7, tam:22 }); return; }
   if (talAtivo('trovao') && tempoTrovao <= 0) { tempoTrovao = 25; j.invencivel = 0.6; pushTexto({ x:j.x, y:200, txt:'TROVÃO BLOQUEOU!', cor:'#9fd0ff', t:1, tam:24 }); SOM.metal(); return; }
   if (bombaPronta()) { explodirBomba(); return; }
@@ -3763,7 +3811,6 @@ function montarPerfil() {
   const nvl = nivelDe(dados.xp), pt = patenteDe(nvl), a = xpDoNivel(nvl), b = xpDoNivel(Math.min(NIV_MAX, nvl+1));
   const pct = nvl >= NIV_MAX ? 100 : Math.round((dados.xp - a)/(b - a)*100);
   const nTal = Object.keys(dados.talismas).length, concl = hist.concluidas.filter(Boolean).length;
-  el('pNome').value = dados.nome || '';
   el('pCorpo').innerHTML = `<div class="item" style="flex-direction:column;align-items:stretch"><div style="display:flex;justify-content:space-between"><b style="font-size:22px;color:${pt[2]}">${pt[1].toUpperCase()}</b><b style="font-size:22px">NÍVEL ${nvl}</b></div>
     <div class="barraXp"><i style="width:${pct}%"></i></div><small>${nvl >= NIV_MAX ? 'Nível máximo!' : (dados.xp - a) + ' / ' + (b - a) + ' XP para o nível ' + (nvl+1)}</small></div>
     <div class="perfilGrade">
@@ -3778,12 +3825,13 @@ function montarPerfil() {
 function montarAdm() {
   el('admLogin').classList.toggle('oculta', dados.adm);
   el('admFerr').classList.toggle('oculta', !dados.adm);
-  el('admNivel').textContent = 'Agora: nível ' + nivelDe(dados.xp);
+  el('admNivel').textContent = 'Agora: nível ' + nivelDe(dados.xp); montarToggles();
   el('admMsg').textContent = 'Só o dono do jogo tem o código.'; el('admCod').value = '';
 }
 function abrirPainel(nome) {
   painel = nome;
   if (nome === 'perfil') montarPerfil();
+  if (nome === 'conta') montarConta();
   if (nome === 'adm') montarAdm();
   if (nome === 'loja') montarLoja();
   if (nome === 'opcoes') montarOpcoes();
@@ -3806,7 +3854,18 @@ function mostrarTelas() {
   el('painelOnline').classList.toggle('oculta', painel !== 'online');
   el('painelPerfil').classList.toggle('oculta', painel !== 'perfil');
   el('painelAdm').classList.toggle('oculta', painel !== 'adm');
-  { const nvl = nivelDe(dados.xp); el('subPerfil').textContent = 'Nível ' + nvl + ' · ' + patenteDe(nvl)[1]; }
+  { const logado = dados.conta.logado, noMenu = estado === 'menu';
+    el('telaLogin').classList.toggle('ativo', noMenu && !logado);
+    el('cartaoPerfil').classList.toggle('oculta', !(noMenu && logado) || painel === 'conta');
+    el('painelConta').classList.toggle('oculta', painel !== 'conta');
+    el('bAdm').classList.toggle('oculta', !dados.adm);
+    if (logado) {
+      const nvl = nivelDe(dados.xp);
+      pintarFoto(el('cFoto'), dados.conta.foto, dados.adm);
+      el('cNome').innerHTML = ''; el('cNome').appendChild(document.createTextNode(nomeJogador()));
+      if (dados.adm) { const t = document.createElement('span'); t.className = 'tagAdm'; t.textContent = ' 👑 ADM'; el('cNome').appendChild(t); }
+      el('cNivel').textContent = 'Nv ' + nvl + ' · ' + patenteDe(nvl)[1];
+    } } 
   el('controleTela').classList.toggle('ativo', estado === 'jogando' && dados.opcoes.analogico !== false);
   if (estado !== 'jogando') { jogador && (jogador.agacha = false); }
   if (painel === 'online') netDesenharPainel();
@@ -3895,15 +3954,71 @@ el('bOpcoesPausa').addEventListener('click', () => abrirPainel('opcoes'));
 el('bFases').addEventListener('click', () => { estado = 'fases'; capitulo = Math.floor((faseAtual()-1)/10); montarFases(); mostrarTelas(); });
 document.querySelectorAll('[data-fechar]').forEach(b => b.addEventListener('click', () => { painel = null; mostrarTelas(); }));
 el('oAnalog').addEventListener('click', () => { dados.opcoes.analogico = !(dados.opcoes.analogico !== false); salvarDados(); montarOpcoes(); });
-el('bPerfil').addEventListener('click', () => abrirPainel('perfil'));
-el('bAdm').addEventListener('click', () => abrirPainel('adm'));
-el('pNome').addEventListener('input', ev => { dados.nome = ev.target.value.replace(/[<>&"']/g, '').slice(0, 14); salvarDados(); });
-function admEntrar() {
-  if (el('admCod').value.trim().toLowerCase() === 'miguel') { dados.adm = true; salvarDados(); montarAdm(); }
-  else { el('admMsg').textContent = 'Código errado.'; el('admMsg').style.color = '#ff5a64'; el('admCod').value = ''; }
+let rasc = { foto:'av:0', nome:'', tipo:'' }, modoConta = 'editar';
+function montarConta() {
+  const login = modoConta === 'login';
+  el('contaTitulo').textContent = login ? 'Crie seu Perfil' : 'Editar Perfil';
+  el('contaOk').textContent = login ? 'ENTRAR NO JOGO' : 'SALVAR';
+  el('contaExtra').classList.toggle('oculta', login);
+  el('contaFechar').classList.toggle('oculta', false);
+  el('contaNome').value = rasc.nome;
+  el('contaAdmSenha').value = ''; el('contaAdmMsg').textContent = dados.adm ? '👑 Modo ADM ativo' : 'Senha ADM';
+  pintarFoto(el('contaFoto'), rasc.foto, !login && dados.adm);
+  const box = el('contaAvatares'); box.innerHTML = '';
+  AVATARES.forEach((a, i) => { const f = document.createElement('span'); f.className = 'foto' + (rasc.foto === 'av:' + i ? ' sel' : ''); f.setAttribute('style', estiloFoto('av:' + i)); f.textContent = a[0];
+    f.addEventListener('click', () => { rasc.foto = 'av:' + i; montarConta(); }); box.appendChild(f); });
 }
-el('admOk').addEventListener('click', admEntrar);
-el('admCod').addEventListener('keydown', ev => { if (ev.key === 'Enter') admEntrar(); });
+function abrirConta(login) {
+  modoConta = login ? 'login' : 'editar';
+  rasc = { foto: dados.conta.foto, nome: dados.nome || '', tipo: dados.conta.tipo };
+  abrirPainel('conta');
+}
+function entrarConta(tipo) { abrirConta(true); rasc.tipo = tipo; if (tipo === 'convidado' && !rasc.nome) rasc.nome = 'Convidado'; montarConta(); }
+function ativarAdm() {
+  dados.adm = true;
+  for (const k in ARSENAL_CHAVES) dados.armas[k] = true;
+  dados.evoCompra[4] = dados.evoCompra[8] = true; dados.evo = 8;
+  for (const k of TAL_ORDEM) dados.talismas[k] = true;
+  dados.moedas = 999999999; hist.liberada = TOTAL_HIST; salvarHistoria(); salvarDados();
+}
+el('bGoogle').addEventListener('click', () => entrarConta('google'));
+el('bApple').addEventListener('click', () => entrarConta('apple'));
+el('bConvidado').addEventListener('click', () => entrarConta('convidado'));
+el('cartaoPerfil').addEventListener('click', () => abrirConta(false));
+el('contaNome').addEventListener('input', ev => { rasc.nome = ev.target.value.replace(/[<>&"']/g, '').slice(0, 14); });
+el('contaFotoBt').addEventListener('click', () => el('contaArq').click());
+el('contaArq').addEventListener('change', ev => {
+  const f = ev.target.files[0]; if (!f || !/^image\//.test(f.type)) return;
+  const fr = new FileReader();
+  fr.onload = () => { const im = new Image(); im.onload = () => {
+    const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), m = Math.min(im.width, im.height);
+    x.drawImage(im, (im.width - m)/2, (im.height - m)/2, m, m, 0, 0, 128, 128);
+    rasc.foto = c.toDataURL('image/jpeg', 0.82); montarConta(); }; im.src = fr.result; };
+  fr.readAsDataURL(f); ev.target.value = '';
+});
+el('contaOk').addEventListener('click', () => {
+  const login = modoConta === 'login';
+  dados.nome = (rasc.nome || '').trim() || (rasc.tipo === 'convidado' ? 'Convidado' : 'Ninja');
+  dados.conta.foto = rasc.foto;
+  if (login) { dados.conta.logado = true; dados.conta.tipo = rasc.tipo; }
+  const senha = el('contaAdmSenha').value;
+  if (!login && senha) {
+    if (senha === ADM_SENHA) ativarAdm(); else { el('contaAdmMsg').textContent = 'Senha errada'; el('contaAdmSenha').value = ''; salvarDados(); return; }
+  }
+  salvarDados(); painel = null; mostrarTelas();
+});
+el('contaStats').addEventListener('click', () => abrirPainel('perfil'));
+el('contaSair').addEventListener('click', () => {
+  dados.conta.logado = false; dados.conta.tipo = ''; dados.adm = false; dados.god = false; dados.hitkill = false; salvarDados(); painel = null; mostrarTelas();
+});
+el('bAdm').addEventListener('click', () => abrirPainel('adm'));
+function admEntrar() {
+
+}
+function montarToggles() {
+  for (const [id, k] of [['admGod','god'],['admHit','hitkill']]) { el(id).textContent = dados[k] ? 'LIGADO' : 'DESLIGADO'; el(id).setAttribute('aria-pressed', String(!!dados[k])); }
+}
+for (const [id, k] of [['admGod','god'],['admHit','hitkill']]) el(id).addEventListener('click', () => { if (!dados.adm) return; dados[k] = !dados[k]; salvarDados(); montarToggles(); });
 function admMsg(t) { el('admNivel').textContent = t; }
 el('admSkins').addEventListener('click', () => {
   if (!dados.adm) return;
