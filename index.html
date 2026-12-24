@@ -85,7 +85,11 @@
   .bAcao { position:absolute; right:22px; width:96px; height:62px; border-radius:14px; pointer-events:auto; touch-action:none; border:2px solid #6fe3ff; background:#0b0c1ecc; color:#fff; font-weight:900; letter-spacing:1px; font-size:14px; user-select:none; }
   .bAcao.on { background:#2a7fd0; }
   #bPular { bottom:98px; } #bAbaixar { bottom:22px; }
-  #telaMenu { gap:9px; } .menu { padding:11px 24px !important; } #telaMenu h1 { margin-bottom:4px; }
+  .chip { padding:6px 10px; border-radius:999px; border:1px solid #6b5bd6; background:#1a1633; color:#d8d2ff; font:700 13px sans-serif; cursor:pointer; }
+  .chip.sel { background:#7b5cff; color:#fff; }
+  .codLinha { display:flex; align-items:center; justify-content:space-between; gap:8px; background:#120f26; border-radius:8px; padding:6px 8px; font:700 14px monospace; }
+  .codLinha.usado { opacity:.45; text-decoration:line-through; }
+  #telaMenu { gap:7px; } .menu { padding:9px 24px !important; } #telaMenu h1 { margin-bottom:4px; }
   .barraXp { flex:none !important; height:12px; background:#33375e; border-radius:6px; overflow:hidden; } .barraXp i { display:block; height:100%; background:linear-gradient(90deg,#ff3b4a,#ffd84a); }
   .perfilGrade { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .perfilGrade div { background:#1c1f42; border-radius:10px; padding:10px; } .perfilGrade b { display:block; font-size:20px; } .perfilGrade small { color:#b9bddc; font-size:12px; }
   #telaLogin { position:fixed; inset:0; z-index:9; display:none; flex-direction:column; align-items:center; justify-content:center; gap:14px; background:radial-gradient(ellipse at 50% 30%,#2a1840,#07081a 70%); padding:20px; }
@@ -113,6 +117,47 @@
   #hudEditor .hudB { cursor:grab; } #hudEditor .hudB.sel { outline:4px dashed #ffd84a; outline-offset:4px; }
   #hudPainel { position:absolute; left:50%; top:12px; transform:translateX(-50%); width:min(440px,94vw); background:#12142e; border:2px solid #6fe3ff; border-radius:14px; padding:12px 16px; display:flex; flex-direction:column; gap:8px; z-index:2; text-align:center; }
   #hudPainel label { display:flex; align-items:center; gap:10px; font-size:13px; font-weight:800; } #hudPainel input[type=range] { flex:1; } #hudPainel .lin { display:flex; gap:8px; } #hudPainel .lin button { flex:1; padding:11px; border:0; border-radius:8px; font-weight:800; background:#33375e; color:#fff; } #hudPainel .lin button.v { background:#2e9e57; }
+  #painelLenda .caixa { width:min(620px,100%); border-color:#a35cff; box-shadow:0 0 28px #7a2cff55; background:linear-gradient(#171034,#0c0a1e); }
+  @media (min-width:761px) { #painelLenda { background:linear-gradient(to right, rgba(3,4,14,.1), rgba(3,4,14,.88) 42%); } #painelLenda .caixa { margin-right:3vw; } }
+  #painelLenda h2 { color:#d9b8ff; text-shadow:0 0 14px #a35cff; }
+  #lHead { display:flex; justify-content:space-between; align-items:center; background:#1c1440; border-radius:12px; padding:10px 14px; margin-bottom:10px; } #lHead b { font-size:20px; letter-spacing:2px; } #lHead small { display:block; color:#b9bddc; } .lMoedas { font-weight:900; color:#ffd84a; font-size:20px; }
+  .lAbas { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:10px; } .lAbas button { border:0; border-bottom:4px solid transparent; background:#1c1f42; border-radius:8px; padding:10px 4px; font-weight:800; font-size:12px; letter-spacing:.5px; color:#fff; } .lAbas button[aria-selected="true"] { border-bottom-color:#a35cff; background:#33276a; }
+  #lCorpo { display:flex; flex-direction:column; gap:8px; max-height:52vh; overflow:auto; margin-bottom:10px; padding-right:2px; }
+  .lCard { display:flex; align-items:center; gap:10px; background:#1a1840; border-left:5px solid var(--c,#a35cff); border-radius:10px; padding:10px 12px; } .lCard > div { flex:1; min-width:0; } .lCard b { display:block; } .lCard small { display:block; color:#b9bddc; font-size:12px; } .lCard button { flex:none; min-width:92px; padding:10px 8px; border:0; border-radius:8px; font-weight:900; background:#7a2cff; color:#fff; } .lCard button:disabled { background:#33375e; color:#8a8fb5; } .lCard.eq { box-shadow:0 0 0 2px #6dff9a inset; } .lCard.bloq { opacity:.6; }
+  .lBarra { height:8px; background:#33375e; border-radius:4px; overflow:hidden; margin-top:4px; } .lBarra i { display:block; height:100%; background:linear-gradient(90deg,#a35cff,#ff7bf0); }
+  .lChips { display:flex; flex-wrap:wrap; gap:6px; } .lChips button { border:0; border-radius:14px; padding:7px 12px; background:#242a55; color:#fff; font-weight:800; font-size:12px; } .lChips button[aria-selected="true"] { background:#7a2cff; }
+  .tagLenda { color:#ff7bf0; font-weight:900; font-size:11px; letter-spacing:1px; }
+  .hudB[data-id=gel] { border-color:#6fe3ff; } .hudB[data-id=som] { border-color:#b04dff; background:radial-gradient(#7a2cffcc,#12061fcc); } .hudB[data-id=tel] { border-color:#6dff9a; background:radial-gradient(#2e9e57cc,#06180fcc); } .hudB.rec { filter:grayscale(.7) brightness(.65); }
+  #painelHerois { position:fixed; inset:0; z-index:6; display:none; flex-direction:column; color:#fff; font-family:inherit; }
+  #painelHerois.ativo { display:flex; }
+  body.herois #bBau { display:none !important; }
+  #hTopo { flex:none; height:58px; display:flex; align-items:center; gap:14px; padding:0 14px; background:linear-gradient(#030820f2,#050d2ecc); border-bottom:2px solid #2d5b9e; }
+  #hTopo h2 { margin:0; font-size:24px; letter-spacing:3px; flex:1; } #hVoltar { width:44px; height:40px; border:0; background:none; color:#fff; font-size:28px; cursor:pointer; }
+  .hChip { display:flex; align-items:center; gap:8px; padding:6px 14px; border-radius:8px; background:#07143a; border:2px solid #2d5b9e; font-weight:900; font-size:16px; min-width:92px; justify-content:center; }
+  #hCols { flex:1; min-height:0; display:grid; grid-template-columns:minmax(270px,33%) 1fr minmax(260px,29%); gap:12px; padding:12px; }
+  .hPanel { background:rgba(4,10,30,.92); border:2px solid #2d5b9e; border-radius:10px; padding:10px; overflow:auto; box-shadow:0 0 22px #1a4a9a44 inset; min-height:0; }
+  .hPanel h3 { margin:0 0 8px; text-align:center; letter-spacing:3px; font-size:15px; color:#cfe0ff; border-bottom:1px solid #1f3d70; padding-bottom:6px; }
+  #hGrade { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; } @media (min-width:1000px) { #hGrade { grid-template-columns:repeat(3,1fr); } }
+  .hCard { position:relative; border-radius:8px; border:2px solid #243a66; overflow:hidden; cursor:pointer; background:#000; aspect-ratio:3/4; padding:0; color:#fff; } .hCard canvas { position:static !important; inset:auto !important; pointer-events:none; width:100% !important; height:100% !important; display:block; }
+  .hCard .hNomeC { position:absolute; left:0; right:0; bottom:0; padding:14px 4px 4px; text-align:center; font-weight:900; font-size:13px; letter-spacing:.5px; background:linear-gradient(transparent,#000d); text-shadow:0 1px 2px #000; }
+  .hCard small { display:block; font-size:11px; color:#ffe08a; }
+  .hCard .cad { position:absolute; left:6px; top:6px; font-size:20px; filter:drop-shadow(0 0 3px #000); }
+  .hCard .eqT { position:absolute; right:6px; top:6px; background:#2e9e57; border-radius:6px; padding:2px 6px; font-size:10px; font-weight:900; }
+  .hCard.sel { border-color:#ffcc33; box-shadow:0 0 14px #ffcc33, 0 0 4px #ffcc33 inset; animation:hBrilho 1.4s ease-in-out infinite; }
+  @keyframes hBrilho { 50% { box-shadow:0 0 24px #ffe38a, 0 0 8px #ffcc33 inset; } }
+  #hCentro { display:flex; flex-direction:column; align-items:center; min-height:0; gap:8px; } #hNome { font-size:clamp(22px,3.4vw,36px); font-weight:900; color:#ffcc33; letter-spacing:2px; text-shadow:0 2px 0 #5a3a00, 0 0 14px #ffcc3388; text-align:center; }
+  .hBtn { border:2px solid #4aa0ff; background:linear-gradient(#143a7a,#0a1f4a); color:#fff; font-weight:900; letter-spacing:1px; border-radius:10px; padding:9px 18px; cursor:pointer; font-size:14px; } .hBtn:disabled { opacity:.5; cursor:default; } .hBtn.ouro { border-color:#ffcc33; background:linear-gradient(#a06a00,#5a3a00); } .hBtn.verde { border-color:#6dff9a; background:linear-gradient(#1f7a3a,#0a3a1a); }
+  #hPalco { flex:1; width:100%; min-height:120px; } #hAcao { width:100%; display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; font-size:13px; } #hAcao .req { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; } #hAcao .req span { background:#07143acc; border:1px solid #2d5b9e; border-radius:6px; padding:3px 8px; font-weight:800; } .ok { color:#6dff9a; } .no { color:#ff7a7a; }
+  #hEvos { display:flex; gap:6px; }
+  .hNivelL { display:flex; align-items:center; justify-content:space-between; } .hNivelL b { font-size:22px; } .hEstrelas { font-size:22px; letter-spacing:2px; color:#4a5a80; } .hEstrelas i { color:#ffcc33; font-style:normal; text-shadow:0 0 8px #ffcc33; }
+  .hXp { height:10px; background:#10193a; border-radius:5px; overflow:hidden; border:1px solid #2d5b9e; margin:6px 0 10px; } .hXp i { display:block; height:100%; background:linear-gradient(90deg,#ffcc33,#ff8a2a); }
+  .hStat { display:flex; align-items:center; gap:8px; padding:5px 2px; border-bottom:1px solid #14284f; font-weight:900; letter-spacing:1px; } .hStat span:nth-child(2) { flex:1; } .hStat em { font-style:normal; color:#4dff7a; font-size:13px; }
+  .hUp { margin-top:8px; display:flex; gap:10px; align-items:center; } .hUp > div { flex:1; font-size:13px; font-weight:800; } .hHab { display:flex; gap:12px; justify-content:center; margin:8px 0; }
+  .hIco { width:62px; height:62px; border-radius:50%; border:3px solid var(--c); background:radial-gradient(#ffffff22,#000a); font-size:28px; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 0 12px var(--c); position:relative; color:#fff; padding:0; } .hIco.sel { outline:3px solid #ffcc33; } .hIco.bl { filter:grayscale(1) brightness(.55); box-shadow:none; } .hIco small { position:absolute; bottom:-6px; background:#000c; border-radius:6px; font-size:10px; padding:0 4px; }
+  #hHabDesc { font-size:12px; color:#cfe0ff; text-align:center; min-height:48px; background:#07143a99; border-radius:8px; padding:6px; }
+  #hHistoria { position:fixed; inset:0; z-index:20; background:rgba(0,4,20,.85); display:none; align-items:center; justify-content:center; padding:20px; } #hHistoria.ativo { display:flex; } #hHistoria > div { max-width:460px; background:#08123a; border:2px solid #4aa0ff; border-radius:12px; padding:20px; text-align:center; }
+  @media (max-width:920px) { #hCols { grid-template-columns:36% 1fr 33%; gap:8px; padding:8px; } #hGrade { grid-template-columns:repeat(2,1fr); gap:6px; } .hIco { width:50px; height:50px; font-size:22px; } #hTopo { height:48px; } #hTopo h2 { font-size:18px; } .hChip { padding:3px 8px; font-size:13px; min-width:0; } .hStat { font-size:13px; } }
+  @media (max-width:640px) and (orientation:portrait) { #hCols { grid-template-columns:1fr; grid-template-rows:none; overflow-y:auto; display:flex; flex-direction:column; } #hCentro { order:1; min-height:60vh; flex:none; } #hDireita { order:2; flex:none; } #hLista { order:3; flex:none; max-height:none; } #hGrade { grid-template-columns:repeat(3,1fr); } }
   .link { background:none; border:0; color:#cfd3f5; font-size:14px; text-decoration:underline; }
   #saldoMenu, #saldoLoja { color:#ffd84a; font-weight:800; font-size:17px; }
   @media (max-width:760px) { #telaMenu { align-items:center; justify-content:safe flex-end; padding:16px; } #telaMenu h1, .menu { text-align:center; } }
@@ -258,7 +303,9 @@
 <div id="telaMenu" class="oculta">
   <h1>Stickman<span>Sombra do Dojo</span></h1>
   <button class="menu" id="bJogar">JOGAR<small id="subJogar"></small></button>
+  <button class="menu" id="bPersonagem">PERSONAGEM<small>Heróis, atributos e habilidades</small></button>
   <button class="menu" id="bOnline">JOGAR ONLINE<small id="subOnline">Com amigos, em qualquer lugar</small></button>
+  <button class="menu" id="bLenda">MODO LENDA<small id="subLenda">10 chefões · missões · skins</small></button>
   <button class="menu" id="bLoja">LOJA DE MELHORIAS<small>Gaste suas moedas</small></button>
   <button class="menu" id="bOpcoes">OPÇÕES<small>Tremor, som e faixa</small></button>
   <div id="saldoMenu"></div>
@@ -386,6 +433,31 @@
   </div>
 </div>
 
+<div id="painelHerois">
+  <div id="hTopo"><button id="hVoltar" aria-label="Voltar">◀</button><h2>HERÓIS</h2>
+    <div class="hChip" id="hMoedas"></div><div class="hChip" id="hFrag"></div><div class="hChip" id="hNivel"></div></div>
+  <div id="hCols">
+    <div class="hPanel" id="hLista"><h3>HEROES</h3><div id="hGrade"></div></div>
+    <div id="hCentro">
+      <div id="hNome"></div>
+      <button class="hBtn" id="hHist">📖 HISTORY</button>
+      <div id="hPalco"></div>
+      <div id="hEvos"></div>
+      <div id="hAcao"></div>
+    </div>
+    <div class="hPanel" id="hDireita"></div>
+  </div>
+</div>
+<div id="hHistoria"><div><h2 id="hHistT" style="margin-top:0;color:#ffcc33"></h2><p id="hHistP" style="line-height:1.5"></p><button class="hBtn" id="hHistX">FECHAR</button></div></div>
+<div id="painelLenda" class="painel oculta">
+  <div class="caixa">
+    <h2>Modo Lenda do Dojo</h2>
+    <div id="lHead"></div>
+    <div class="lAbas" id="lAbas"><button data-l="chefes">CHEFÕES</button><button data-l="missoes">MISSÕES</button><button data-l="loja">SKINS</button><button data-l="evo">EVOLUÇÕES</button></div>
+    <div id="lCorpo"></div>
+    <button class="secundario" data-fechar>FECHAR</button>
+  </div>
+</div>
 <div id="painelConta" class="painel oculta" style="z-index:12">
   <div class="caixa">
     <h2 id="contaTitulo">Editar Perfil</h2>
@@ -421,6 +493,13 @@
       <div class="item"><div><b>+10.000 moedas</b></div><button id="admMoedas">DAR</button></div>
       <div class="item"><div><b>Liberar as 300 fases</b></div><button id="admFases">LIBERAR</button></div>
       <div class="item"><div><b>Subir 10 níveis</b><small id="admNivel"></small></div><button id="admNiv">SUBIR</button></div>
+      <div id="admCodBox" class="oculta">
+        <div class="item" style="display:block"><b>🔑 Códigos de uso único</b><small>Crie um código e dê para um amigo. Ele digita em Perfil → "Acesso do Criador".</small>
+          <div id="admCodTipos" style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">
+            <button class="chip" data-t="A">Painel ADM (só nesta sessão)</button><button class="chip" data-t="M">+10.000 moedas</button><button class="chip" data-t="S">Liberar skins</button></div>
+          <button id="admCodNovo">CRIAR CÓDIGO</button>
+          <div id="admCodLista" style="margin-top:8px;display:grid;gap:6px"></div></div>
+      </div>
       <div class="item"><div><b>Sair do modo ADM</b></div><button id="admSair">SAIR</button></div>
     </div>
     <button class="secundario" data-fechar>FECHAR</button>
@@ -465,8 +544,8 @@ const QUAL = { baixo:{ nivel:0, blur:0, part:0.2, max:60, tremor:0 }, medio:{ ni
 let Q = QUAL.ultra;
 { const d = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'shadowBlur');
   Object.defineProperty(ctx, 'shadowBlur', { configurable:true, get() { return d.get.call(ctx); }, set(v) { d.set.call(ctx, v * Q.blur); } }); }
-const HUD_IDS = ['esq','dir','esp','bot'], HUD_ROT = { esq:'◀ ATACAR', dir:'ATACAR ▶', esp:'ESPECIAL', bot:'AUTO-BOT' };
-const HUD_PADRAO = { esq:{ x:0.13, y:0.52, t:1, o:0.85 }, dir:{ x:0.87, y:0.52, t:1, o:0.85 }, esp:{ x:0.87, y:0.30, t:1, o:0.85 }, bot:{ x:0.13, y:0.30, t:0.8, o:0.85 } };
+const HUD_IDS = ['esq','dir','esp','bot','gel','som','tel'], HUD_ROT = { esq:'◀ ATACAR', dir:'ATACAR ▶', esp:'ESPECIAL', bot:'AUTO-BOT', gel:'❄ GELO', som:'🌑 SOMBRA', tel:'🌀 TELEPORTE' };
+const HUD_PADRAO = { esq:{ x:0.13, y:0.52, t:1, o:0.85 }, dir:{ x:0.87, y:0.52, t:1, o:0.85 }, esp:{ x:0.87, y:0.30, t:1, o:0.85 }, bot:{ x:0.13, y:0.30, t:0.8, o:0.85 }, gel:{ x:0.74, y:0.36, t:0.75, o:0.85 }, som:{ x:0.64, y:0.36, t:0.75, o:0.85 }, tel:{ x:0.74, y:0.58, t:0.75, o:0.85 } };
 
 /* ===================== CONSTANTES ===================== */
 const ARENA = 800;          // metade da largura do telhado
@@ -586,7 +665,7 @@ const EVOLUCOES = {
 };
 function lerDados() {
   const d = { moedas:0, arma:'padrao', armas:{ padrao:true }, equip:{ bomba:false, clone:false }, estilo:{ aura:null, acessorio:null },
-              melhorias:{ espada:0, dash:0, furia:0, ganancia:0 }, opcoes:{ tremor:true, som:true, faixa:'vermelha', analogico:true, grafico:'ultra', botoes:true }, hud:JSON.parse(JSON.stringify(HUD_PADRAO)), bauProx:0, bonusFuria:false, talismas:{}, talisma:null, evo:3, evoCompra:{ 4:false, 8:false }, xp:0, stats:{ abates:0, fases:0, combo:0 }, adm:false, nome:'', god:false, hitkill:false, conta:{ logado:false, tipo:'', foto:'av:0' } };
+              melhorias:{ espada:0, dash:0, furia:0, ganancia:0 }, opcoes:{ tremor:true, som:true, faixa:'vermelha', analogico:true, grafico:'ultra', botoes:true }, hud:JSON.parse(JSON.stringify(HUD_PADRAO)), bauProx:0, bonusFuria:false, talismas:{}, talisma:null, evo:3, evoCompra:{ 4:false, 8:false }, xp:0, stats:{ abates:0, fases:0, combo:0 }, adm:false, admTemp:false, dono:false, codGerados:[], codUsados:[], nome:'', god:false, hitkill:false, conta:{ logado:false, tipo:'', foto:'av:0' }, lenda:{ boss:{}, skins:{}, eq:Object.assign({}, SKIN_PADRAO), miss:{ dia:'', it:[], bonus:false } }, heroi:{ sel:'ninja', lv:{}, un:{ ninja:true } }, frag:0 };
   try {
     const g = JSON.parse(localStorage.getItem('sombraDojoNotebook'));
     if (g) {
@@ -596,6 +675,22 @@ function lerDados() {
       d.bauProx = Math.min(Math.max(0, Number(g.bauProx) || 0), Date.now() + 180000); d.bonusFuria = !!g.bonusFuria;
       d.xp = Math.max(0, Math.min(490050, Math.floor(Number(g.xp) || 0))); d.adm = g.adm === true;
       d.god = g.god === true; d.hitkill = g.hitkill === true;
+      d.admTemp = g.admTemp === true; d.dono = g.dono === true || (g.adm === true && g.admTemp !== true);
+      try { if (d.admTemp && sessionStorage.getItem('admTemp') !== '1') { d.adm = false; d.admTemp = false; d.god = false; d.hitkill = false; } } catch (e) {}
+      d.codGerados = Array.isArray(g.codGerados) ? g.codGerados.filter(c => typeof c === 'string' && /^[AMS]-[A-Z2-7]{6}-[A-Z0-9]{2}$/.test(c)).slice(-60) : [];
+      d.codUsados = Array.isArray(g.codUsados) ? g.codUsados.filter(c => typeof c === 'string' && /^[AMS]-[A-Z2-7]{6}-[A-Z0-9]{2}$/.test(c)).slice(-200) : [];
+      d.frag = Math.max(0, Math.min(99999, Math.floor(Number(g.frag) || 0)));
+      if (g.heroi) {
+        for (const id in HEROIS_ID) { d.heroi.lv[id] = Math.max(1, Math.min(HERO_NIV_MAX, Math.floor(+(g.heroi.lv && g.heroi.lv[id]) || 1))); if (g.heroi.un && g.heroi.un[id] === true) d.heroi.un[id] = true; }
+        d.heroi.un.ninja = true; if (HEROIS_ID[g.heroi.sel] && d.heroi.un[g.heroi.sel]) d.heroi.sel = g.heroi.sel;
+      }
+      if (g.lenda) {
+        for (const k in (g.lenda.boss || {})) if (+k >= 0 && +k < 10) d.lenda.boss[k] = Math.max(0, Math.floor(+g.lenda.boss[k] || 0));
+        for (const k in (g.lenda.skins || {})) if (SKIN_POR_ID[k] && g.lenda.skins[k] === true) d.lenda.skins[k] = true;
+        for (const c in SKIN_PADRAO) { const v = g.lenda.eq && g.lenda.eq[c]; if (SKIN_POR_ID[v] && SKIN_POR_ID[v].cat === c) d.lenda.eq[c] = v; }
+        const m = g.lenda.miss;
+        if (m && typeof m.dia === 'string' && Array.isArray(m.it)) d.lenda.miss = { dia:m.dia.slice(0, 10), bonus:m.bonus === true, it:m.it.slice(0, 6).filter(q => q && MISSOES_POOL.some(p => p.t === q.t)).map(q => ({ t:q.t, n:Math.max(1, q.n|0), r:Math.max(0, Math.min(5000, q.r|0)), p:Math.max(0, q.p|0), ok:q.ok === true })) };
+      }
       if (g.conta) { d.conta.logado = g.conta.logado === true; d.conta.tipo = ['google','apple','convidado'].includes(g.conta.tipo) ? g.conta.tipo : '';
         const f = g.conta.foto; if (typeof f === 'string' && (/^av:[0-5]$/.test(f) || (/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(f) && f.length < 300000))) d.conta.foto = f; }
       d.nome = typeof g.nome === 'string' ? g.nome.replace(/[<>&"']/g, '').slice(0, 14) : '';
@@ -619,6 +714,594 @@ function lerDados() {
   } catch (e) {}
   return d;
 }
+/* ================= MODO LENDA DO DOJO ================= */
+const LENDA_MAPAS = [
+  { nome:'Floresta de Bambu', mundo:2, clima:0, tipo:'rapido', cor:'#3fe08a' },
+  { nome:'Templo Sombrio',    mundo:3, clima:2, tipo:'blindado', cor:'#a35cff' },
+  { nome:'Dojo da Lua',       mundo:9, clima:0, tipo:'comum', cor:'#cfe0ff' }
+];
+const PW_ICON = { fogo:'🔥', raio:'⚡', gelo:'❄️', sombra:'🌑', tele:'🌀' };
+const LENDA_CHEFES = [
+  { nome:'Raposa Rubra',       cor:'#ff6a1f', corpo:'#2a0d05', mapa:0, pw:['fogo'],                          base:'mago-fogo', acess:'orelhas',   esc:1.8 },
+  { nome:'Dama do Gelo',       cor:'#7fe8ff', corpo:'#06222b', mapa:0, pw:['gelo'],                          base:'normal',    acess:'coroagelo', esc:2.1 },
+  { nome:'Tengu do Trovão',    cor:'#ffe45a', corpo:'#241f05', mapa:0, pw:['raio'],                          base:'trovao',    acess:'asas',      esc:2.2 },
+  { nome:'Mestre Sombrio',     cor:'#a35cff', corpo:'#12061f', mapa:1, pw:['sombra'],                        base:'normal',    acess:'capuz',     esc:2.2 },
+  { nome:'Ninja Fantasma',     cor:'#cfe0ff', corpo:'#0c1020', mapa:1, pw:['tele','sombra'],                 base:'normal',    acess:'mascara',   esc:2.1 },
+  { nome:'Oni de Magma',       cor:'#ff3b1a', corpo:'#240603', mapa:1, pw:['fogo','raio'],                   base:'imperador', acess:'chifres',   esc:2.5 },
+  { nome:'Imperatriz Glacial', cor:'#4fd0ff', corpo:'#051a2b', mapa:1, pw:['gelo','sombra'],                 base:'mago',      acess:'coroagelo', esc:1.9 },
+  { nome:'Senhor dos Raios',   cor:'#ffd23a', corpo:'#1d1604', mapa:2, pw:['raio','tele'],                   base:'trovao',    acess:'halo',      esc:2.4 },
+  { nome:'Guardião da Lua',    cor:'#d8e6ff', corpo:'#0a1230', mapa:2, pw:['gelo','tele','sombra'],          base:'imperador', acess:'lua',       esc:2.4 },
+  { nome:'Dragão da Lenda',    cor:'#ff2fd0', corpo:'#14041a', mapa:2, pw:['fogo','raio','gelo','sombra','tele'], base:'imperador', acess:'coroa', esc:2.8 }
+].map((b, i) => Object.assign(b, { hp:28 + i*13, rec:200 + i*150, cd:Math.max(2.6, 5.2 - i*0.25) }));
+
+const RANKS_LENDA = [['Iniciante','#b9bddc'],['Aprendiz','#7ad1ff'],['Ninja','#6dff9a'],['Mestre','#ffd84a'],['Lenda','#ff7bf0']];
+const bossesVencidos = () => LENDA_CHEFES.reduce((n, _, i) => n + (dados.lenda.boss[i] ? 1 : 0), 0);
+function rankLenda() { const sc = nivelDe(dados.xp) + 8*bossesVencidos(); const i = sc >= 90 ? 4 : sc >= 50 ? 3 : sc >= 25 ? 2 : sc >= 10 ? 1 : 0; return { i, nome:RANKS_LENDA[i][0], cor:RANKS_LENDA[i][1], sc }; }
+
+/* ---- loja de skins ---- */
+const CAT_LENDA = { chapeu:'Chapéus', roupa:'Roupas', espada:'Espadas', shuriken:'Shurikens', efeito:'Efeitos', aura:'Auras' };
+const SKINS = [
+  { id:'chapeu_palha',  cat:'chapeu', nome:'Chapéu de Palha', preco:0, cor:'#efc96e' },
+  { id:'chapeu_capuz',  cat:'chapeu', nome:'Capuz da Noite', preco:300, cor:'#a35cff' },
+  { id:'chapeu_chifres',cat:'chapeu', nome:'Elmo de Oni', preco:600, cor:'#ff3b4a' },
+  { id:'chapeu_lua',    cat:'chapeu', nome:'Tiara da Meia-Lua', preco:1500, cor:'#cfe0ff', lenda:true },
+  { id:'chapeu_coroa',  cat:'chapeu', nome:'Coroa do Imperador', preco:2200, cor:'#ffd84a', lenda:true },
+  { id:'roupa_padrao',  cat:'roupa', nome:'Ninja Sombrio', preco:0, cor:null },
+  { id:'roupa_carmesim',cat:'roupa', nome:'Carmesim', preco:400, cor:'#ff3b4a' },
+  { id:'roupa_glacial', cat:'roupa', nome:'Glacial', preco:500, cor:'#6fe3ff' },
+  { id:'roupa_verde',   cat:'roupa', nome:'Bambu Jade', preco:500, cor:'#3fe08a' },
+  { id:'roupa_dourado', cat:'roupa', nome:'Dourado Imperial', preco:1800, cor:'#ffd84a', lenda:true },
+  { id:'roupa_mestrelua',cat:'roupa',nome:'Mestre da Lua', preco:2600, cor:'#bcd0ff', lenda:true },
+  { id:'espada_padrao', cat:'espada', nome:'Aço Comum', preco:0, cor:'#eef7ff' },
+  { id:'espada_fogo',   cat:'espada', nome:'Lâmina de Fogo', preco:500, cor:'#ff8a2a' },
+  { id:'espada_gelo',   cat:'espada', nome:'Lâmina de Gelo', preco:500, cor:'#8fefff' },
+  { id:'espada_trovao', cat:'espada', nome:'Lâmina do Trovão', preco:800, cor:'#ffe45a' },
+  { id:'espada_sombra', cat:'espada', nome:'Lâmina Sombria', preco:900, cor:'#b04dff' },
+  { id:'espada_lua',    cat:'espada', nome:'Lâmina Lunar', preco:2000, cor:'#ffffff', lenda:true },
+  { id:'shuriken_ouro', cat:'shuriken', nome:'Shuriken Dourada', preco:0, cor:'#ffb020' },
+  { id:'shuriken_prata',cat:'shuriken', nome:'Shuriken de Prata', preco:300, cor:'#dfe8ff' },
+  { id:'shuriken_fogo', cat:'shuriken', nome:'Shuriken Ígnea', preco:400, cor:'#ff4a1f' },
+  { id:'shuriken_gelo', cat:'shuriken', nome:'Shuriken Gélida', preco:400, cor:'#6fe3ff' },
+  { id:'shuriken_sombra',cat:'shuriken',nome:'Shuriken Sombria', preco:700, cor:'#b04dff' },
+  { id:'efeito_padrao', cat:'efeito', nome:'Arco-íris Ninja', preco:0, cor:null },
+  { id:'efeito_fogo',   cat:'efeito', nome:'Rastro de Fogo', preco:500, cor:'#ff6a1f', hue:18 },
+  { id:'efeito_gelo',   cat:'efeito', nome:'Rastro de Gelo', preco:500, cor:'#7fe8ff', hue:195 },
+  { id:'efeito_raio',   cat:'efeito', nome:'Rastro de Raio', preco:700, cor:'#ffe45a', hue:55 },
+  { id:'efeito_sombra', cat:'efeito', nome:'Rastro de Sombra', preco:700, cor:'#b04dff', hue:275 },
+  { id:'efeito_lunar',  cat:'efeito', nome:'Rastro Lunar', preco:1500, cor:'#cfe0ff', hue:215, lenda:true },
+  { id:'aura_nenhuma',  cat:'aura', nome:'Sem aura extra', preco:0, cor:null },
+  { id:'aura_chama',    cat:'aura', nome:'Aura de Chamas', preco:800, cor:'#ff6a1f' },
+  { id:'aura_gelo',     cat:'aura', nome:'Aura Glacial', preco:800, cor:'#7fe8ff' },
+  { id:'aura_raio',     cat:'aura', nome:'Aura de Trovão', preco:1200, cor:'#ffe45a' },
+  { id:'aura_lunar',    cat:'aura', nome:'Aura Lunar', preco:2500, cor:'#cfe0ff', lenda:true },
+  { id:'aura_lenda',    cat:'aura', nome:'Aura da Lenda', preco:4000, cor:'#ff2fd0', lenda:true }
+];
+const SKIN_POR_ID = {}; for (const s of SKINS) SKIN_POR_ID[s.id] = s;
+const SKIN_PADRAO = { chapeu:'chapeu_palha', roupa:'roupa_padrao', espada:'espada_padrao', shuriken:'shuriken_ouro', efeito:'efeito_padrao', aura:'aura_nenhuma' };
+const skinEq = cat => SKIN_POR_ID[dados.lenda.eq[cat]] || SKIN_POR_ID[SKIN_PADRAO[cat]];
+const temSkin = s => s.preco === 0 || !!dados.lenda.skins[s.id];
+const lendaNeon = def => { const h = heroiVis(); return h ? h.cor : (skinEq('roupa').cor || def); };
+const lendaLamina = def => { const h = heroiVis(); return h ? h.cor2 || h.cor : (skinEq('espada').cor || def); };
+const lendaShur = () => { const h = heroiVis(); return h ? h.cor : (skinEq('shuriken').cor || '#ffb020'); };
+const lendaHue = () => { const h = heroiVis(); if (h) { const c = h.cor, r = parseInt(c.slice(1, 3), 16)/255, g = parseInt(c.slice(3, 5), 16)/255, b = parseInt(c.slice(5, 7), 16)/255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; let hu = d === 0 ? 0 : mx === r ? ((g - b)/d % 6) : mx === g ? (b - r)/d + 2 : (r - g)/d + 4; return ((hu*60) + 360) % 360; } const e = skinEq('efeito'); return e.hue === undefined ? null : e.hue + Math.sin(relogio*9)*8; };
+const lendaFaisca = () => { const h = heroiVis(); if (h) return h.cor; const e = skinEq('efeito'); return e.hue === undefined ? '#ff3340' : `hsl(${e.hue},100%,62%)`; };
+
+/* ---- estado ---- */
+let lenda = null, energia = 100, recL = { gelo:0, sombra:0, tele:0 }, fxL = [], transf = null, ultMoedas = 0;
+const PODER_L = { gelo:{ nome:'GELO', custo:35, rec:8, tecla:'R', icon:'❄' }, sombra:{ nome:'SOMBRA', custo:45, rec:12, tecla:'T', icon:'🌑' }, tele:{ nome:'TELEPORTE', custo:25, rec:5, tecla:'G', icon:'🌀' } };
+
+/* ---- missões diárias ---- */
+const MISSOES_POOL = [
+  { t:'kills',   txt:n => `Derrote ${n} inimigos`, opc:[[30,100],[60,200],[100,350]] },
+  { t:'boss',    txt:n => `Vença ${n} chefão${n > 1 ? 'ões' : ''}`, opc:[[1,300],[2,600]] },
+  { t:'fases',   txt:n => `Complete ${n} fases`, opc:[[2,150],[4,300]] },
+  { t:'poderes', txt:n => `Use poderes especiais ${n} vezes`, opc:[[8,120],[15,220]] },
+  { t:'moedas',  txt:n => `Ganhe ${n} moedas`, opc:[[300,150],[800,300]] },
+  { t:'combo',   txt:n => `Faça um combo de ${n}`, opc:[[10,100],[20,220]] },
+  { t:'esquiva', txt:n => `Esquive ${n} ataques (pular ou abaixar)`, opc:[[5,100],[12,200]] }
+];
+const hoje = () => new Date().toLocaleDateString('sv');
+function garantirMissoes() {
+  const m = dados.lenda.miss;
+  if (m.dia === hoje() && m.it.length) return;
+  let seed = 0; for (const ch of hoje()) seed = (seed*31 + ch.charCodeAt(0)) >>> 0;
+  const rnd = () => (seed = (seed*1664525 + 1013904223) >>> 0) / 4294967296;
+  const pool = MISSOES_POOL.slice(), it = [];
+  for (let k = 0; k < 4; k++) { const p = pool.splice(Math.floor(rnd()*pool.length), 1)[0], o = p.opc[Math.floor(rnd()*p.opc.length)]; it.push({ t:p.t, n:o[0], r:o[1], p:0, ok:false }); }
+  dados.lenda.miss = { dia:hoje(), it }; salvarDados();
+}
+function missao(tipo, v) {
+  garantirMissoes();
+  for (const q of dados.lenda.miss.it) if (q.t === tipo && !q.ok) q.p = tipo === 'combo' ? Math.max(q.p, v) : Math.min(q.n, q.p + v);
+}
+const missoesProntas = () => { garantirMissoes(); return dados.lenda.miss.it.filter(q => !q.ok && q.p >= q.n).length; };
+
+/* ---- poderes do ninja: gelo, sombra e teleporte (gastam energia) ---- */
+function usarPoderL(id) {
+  if (net.ativo && net.papel === 'guest') return;
+  const j = jogador, P = PODER_L[id];
+  if (estado !== 'jogando' || congeladoHist() || j.morto || recL[id] > 0 || !['livre','golpe','poder'].includes(j.acao)) return;
+  if (energia < P.custo) { pushTexto({ x:j.x, y:170, txt:'SEM ENERGIA', cor:'#6fe3ff', t:0.7, tam:20 }); return; }
+  if (id === 'gelo') {
+    let n = 0;
+    for (const e of inimigos) if (vivo(e) && Math.abs(e.x - j.x) <= 760) { e.congL = e.shogun || e.chefe ? 1.5 : 3; n++; }
+    pushAnel({ x:j.x, t:0.7 }); clarao = Math.max(clarao, 0.12); tremor = Math.max(tremor, 10); SOM.escudo();
+    pushTexto({ x:j.x, y:210, txt:n ? 'CONGELADOS!' : 'GELO!', cor:'#8fefff', t:1, tam:28 });
+    j.acao = 'poder'; j.t = 0.25; j.tipoGolpe = 'soco';
+  } else if (id === 'sombra') {
+    j.sombraT = 3.2; j.invencivel = Math.max(j.invencivel, 0.3);
+    if (!clone) invocarClone();
+    pushAnel({ x:j.x, t:0.6 }); fumaca(j.x); SOM.escudo();
+    pushTexto({ x:j.x, y:210, txt:'FORMA DE SOMBRA!', cor:'#c9a2ff', t:1, tam:28 });
+  } else {
+    const alvos = inimigos.filter(e => vivo(e) && Math.abs(e.x - j.x) <= 900).sort((a, b) => Math.abs(a.x - j.x) - Math.abs(b.x - j.x));
+    fumaca(j.x);
+    if (alvos[0]) { const e = alvos[0], d = e.dir || (e.x > j.x ? -1 : 1); j.x = limitar(e.x - d*95, -ARENA, ARENA); j.dir = e.x >= j.x ? 1 : -1; }
+    else j.x = limitar(j.x + j.dir*320, -ARENA, ARENA);
+    fumaca(j.x); pushAnel({ x:j.x, t:0.5 }); j.invencivel = Math.max(j.invencivel, 0.45); j.y = 0;
+    pushTexto({ x:j.x, y:200, txt:'TELETRANSPORTE!', cor:'#9fe8ff', t:0.9, tam:24 });
+    SOM.vento && SOM.vento(); if (alvos[0]) setTimeout(() => { if (estado === 'jogando') atacar(j.dir); }, 60);
+  }
+  energia -= P.custo; recL[id] = P.rec; missao('poderes', 1);
+}
+function atualizarPoderesL(dt) {
+  energia = Math.min(100, energia + 7*dt*(heroiHab(dados.heroi.sel, 1) ? 1.4 : 1));
+  for (const k in recL) recL[k] = Math.max(0, recL[k] - dt);
+  const j = jogador;
+  if (j.sombraT > 0) { j.sombraT -= dt; j.invencivel = Math.max(j.invencivel, 0.15); if (Math.random() < 0.5) fantasmas.push({ j:juntasNoMundo(j, j.pose), t:0.25, h:275 }); }
+  for (const e of inimigos) if (e.congL > 0) e.congL -= dt;
+  if (dados.moedas > ultMoedas && dados.moedas - ultMoedas < 5000) missao('moedas', Math.floor(dados.moedas - ultMoedas));
+  ultMoedas = dados.moedas;
+}
+function gelinho(e) {
+  const p = proj(e.x, 40, e.z), s = p.s*(e.escala || 1);
+  ctx.save(); ctx.globalAlpha = 0.55; ctx.fillStyle = '#9fefff'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(p.x - 34*s, p.y + 30*s); ctx.lineTo(p.x - 22*s, p.y - 90*s); ctx.lineTo(p.x, p.y - 118*s); ctx.lineTo(p.x + 22*s, p.y - 90*s); ctx.lineTo(p.x + 34*s, p.y + 30*s); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.restore();
+}
+
+/* ---- chefões ---- */
+function criarBossLenda(id) {
+  const B = LENDA_CHEFES[id], lado = jogador.x > 0 ? -1 : 1, mago = B.base.startsWith('mago');
+  inimigos.push({
+    shogun:true, lendaId:id, tipo:'shogun', vez:Math.min(12, 3 + id), nome:B.nome, corL:B.cor, corCorpo:B.corpo, acess:B.acess,
+    mago, fogo:B.base === 'mago-fogo', trovao:B.base === 'trovao', imperador:B.base === 'imperador', modo:'pesado', nm:0,
+    arma:mago ? 'cajado' : 'katana', escala:B.esc, hp:B.hp, hpMax:B.hp, cdp:{}, rage:false,
+    x:jogador.x + lado*360, y:320, z:0, dir:-lado, estado:'andando', t:0, fase:0, espera:0.8, angArma:-1,
+    pose:copiarPose(POSES.guarda), giro:0, guinada:0, vx:0, vy:0, vz:0, vg:0, vgy:0, flash:0
+  });
+}
+function comecarLenda(id) {
+  if (net.ativo) return;
+  if (id > 0 && !dados.lenda.boss[id - 1] && !dados.adm) return;
+  modo = 'lenda'; iniciarAudio(); soltarFoco();
+  zerarPartida(); faseEscolhida = 1; limpar(); aplicarBonusFuria();
+  onda = 1; painel = null; estado = 'jogando'; inicioFase = relogio; historia = null;
+  lenda = { id, fase:'entrada', t:2.2, segunda:true, tMin:6 }; fxL = []; energia = 100; recL = { gelo:0, sombra:0, tele:0 }; ultMoedas = dados.moedas; ultAbates = 0;
+  climaAtual = climaVisual = LENDA_MAPAS[LENDA_CHEFES[id].mapa].clima;
+  filaTipos = []; paraNascer = 0; avisoOnda = 0;
+  criarBossLenda(id); SOM.gongo(); tremor = Math.max(tremor, 14);
+  if (dados.evo >= 4) animTransformar(dados.evo, true);
+  mostrarTelas();
+}
+function atualizarEntradaLenda(dt) {
+  const b = inimigos.find(e => e.lendaId !== undefined && vivo(e));
+  if (!b) { lenda.fase = 'luta'; mostrarTelas(); return; }
+  b.dir = b.x >= jogador.x ? -1 : 1;
+  aproximarPose(b.pose, POSES.guarda, Math.min(1, dt*10));
+  lenda.t -= dt;
+  b.y = lerp(b.y, b.mago ? 34 : 0, Math.min(1, dt*2.6));
+  if (!lenda.pousou && b.y < (b.mago ? 60 : 8)) { lenda.pousou = true; tremor = 26; SOM.impacto(); fumaca(b.x); }
+  if (lenda.t <= 0) { lenda.fase = 'luta'; if (!b.mago) b.y = 0; pushTexto({ x:jogador.x, y:230, txt:'LUTE!', cor:'#ff4b4b', t:1.2, tam:40 }); SOM.gongo(); mostrarTelas(); }
+}
+function recuperarLenda() {
+  const j = jogador; lenda.segunda = false;
+  j.vida = Math.ceil(VIDA_MAX/2); j.invencivel = 3; j.acao = 'livre'; energia = 100;
+  flashBranco = 0.4; tremor = 24; SOM.gongo();
+  pushTexto({ x:j.x, y:230, txt:'RECUPERAÇÃO!', cor:'#6dff9a', t:1.6, tam:34 });
+}
+function atualizarLenda(dt) {
+  if (!lenda) return;
+  const b = inimigos.find(e => e.lendaId !== undefined);
+  if (lenda.fase === 'luta') {
+    if (!b || !vivo(b)) { lenda.fase = 'fim'; lenda.t = 2.4; for (const p of listaJog()) p.invencivel = Math.max(p.invencivel, 3); pushTexto({ x:jogador.x, y:230, txt:'CHEFÃO DERROTADO!', cor:'#ffd84a', t:1.8, tam:34 }); SOM.onda(); }
+    else {
+      lendaPoderes(b, dt);
+      if (!b.rage && b.hp < b.hpMax*0.5) { b.rage = true; tremor = 24; flashBranco = 0.3; pushTexto({ x:b.x, y:260, txt:'FÚRIA DO CHEFÃO!', cor:b.corL, t:1.6, tam:30 }); SOM.gongo(); }
+      lenda.mini = (lenda.mini || 8) - dt;                            // inimigos do mapa
+      const vivos = inimigos.filter(e => vivo(e) && e.lendaId === undefined).length;
+      if (lenda.mini <= 0 && vivos < 2) { lenda.mini = 13; filaTipos = [LENDA_MAPAS[LENDA_CHEFES[lenda.id].mapa].tipo]; nascer(); }
+    }
+  } else if (lenda.fase === 'fim') { lenda.t -= dt; if (lenda.t <= 0) { lenda.fase = 'encerrado'; encerrarLenda(true); } }
+  atualizarFxL(dt);
+}
+function encerrarLenda(venceu) {
+  coletarTudo();
+  const id = lenda.id, B = LENDA_CHEFES[id]; let extra = '';
+  estado = venceu ? 'vitoria' : 'fim'; fimDesde = performance.now();
+  lenda.venceu = venceu;
+  if (venceu) {
+    const primeira = !dados.lenda.boss[id], premio = primeira ? B.rec : Math.round(B.rec*0.25);
+    dados.moedas += premio; dados.lenda.boss[id] = (dados.lenda.boss[id] || 0) + 1;
+    const fr = primeira ? 4 + id*2 : 2; dados.frag += fr;
+    ganharXP(primeira ? 120 + id*40 : 30); missao('boss', 1);
+    extra = `<br><b style="color:#ffd84a">+${premio} moedas</b> <b style="color:#9fe8ff">+${fr} 💠</b>` + (primeira ? '<br><b style="color:#6dff9a">Primeira vitória!</b>' : '');
+    if (id === 9 && !dados.lenda.skins.roupa_mestrelua) { dados.lenda.skins.roupa_mestrelua = true; extra += '<br><b style="color:#ff7bf0">SKIN LENDÁRIA: Mestre da Lua!</b>'; }
+    if (id === 4 && !dados.lenda.skins.aura_chama) { dados.lenda.skins.aura_chama = true; extra += '<br><b style="color:#ff9a3c">Aura de Chamas desbloqueada!</b>'; }
+    salvarDados(); SOM.onda();
+  }
+  el('tituloFim').innerHTML = venceu ? `${B.nome}<span>Derrotado!</span>` : 'Game Over<span>Você caiu</span>';
+  el('resumo').innerHTML = `${LENDA_MAPAS[B.mapa].nome}<br>Maior combo: <b>${melhorCombo}</b>${extra}<br><span style="color:#b9bddc">Saldo: ${dados.moedas} moedas</span>`;
+  el('bProxima').textContent = venceu ? (id < 9 ? 'PRÓXIMO CHEFÃO' : 'MENU DA LENDA') : 'TENTAR NOVAMENTE';
+  mostrarTelas();
+}
+
+/* ---- poderes dos chefões: sempre com aviso no chão ---- */
+function lendaPoderes(b, dt) {
+  const j = jogador, B = LENDA_CHEFES[b.lendaId], mult = b.rage ? 0.6 : 1;
+  if (b.congL > 0) return;
+  B.pw.forEach((pw, k) => {
+    if (b.cdp[pw] === undefined) b.cdp[pw] = 2.5 + k*2.2;
+    b.cdp[pw] -= dt;
+    if (b.cdp[pw] > 0) return;
+    b.cdp[pw] = B.cd*mult*rand(0.85, 1.25) + B.pw.length*0.7;
+    if (pw === 'fogo') for (const o of [-130, 0, 130]) fxL.push({ k:'fogo', x:limitar(j.x + o, -ARENA, ARENA), t:1.0, d:1.0, cor:'#ff6a1f' });
+    else if (pw === 'raio') for (let i = 0; i < 4; i++) fxL.push({ k:'raio', x:limitar(j.x + rand(-300, 300), -ARENA, ARENA), t:0.85, d:0.85, cor:'#ffe45a' });
+    else if (pw === 'gelo') for (let i = 0; i < 3; i++) fxL.push({ k:'gelo', x:b.x, y:34 + i*26, vx:(j.x >= b.x ? 1 : -1)*(430 + i*60), t:3, espera:i*0.35 });
+    else if (pw === 'sombra') for (const o of [-170, 170]) fxL.push({ k:'sombra', x:limitar(j.x + o, -ARENA, ARENA), t:1.0, d:1.0, dir:o < 0 ? 1 : -1 });
+    else if (pw === 'tele') {
+      pushTexto({ x:b.x, y:250, txt:'TELETRANSPORTE!', cor:'#9fe8ff', t:0.8, tam:22 });
+      fumaca(b.x); b.x = limitar(j.x - j.dir*170, -ARENA, ARENA); fumaca(b.x); b.dir = j.x >= b.x ? 1 : -1;
+      if (!b.mago && b.estado === 'andando') { b.estado = 'preparo'; b.t = 0.6; }
+    }
+    if (pw !== 'tele') pushTexto({ x:b.x, y:270, txt:PW_ICON[pw] + ' ' + { fogo:'CHAMAS!', raio:'TROVÕES!', gelo:'ESTILHAÇOS!', sombra:'CLONES!' }[pw], cor:b.corL, t:0.9, tam:22 });
+  });
+}
+function atualizarFxL(dt) {
+  const j = jogador, perto = (x, r) => Math.abs(j.x - x) < r;
+  for (const f of fxL) {
+    if (f.k === 'gelo') {
+      if (f.espera > 0) { f.espera -= dt; continue; }
+      f.x += f.vx*dt; f.t -= dt;
+      if (!f.bateu && perto(f.x, 34) && j.y < 60 && j.invencivel <= 0) { f.bateu = true; ferirJogador({ x:f.x }); f.t = 0; }
+      continue;
+    }
+    if (f.fez) { f.vida -= dt; continue; }
+    f.t -= dt;
+    if (f.t <= 0) {
+      f.fez = true; f.vida = 0.35;
+      if (f.k === 'fogo') { tremor = Math.max(tremor, 12); SOM.fogo(); if (perto(f.x, 58)) ferirJogador({ x:f.x, estado:'x' }); }
+      else if (f.k === 'raio') { pushRaio({ x:f.x, y:20, z:0, t:0.35 }); clarao = Math.max(clarao, 0.12); SOM.trovao(); if (perto(f.x, 50)) ferirJogador({ x:f.x, estado:'x' }); }
+      else if (f.k === 'sombra') { pushCorte({ x:f.x + f.dir*60, y:70, dir:f.dir, t:0.2 }); SOM.espada(); if (perto(f.x + f.dir*50, 95)) ferirJogador({ x:f.x, estado:'x' }); }
+    }
+  }
+  fxL = fxL.filter(f => f.k === 'gelo' ? f.t > 0 && Math.abs(f.x) < ARENA + 300 : !f.fez || f.vida > 0);
+}
+function desenharFxL() {
+  if (!fxL.length) return;
+  ctx.save();
+  for (const f of fxL) {
+    if (f.k === 'gelo') {
+      if (f.espera > 0) continue;
+      const p = proj(f.x, f.y + 40, 0), s = p.s*K;
+      ctx.fillStyle = '#9fefff'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2*s; ctx.shadowColor = '#6fe3ff'; ctx.shadowBlur = 14;
+      const d = Math.sign(f.vx);
+      ctx.beginPath(); ctx.moveTo(p.x + d*30*s, p.y); ctx.lineTo(p.x - d*12*s, p.y - 10*s); ctx.lineTo(p.x - d*26*s, p.y); ctx.lineTo(p.x - d*12*s, p.y + 10*s); ctx.closePath(); ctx.fill(); ctx.stroke();
+      continue;
+    }
+    const a = proj(f.x - 60, 0, 0), c = proj(f.x + 60, 0, 0), m = proj(f.x, 0, 0);
+    if (!f.fez) {                                   // aviso no chão
+      const k = 1 - Math.max(0, f.t)/f.d, al = 0.25 + 0.4*Math.abs(Math.sin(relogio*16));
+      ctx.fillStyle = f.cor ? f.cor.replace('#', '#') + '' : '#a35cff'; ctx.globalAlpha = al*(0.4 + k*0.6);
+      ctx.beginPath(); ctx.ellipse(m.x, m.y, (c.x - a.x)/2*(f.k === 'sombra' ? 1.1 : 1), 16*m.s*K, 0, 0, Math.PI*2); ctx.fill();
+      ctx.globalAlpha = 1;
+      if (f.k === 'sombra') { const h = { x:f.x, y:0, z:0, dir:f.dir, pose:POSES.guarda }; ctx.globalAlpha = 0.35 + k*0.4; desenharBoneco(juntasNoMundo(h, h.pose), '#1a0b2e', null, '#c9a2ff', 0.8, 1.2, '#b04dff'); ctx.globalAlpha = 1; }
+    } else {                                        // explosão
+      const g = Math.max(0, f.vida/0.35);
+      if (f.k === 'fogo') { const t0 = proj(f.x, 140*g, 0); ctx.globalCompositeOperation = 'lighter'; const gr = ctx.createLinearGradient(0, m.y, 0, t0.y); gr.addColorStop(0, 'rgba(255,200,60,.95)'); gr.addColorStop(1, 'rgba(255,60,10,0)'); ctx.fillStyle = gr; ctx.fillRect(m.x - 46*m.s*K, t0.y, 92*m.s*K, m.y - t0.y); }
+      else if (f.k === 'sombra') { ctx.globalAlpha = g*0.6; ctx.fillStyle = '#b04dff'; ctx.beginPath(); ctx.ellipse(m.x, m.y, 90*m.s*K, 20*m.s*K, 0, 0, Math.PI*2); ctx.fill(); }
+    }
+  }
+  ctx.restore();
+}
+
+/* ---- aparência dos chefões ---- */
+function acessorioLenda(e) {
+  const h = juntasNoMundo(e, e.pose).cabeca, p = proj(h.x, h.y, h.z), s = p.s*e.escala, d = e.dir, c = e.corL;
+  ctx.save(); ctx.lineJoin = 'round'; ctx.lineWidth = 2*p.s; ctx.strokeStyle = c; ctx.fillStyle = c;
+  const tri = (pts) => { ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(p.x + q[0]*s, p.y + q[1]*s) : ctx.moveTo(p.x + q[0]*s, p.y + q[1]*s)); ctx.closePath(); ctx.fill(); };
+  const a = e.acess;
+  if (a === 'orelhas') { tri([[-22,-18],[-14,-52],[-4,-22]]); tri([[22,-18],[14,-52],[4,-22]]); }
+  else if (a === 'coroagelo') { ctx.fillStyle = '#bff6ff'; for (let i = -2; i <= 2; i++) tri([[i*9 - 5,-26],[i*9,-46 - (2 - Math.abs(i))*7],[i*9 + 5,-26]]); }
+  else if (a === 'asas') { ctx.strokeStyle = c; ctx.lineWidth = 3*p.s; for (const sd of [-1, 1]) for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(p.x + sd*10*s, p.y + 22*s); ctx.quadraticCurveTo(p.x + sd*(45 + i*10)*s, p.y - (10 - i*9)*s, p.x + sd*(60 + i*8)*s, p.y + (14 + i*12)*s); ctx.stroke(); } }
+  else if (a === 'capuz') { ctx.fillStyle = '#12061f'; ctx.beginPath(); ctx.arc(p.x, p.y - 4*s, 28*s, Math.PI, 0); ctx.lineTo(p.x + 24*s, p.y + 18*s); ctx.lineTo(p.x - 24*s, p.y + 18*s); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = c; ctx.fillRect(p.x + d*3*s - 9*s, p.y - 2*s, 18*s, 4*s); }
+  else if (a === 'mascara') { ctx.fillStyle = '#eef3ff'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 2*s, 14*s, 17*s, 0, 0, Math.PI*2); ctx.fill(); ctx.fillStyle = '#12061f'; ctx.fillRect(p.x - 9*s, p.y - 2*s, 6*s, 3*s); ctx.fillRect(p.x + 3*s, p.y - 2*s, 6*s, 3*s); }
+  else if (a === 'chifres') { for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(p.x + sd*10*s, p.y - 22*s); ctx.quadraticCurveTo(p.x + sd*34*s, p.y - 30*s, p.x + sd*30*s, p.y - 62*s); ctx.quadraticCurveTo(p.x + sd*20*s, p.y - 36*s, p.x + sd*4*s, p.y - 26*s); ctx.fill(); } }
+  else if (a === 'halo') { ctx.shadowColor = c; ctx.shadowBlur = 16; ctx.lineWidth = 4*p.s; ctx.beginPath(); ctx.ellipse(p.x, p.y - 44*s, 24*s, 7*s, 0, 0, Math.PI*2); ctx.stroke(); }
+  else if (a === 'lua') { ctx.shadowColor = c; ctx.shadowBlur = 14; ctx.beginPath(); ctx.arc(p.x, p.y - 42*s, 17*s, 0.5, Math.PI*2 - 0.5); ctx.arc(p.x + 8*s, p.y - 44*s, 14*s, Math.PI*2 - 0.7, 0.7, true); ctx.fill(); }
+  else if (a === 'coroa') { ctx.fillStyle = '#ffd84a'; for (let i = -2; i <= 2; i++) tri([[i*9 - 5,-26],[i*9,-48 - (i % 2 ? 0 : 8)],[i*9 + 5,-26]]); for (const sd of [-1, 1]) { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(p.x + sd*12*s, p.y - 24*s); ctx.quadraticCurveTo(p.x + sd*40*s, p.y - 34*s, p.x + sd*32*s, p.y - 66*s); ctx.quadraticCurveTo(p.x + sd*22*s, p.y - 38*s, p.x + sd*6*s, p.y - 28*s); ctx.fill(); } }
+  ctx.restore();
+}
+
+/* ---- visual do ninja: chapéus, aura extra, raios 8D ---- */
+function desenharChapeu(c, s) {
+  { const HV = heroiVis(); if (HV) { cabeloHeroi(ctx, c.x, c.y, s, HV, relogio, jogador.dir); return; } }
+  const id = skinEq('chapeu').id, roupa = skinEq('roupa').id;
+  if (roupa === 'roupa_mestrelua') {                       // cabelo prateado (visual original)
+    ctx.save(); ctx.fillStyle = '#e6eeff'; ctx.strokeStyle = '#8aa0d8'; ctx.lineWidth = 1.5*s; ctx.lineJoin = 'round';
+    for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(c.x + i*5*s - 4*s, c.y - 12*s); ctx.lineTo(c.x + i*6*s + jogador.dir*i*s, c.y - (30 - Math.abs(i)*3)*s); ctx.lineTo(c.x + i*5*s + 4*s, c.y - 12*s); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+    ctx.restore();
+  }
+  if (id === 'chapeu_palha') { desenharKasa(c, s); return; }
+  ctx.save(); ctx.lineJoin = 'round'; ctx.lineWidth = 2*s;
+  if (id === 'chapeu_capuz') { ctx.fillStyle = '#1a0b2e'; ctx.strokeStyle = '#a35cff'; ctx.shadowColor = '#a35cff'; ctx.shadowBlur = 10; ctx.beginPath(); ctx.arc(c.x, c.y - 2*s, 22*s, Math.PI*1.02, -0.02); ctx.lineTo(c.x + 18*s, c.y + 12*s); ctx.quadraticCurveTo(c.x, c.y + 2*s, c.x - 18*s, c.y + 12*s); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  else if (id === 'chapeu_chifres') { ctx.fillStyle = '#ff3b4a'; ctx.strokeStyle = '#3a0d14'; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(c.x + sd*8*s, c.y - 14*s); ctx.quadraticCurveTo(c.x + sd*30*s, c.y - 22*s, c.x + sd*26*s, c.y - 50*s); ctx.quadraticCurveTo(c.x + sd*16*s, c.y - 28*s, c.x + sd*2*s, c.y - 18*s); ctx.fill(); ctx.stroke(); } }
+  else if (id === 'chapeu_lua') { ctx.fillStyle = '#e6eeff'; ctx.strokeStyle = '#8aa0d8'; ctx.shadowColor = '#cfe0ff'; ctx.shadowBlur = 12; ctx.beginPath(); ctx.arc(c.x, c.y - 20*s, 13*s, 0.4, Math.PI*2 - 0.4); ctx.arc(c.x + 6*s, c.y - 22*s, 10*s, Math.PI*2 - 0.6, 0.6, true); ctx.fill(); ctx.stroke(); }
+  else if (id === 'chapeu_coroa') { ctx.fillStyle = '#ffd84a'; ctx.strokeStyle = '#7a5a00'; ctx.shadowColor = '#ffd84a'; ctx.shadowBlur = 12; ctx.beginPath(); ctx.moveTo(c.x - 16*s, c.y - 14*s); for (let i = 0; i < 5; i++) { ctx.lineTo(c.x + (-16 + i*8)*s, c.y - (i % 2 ? 26 : 38)*s); ctx.lineTo(c.x + (-12 + i*8)*s, c.y - 14*s); } ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ff2fd0'; ctx.beginPath(); ctx.arc(c.x, c.y - 22*s, 3*s, 0, Math.PI*2); ctx.fill(); }
+  ctx.restore();
+}
+function auraLenda(pCh, bc, s0) {
+  const A = skinEq('aura'), HV = heroiVis(); if ((!A.cor && !HV) || Q.nivel === 0) return;
+  const cor = HV ? HV.cor : A.id === 'aura_lenda' ? `hsl(${(relogio*120) % 360},100%,60%)` : A.cor;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  const r = 70*s0*(1 + 0.06*Math.sin(relogio*5)), g = ctx.createRadialGradient(bc.x, bc.y, 4, bc.x, bc.y, r*1.7);
+  g.addColorStop(0, cor); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.globalAlpha = 0.38; ctx.fillStyle = g;
+  ctx.beginPath(); ctx.ellipse(bc.x, bc.y, r*1.1, r*1.7, 0, 0, Math.PI*2); ctx.fill(); ctx.globalAlpha = 0.9; ctx.fillStyle = cor;
+  const n = Q.nivel > 1 ? 14 : 6;
+  for (let i = 0; i < n; i++) { const k = (relogio*0.9 + i/n) % 1, x = bc.x + Math.sin(i*5.1 + relogio)*38*s0, y = pCh.y - k*150*s0; ctx.globalAlpha = (1 - k)*0.9; ctx.beginPath(); ctx.arc(x, y, (4 - k*3)*s0, 0, Math.PI*2); ctx.fill(); }
+  ctx.restore();
+}
+function raiosEvo(pCh, bc, s0) {                          // 8D: raios e explosões de energia
+  if (Q.nivel === 0) return;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const tq = Math.floor(relogio*7);
+  for (let b = 0; b < 3; b++) {
+    if (acaso(tq*3 + b) < 0.45) continue;
+    let x = bc.x, y = bc.y - 20*s0; const ang = acaso(tq + b*17)*Math.PI*2, L = (60 + acaso(tq + b*5)*70)*s0;
+    ctx.beginPath(); ctx.moveTo(x, y);
+    for (let i = 1; i <= 6; i++) { const t = i/6; ctx.lineTo(bc.x + Math.cos(ang)*L*t + (acaso(tq*9 + b*7 + i) - 0.5)*26*s0, bc.y - 20*s0 + Math.sin(ang)*L*t*0.9 + (acaso(tq*5 + b*3 + i) - 0.5)*26*s0); }
+    ctx.strokeStyle = 'rgba(190,110,255,.95)'; ctx.lineWidth = 3*s0; ctx.shadowColor = '#b04dff'; ctx.shadowBlur = 16; ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 1.2*s0; ctx.shadowBlur = 0; ctx.stroke();
+  }
+  const pul = (relogio*0.9) % 1;                           // anel de explosão de energia
+  ctx.globalAlpha = (1 - pul)*0.55; ctx.strokeStyle = '#c050ff'; ctx.lineWidth = 4*s0*(1 - pul);
+  ctx.beginPath(); ctx.ellipse(pCh.x, pCh.y, (30 + pul*140)*s0, (9 + pul*34)*s0, 0, 0, Math.PI*2); ctx.stroke();
+  ctx.restore();
+}
+
+/* ---- animação de transformação 3D/4D/8D ---- */
+function animTransformar(evo, curta) {
+  if (evo < 4) return;
+  transf = { t:0, dur:curta ? 1.7 : 2.6, evo };
+  tremor = Math.max(tremor, evo >= 8 ? 30 : 16); try { SOM.gongo(); } catch (e) {}
+}
+function desenharTransf() {
+  if (!transf) return;
+  const T = transf, k = T.t/T.dur, evo8 = T.evo >= 8, cor = evo8 ? '176,77,255' : '163,92,255';
+  let cx = W*0.3, cy = H*0.62;
+  if (estado === 'jogando') { const p = proj(jogador.x, 70, jogador.z); cx = p.x; cy = p.y; }
+  ctx.save();
+  ctx.fillStyle = `rgba(6,0,20,${Math.sin(Math.PI*k)*0.55})`; ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 3; i++) { const r = ((k*1.4 + i/3) % 1); ctx.strokeStyle = `rgba(${cor},${(1 - r)*0.9})`; ctx.lineWidth = 6*(1 - r); ctx.beginPath(); ctx.ellipse(cx, cy + 60, r*Math.min(W, H)*0.55, r*Math.min(W, H)*0.16, 0, 0, Math.PI*2); ctx.stroke(); }
+  const n = evo8 ? 14 : 8;
+  for (let i = 0; i < n; i++) {                                 // raios saindo do corpo
+    const a = i/n*Math.PI*2 + k*2, L = (40 + k*Math.min(W, H)*0.5)*(0.6 + acaso(i)*0.6);
+    ctx.strokeStyle = `rgba(${cor},${Math.sin(Math.PI*k)*0.9})`; ctx.lineWidth = evo8 ? 4 : 2.5;
+    ctx.beginPath(); ctx.moveTo(cx, cy); let x = cx, y = cy;
+    for (let s = 1; s <= 5; s++) { x = cx + Math.cos(a)*L*s/5 + (acaso(i*9 + s + Math.floor(relogio*14)) - 0.5)*24; y = cy + Math.sin(a)*L*s/5 + (acaso(i*5 + s + Math.floor(relogio*14)) - 0.5)*24; ctx.lineTo(x, y); }
+    ctx.stroke();
+  }
+  const f = Math.max(0, 1 - Math.abs(k - 0.45)*7); if (f > 0) { ctx.fillStyle = `rgba(255,255,255,${f*0.8})`; ctx.fillRect(0, 0, W, H); }
+  ctx.restore();
+  const u = Math.min(W, H)/600, sc = 1 + 0.15*Math.sin(k*Math.PI*3);
+  ctx.save(); ctx.globalAlpha = Math.min(1, Math.sin(Math.PI*k)*2.2);
+  ctx.textAlign = 'center'; ctx.font = `900 ${Math.round(46*u*sc)}px sans-serif`; ctx.lineWidth = 6*u; ctx.strokeStyle = '#12002a'; ctx.fillStyle = evo8 ? '#e6b8ff' : '#c9a2ff'; ctx.shadowColor = '#b04dff'; ctx.shadowBlur = 20;
+  const txt = evo8 ? 'LENDA DO DOJO · 8D' : 'EVOLUÇÃO 4D'; ctx.strokeText(txt, W/2, H*0.28); ctx.fillText(txt, W/2, H*0.28);
+  ctx.restore();
+}
+
+/* ---- cenários dos 3 mapas novos ---- */
+function desenharMapaLenda() {
+  const m = LENDA_CHEFES[lenda.id].mapa, base = HORIZONTE + 110*K, rep = W + 240;
+  const px = (i, esp, f) => (((i*esp*K - camX*f*K) % rep) + rep) % rep - 120;
+  ctx.save();
+  if (m === 0) {                                              // Floresta de Bambu
+    const g = ctx.createLinearGradient(0, 0, 0, base); g.addColorStop(0, 'rgba(10,60,40,0.35)'); g.addColorStop(1, 'rgba(120,255,170,0.12)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, base);
+    for (const [esp, f, larg, cor, al] of [[150, 0.2, 10, '#1f7a4a', 0.55], [210, 0.45, 16, '#2fae68', 0.85]]) {
+      for (let i = 0; i < Math.ceil(rep/(esp*K)) + 1; i++) {
+        const x = px(i, esp, f) + acaso(i + esp)*60*K, w = larg*K;
+        ctx.globalAlpha = al; ctx.fillStyle = cor; ctx.fillRect(x, 0, w, base);
+        ctx.fillStyle = 'rgba(0,0,0,.35)'; for (let y = 40*K + acaso(i)*50*K; y < base; y += 85*K) ctx.fillRect(x - 2*K, y, w + 4*K, 4*K);
+        ctx.fillStyle = 'rgba(190,255,210,.25)'; ctx.fillRect(x + w*0.2, 0, w*0.18, base);
+      }
+    }
+    ctx.globalAlpha = 0.22; ctx.fillStyle = '#e8ffd0';                 // raios de luz entre as folhas
+    for (let i = 0; i < 4; i++) { const x = W*(0.12 + i*0.26) + Math.sin(relogio*0.4 + i)*20; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + 70*K, 0); ctx.lineTo(x + 240*K, base); ctx.lineTo(x + 110*K, base); ctx.closePath(); ctx.fill(); }
+  } else if (m === 1) {                                       // Templo Sombrio
+    ctx.fillStyle = 'rgba(14,0,30,0.45)'; ctx.fillRect(0, 0, W, base);
+    for (let i = 0; i < 4; i++) {                                     // pagodes ao fundo
+      const x = px(i, 380, 0.15), b = base, w = 120*K;
+      ctx.fillStyle = '#0a0414'; ctx.globalAlpha = 0.95;
+      for (let a = 0; a < 4; a++) { const y = b - 40*K - a*46*K, ww = w*(1 - a*0.18); ctx.beginPath(); ctx.moveTo(x - ww, y); ctx.quadraticCurveTo(x, y - 18*K, x + ww, y); ctx.lineTo(x + ww*0.7, y + 34*K); ctx.lineTo(x - ww*0.7, y + 34*K); ctx.closePath(); ctx.fill(); }
+      ctx.fillStyle = '#ff3b4a'; ctx.shadowColor = '#ff3b4a'; ctx.shadowBlur = 14; ctx.globalAlpha = 0.6 + 0.4*Math.sin(relogio*3 + i); ctx.beginPath(); ctx.arc(x, b - 14*K, 5*K, 0, Math.PI*2); ctx.fill(); ctx.shadowBlur = 0;
+    }
+    ctx.globalAlpha = 1; ctx.strokeStyle = '#7a1020'; ctx.lineWidth = 12*K;                              // torii vermelho
+    const tx = px(0, 900, 0.5) + 200*K; ctx.beginPath(); ctx.moveTo(tx - 90*K, base); ctx.lineTo(tx - 90*K, base - 190*K); ctx.moveTo(tx + 90*K, base); ctx.lineTo(tx + 90*K, base - 190*K); ctx.moveTo(tx - 125*K, base - 180*K); ctx.lineTo(tx + 125*K, base - 180*K); ctx.moveTo(tx - 100*K, base - 140*K); ctx.lineTo(tx + 100*K, base - 140*K); ctx.stroke();
+    for (let i = 0; i < 9; i++) {                                     // lanternas de espírito
+      const x = (acaso(i)*W + Math.sin(relogio*0.7 + i)*30), y = base*0.15 + ((acaso(i + 9)*base*0.7 + relogio*(8 + i)) % (base*0.7));
+      ctx.globalAlpha = 0.7; ctx.fillStyle = '#b04dff'; ctx.shadowColor = '#b04dff'; ctx.shadowBlur = 16; ctx.beginPath(); ctx.arc(x, y, 5*K, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.shadowBlur = 0; ctx.globalAlpha = 0.18; ctx.fillStyle = '#c9a2ff';
+    for (let i = 0; i < 3; i++) ctx.fillRect(0, base - 50*K - i*30*K + Math.sin(relogio*0.5 + i)*8, W, 24*K);
+  } else {                                                    // Dojo da Lua
+    const r = Math.min(W, H)*0.26, mx = W*0.68, my = base*0.42;
+    const g = ctx.createRadialGradient(mx, my, r*0.8, mx, my, r*2.6); g.addColorStop(0, 'rgba(190,215,255,.45)'); g.addColorStop(1, 'rgba(190,215,255,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, base);
+    ctx.fillStyle = '#eef4ff'; ctx.shadowColor = '#bcd0ff'; ctx.shadowBlur = 40; ctx.beginPath(); ctx.arc(mx, my, r, 0, Math.PI*2); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.fillStyle = 'rgba(120,140,190,.28)'; for (const [a, b, c] of [[-0.3, -0.2, 0.18], [0.25, 0.15, 0.12], [-0.1, 0.4, 0.09], [0.4, -0.35, 0.07]]) { ctx.beginPath(); ctx.arc(mx + a*r, my + b*r, c*r, 0, Math.PI*2); ctx.fill(); }
+    ctx.fillStyle = '#fff'; for (let i = 0; i < 40; i++) { ctx.globalAlpha = 0.4 + 0.6*Math.abs(Math.sin(relogio*1.5 + i)); ctx.fillRect(acaso(i)*W, acaso(i + 50)*base*0.6, 2, 2); }
+    ctx.globalAlpha = 1; ctx.fillStyle = '#0b1233';                                             // beiral do dojo e lanternas
+    ctx.beginPath(); ctx.moveTo(0, base - 120*K); ctx.lineTo(W, base - 150*K); ctx.lineTo(W, base); ctx.lineTo(0, base); ctx.closePath(); ctx.globalAlpha = 0.5; ctx.fill(); ctx.globalAlpha = 1;
+    for (let i = 0; i < 5; i++) { const x = W*(0.1 + i*0.2); ctx.fillStyle = '#ffd89a'; ctx.shadowColor = '#ffb04a'; ctx.shadowBlur = 18; ctx.beginPath(); ctx.ellipse(x, base - 130*K + Math.sin(relogio*1.5 + i)*3, 9*K, 13*K, 0, 0, Math.PI*2); ctx.fill(); }
+    ctx.shadowBlur = 0;
+  }
+  ctx.restore();
+}
+
+/* ================= HERÓIS ================= */
+const HERO_ELEM = {
+  raio:  { icone:'⚡', nome:'Corrente',   desc:'solta um raio no inimigo mais próximo' },
+  fogo:  { icone:'🔥', nome:'Brasa Viva', desc:'queima o alvo: dano extra e chamas' },
+  gelo:  { icone:'❄️', nome:'Geada',      desc:'congela o inimigo por 1,2 s' },
+  vento: { icone:'🌪️', nome:'Rajada',     desc:'devolve 8 de energia' },
+  sombra:{ icone:'🌑', nome:'Véu da Noite', desc:'deixa você invencível por 0,6 s' }
+};
+const HEROIS = [
+  { id:'ninja',   nome:'Ninja da Sombra',   el:'sombra', cor:'#a35cff', cor2:'#6a3cff', estilo:'palha', fundo:['#3a2468','#0a0716'], base:{ hp:300, atk:80, def:4, crit:5 },  un:{},
+    hist:'O herói original do dojo. Treinado nas sombras do telhado, ele luta de chapéu de palha e cartas mágicas. Evolui nas formas 3D, 4D e 8D.' },
+  { id:'faisca',  nome:'Monge Faísca',      el:'raio',   cor:'#ffd23a', cor2:'#fff2a0', estilo:'coque', fundo:['#6a4a08','#1a1204'], base:{ hp:320, atk:84, def:4, crit:7 },  un:{ moedas:600 },
+    hist:'Um monge que meditou dez anos sob uma tempestade. Quando abre os olhos, faíscas douradas correm pelos seus braços.' },
+  { id:'brasa',   nome:'Lorde Brasa',       el:'fogo',   cor:'#ff3b2a', cor2:'#ffa03c', estilo:'chamas', fundo:['#6a1208','#1a0504'], base:{ hp:380, atk:92, def:3, crit:8 },  un:{ moedas:1200, frag:8 },
+    hist:'Nascido ao pé de um vulcão, ele carrega no cabelo as chamas que nunca se apagam. Forte, mas pouco paciente.' },
+  { id:'geada',   nome:'Dama Geada',        el:'gelo',   cor:'#7fe8ff', cor2:'#e8fbff', estilo:'longo', coroaGelo:true, fundo:['#0a4a7a','#04101e'], base:{ hp:340, atk:86, def:5, crit:9 },  un:{ moedas:1200, frag:8 },
+    hist:'Guardiã de um templo de gelo eterno. Seus golpes são calmos e frios, e seus inimigos nunca esquecem o inverno.' },
+  { id:'brisa',   nome:'Dançarina Brisa',   el:'vento',  cor:'#4fe08a', cor2:'#b8ffd0', estilo:'longo', fundo:['#0a5a30','#04140c'], base:{ hp:330, atk:88, def:4, crit:10 }, un:{ nivel:8, moedas:1800, frag:14 },
+    hist:'Aprendeu a lutar dançando entre as folhas do bambuzal. Ninguém acompanha seus passos, só o som do vento.' },
+  { id:'noturno', nome:'Ceifador Noturno',  el:'sombra', cor:'#b04dff', cor2:'#e0b8ff', estilo:'longo', fundo:['#3a0a6a','#0a0414'], base:{ hp:350, atk:96, def:4, crit:12 }, un:{ nivel:12, moedas:2500, frag:20 },
+    hist:'Surge quando a lua some. Diz a lenda que ele colhe a coragem dos que duvidam do dojo.' },
+  { id:'rei',     nome:'Rei Relâmpago',     el:'raio',   cor:'#ffe45a', cor2:'#ffffff', estilo:'espeto', coroa:true, lenda:true, fundo:['#7a5a08','#1a1004'], base:{ hp:420, atk:100, def:6, crit:12 }, un:{ boss:3, moedas:3000, frag:30 },
+    hist:'Coroado pelo próprio trovão. Só quem derrota o Tengu do Trovão é digno de lutar ao seu lado.' },
+  { id:'celeste', nome:'Dragão Celeste',    el:'vento',  cor:'#3fd0ff', cor2:'#b8f0ff', estilo:'espeto', chifres:true, lenda:true, fundo:['#0a4a8a','#040e22'], base:{ hp:450, atk:104, def:6, crit:13 }, un:{ boss:6, moedas:4500, frag:45 },
+    hist:'Um espírito do céu que tomou forma de guerreiro. Seus golpes cortam o ar como garras.' },
+  { id:'lunar',   nome:'Guardiã Lunar',     el:'gelo',   cor:'#cfe0ff', cor2:'#ffffff', estilo:'longo', lua:true, lenda:true, fundo:['#26356a','#080c1e'], base:{ hp:430, atk:106, def:7, crit:14 }, un:{ boss:8, moedas:6000, frag:60 },
+    hist:'Protege o Dojo da Lua desde antes do primeiro ninja. Sua luz prateada acalma aliados e congela inimigos.' },
+  { id:'imperador',nome:'Imperador Dourado',el:'fogo',   cor:'#ffcb3d', cor2:'#ff6a1f', estilo:'chamas', coroa:true, chifres:true, lenda:true, fundo:['#7a3a08','#1a0a04'], base:{ hp:500, atk:112, def:8, crit:15 }, un:{ boss:10, moedas:9000, frag:90 },
+    hist:'O mestre de todos os mestres. Só reina quem vence o Dragão da Lenda e carrega o fogo dourado do trono.' }
+];
+const HEROIS_ID = {}; for (const h of HEROIS) HEROIS_ID[h.id] = h;
+const HERO_NIV_MAX = 20, HERO_HAB_NIV = [1, 3, 6];
+let heroiPrev = 'ninja';
+const heroiVis = () => { const id = painel === 'herois' ? heroiPrev : dados.heroi.sel; return id !== 'ninja' && HEROIS_ID[id] ? HEROIS_ID[id] : null; };
+const heroiNivel = id => Math.max(1, Math.min(HERO_NIV_MAX, dados.heroi.lv[id] || 1));
+function heroiStats(id) { const h = HEROIS_ID[id], lv = heroiNivel(id); return { hp:h.base.hp + (lv - 1)*30, atk:h.base.atk + (lv - 1)*4, def:h.base.def + (lv - 1), crit:h.base.crit + (lv - 1) }; }
+const heroiLib = id => id === 'ninja' || !!dados.heroi.un[id] || !!dados.adm;
+const heroiOffline = () => { try { return !net.ativo; } catch (e) { return true; } };
+function heroiBonus() {
+  if (!heroiOffline()) return { dano:1, crit:0, def:0, hearts:0 };
+  const s = heroiStats(dados.heroi.sel);
+  return { dano:Math.max(0.8, s.atk/80), crit:s.crit/100, def:Math.min(0.45, s.def*0.03), hearts:Math.max(0, Math.floor((s.hp - 300)/80)) };
+}
+function danoHeroi(d) {
+  const B = heroiBonus(); let x = d*B.dano;
+  if (Math.random() < B.crit) { x *= 2; try { pushTexto({ x:jogador.x + jogador.dir*60, y:200, txt:'CRÍTICO!', cor:'#ffd84a', t:0.7, tam:22 }); } catch (e) {} }
+  return x;
+}
+const heroiChance = id => (0.18 + heroiNivel(id)*0.005)*(HEROIS_ID[id].lenda ? 1.5 : 1);
+const heroiHab = (id, k) => heroiNivel(id) >= HERO_HAB_NIV[k];
+let emToque = false;
+function heroiToque(e, dir) {
+  if (emToque || !heroiOffline()) return;
+  const id = dados.heroi.sel, H = HEROIS_ID[id];
+  if (Math.random() > heroiChance(id)) return;
+  emToque = true;
+  try {
+    const j = jogador;
+    if (H.el === 'fogo' && vivo(e)) { acertar(e, dir, 'fogo'); pushTexto({ x:e.x, y:210, txt:'QUEIMOU!', cor:'#ff8a3c', t:0.8, tam:22 }); }
+    else if (H.el === 'raio') { const o = inimigos.filter(q => vivo(q)).sort((a, b) => Math.abs(a.x - j.x) - Math.abs(b.x - j.x))[0]; if (o) { pushRaio({ x:o.x, y:o.y + 80, z:o.z, t:0.3 }); acertar(o, o.x >= j.x ? 1 : -1, 'raio'); SOM.raio && SOM.raio(); } }
+    else if (H.el === 'gelo' && vivo(e)) { e.congL = e.shogun || e.chefe ? 0.6 : 1.2; pushTexto({ x:e.x, y:210, txt:'CONGELOU!', cor:'#8fefff', t:0.8, tam:22 }); }
+    else if (H.el === 'vento') { energia = Math.min(100, energia + 8); pushTexto({ x:j.x, y:210, txt:'+8 ENERGIA', cor:'#6dff9a', t:0.8, tam:20 }); }
+    else if (H.el === 'sombra') { j.invencivel = Math.max(j.invencivel, 0.6); pushTexto({ x:j.x, y:210, txt:'VÉU!', cor:'#c9a2ff', t:0.7, tam:22 }); }
+  } finally { emToque = false; }
+}
+
+/* ---- desenho do cabelo/adereços (usado no jogo e nos retratos) ---- */
+function cabeloHeroi(g, cx, cy, s, H, t, dir) {
+  g.save(); g.lineJoin = 'round'; g.lineWidth = 1.4*s; g.strokeStyle = 'rgba(0,0,0,.5)';
+  const poli = (arr, cor) => { g.fillStyle = cor; g.beginPath(); arr.forEach((p, i) => i ? g.lineTo(cx + p[0]*s, cy + p[1]*s) : g.moveTo(cx + p[0]*s, cy + p[1]*s)); g.closePath(); g.fill(); g.stroke(); };
+  const cor = H.cor, c2 = H.cor2 || H.cor, d = dir || 1;
+  if (H.estilo === 'palha') {
+    g.fillStyle = '#efc96e'; g.strokeStyle = '#4a2f0e'; g.lineWidth = 2*s; g.beginPath(); g.moveTo(cx, cy - 46*s); g.lineTo(cx + 50*s, cy - 10*s); g.quadraticCurveTo(cx, cy - 2*s, cx - 50*s, cy - 10*s); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = '#c8242f'; g.fillRect(cx - 22*s, cy - 24*s, 44*s, 5*s);
+  } else {
+    if (H.estilo === 'longo') {
+      g.fillStyle = cor; g.beginPath(); g.moveTo(cx - 13*s, cy - 6*s);
+      g.quadraticCurveTo(cx - d*36*s, cy + 6*s + Math.sin(t*2)*3*s, cx - d*30*s, cy + 58*s + Math.sin(t*2.4)*3*s);
+      g.quadraticCurveTo(cx - d*10*s, cy + 30*s, cx + 5*s, cy + 14*s); g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = cor; g.beginPath(); g.arc(cx, cy - 3*s, 15*s, Math.PI, 0); g.closePath(); g.fill(); g.stroke();
+      poli([[-8,-14],[-3,-26],[2,-14]], c2); poli([[0,-14],[6,-27],[10,-13]], c2);
+    } else {
+      const n = 7, alt = H.estilo === 'espeto' ? 9 : 0;
+      for (let i = 0; i < n; i++) {
+        const bx = (i - 3)*4.6, h = (H.estilo === 'chamas' ? 20 : 15) - Math.abs(i - 3)*2.4 + alt + (i % 2)*3;
+        const w = H.estilo === 'chamas' ? Math.sin(t*7 + i*1.7)*3.2 : 0;
+        poli([[bx - 4.6, -9], [bx + (i - 3)*1.3 + w, -9 - h - (H.estilo === 'chamas' ? Math.sin(t*9 + i)*2 : 0)], [bx + 4.6, -9]], i % 2 ? cor : c2);
+      }
+      g.fillStyle = cor; g.beginPath(); g.arc(cx, cy - 2*s, 14*s, Math.PI*1.05, -0.05); g.closePath(); g.fill();
+      if (H.estilo === 'coque') { g.fillStyle = c2; g.beginPath(); g.arc(cx, cy - 31*s, 6*s, 0, Math.PI*2); g.fill(); g.stroke(); g.strokeStyle = cor; g.lineWidth = 2*s; g.beginPath(); g.arc(cx, cy - 31*s, 9*s, 0, Math.PI*2); g.stroke(); g.strokeStyle = 'rgba(0,0,0,.5)'; g.lineWidth = 1.4*s; }
+    }
+    if (H.coroaGelo) { for (let i = -2; i <= 2; i++) poli([[i*6 - 3, -16], [i*6, -28 - (2 - Math.abs(i))*5], [i*6 + 3, -16]], '#d8f8ff'); }
+    if (H.coroa) { g.shadowColor = '#ffd84a'; g.shadowBlur = 8*s; poli([[-14,-14],[-11,-30],[-6,-20],[0,-34],[6,-20],[11,-30],[14,-14]], '#ffd84a'); g.shadowBlur = 0; g.fillStyle = '#ff2f6d'; g.beginPath(); g.arc(cx, cy - 22*s, 2.4*s, 0, Math.PI*2); g.fill(); }
+    if (H.chifres) for (const sd of [-1, 1]) { g.fillStyle = H.estilo === 'chamas' ? '#3a1204' : '#e8f4ff'; g.beginPath(); g.moveTo(cx + sd*9*s, cy - 14*s); g.quadraticCurveTo(cx + sd*30*s, cy - 18*s, cx + sd*26*s, cy - 46*s); g.quadraticCurveTo(cx + sd*18*s, cy - 24*s, cx + sd*4*s, cy - 18*s); g.fill(); g.stroke(); }
+    if (H.lua) { g.fillStyle = '#ffffff'; g.shadowColor = '#cfe0ff'; g.shadowBlur = 10*s; g.beginPath(); g.arc(cx, cy - 22*s, 11*s, 0.5, Math.PI*2 - 0.5); g.arc(cx + 5*s, cy - 24*s, 8.5*s, Math.PI*2 - 0.7, 0.7, true); g.fill(); g.shadowBlur = 0; }
+  }
+  g.restore();
+}
+function retratoHeroi(cv, H, bloq) {
+  const g = cv.getContext('2d'), w = cv.width, h = cv.height, s = w/90;
+  const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, H.fundo[0]); bg.addColorStop(1, H.fundo[1]); g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  const rg = g.createRadialGradient(w/2, h*0.5, 4, w/2, h*0.5, w*0.7); rg.addColorStop(0, H.cor + '88'); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(0, 0, w, h);
+  g.fillStyle = H.cor; for (let i = 0; i < 14; i++) { g.globalAlpha = 0.25 + acaso(i)*0.4; g.fillRect(acaso(i + 3)*w, acaso(i + 9)*h, 2, 2); } g.globalAlpha = 1;
+  g.fillStyle = '#050508'; g.beginPath(); g.ellipse(w/2, h*1.02, w*0.46, h*0.3, 0, 0, Math.PI*2); g.fill();            // ombros
+  g.fillRect(w/2 - 6*s, h*0.62, 12*s, h*0.18);
+  g.strokeStyle = H.cor; g.lineWidth = 3*s; g.beginPath(); g.moveTo(w*0.18, h*0.88); g.quadraticCurveTo(w/2, h*0.72, w*0.82, h*0.88); g.stroke();   // gola colorida
+  g.fillStyle = '#050508'; g.beginPath(); g.arc(w/2, h*0.52, 15*s, 0, Math.PI*2); g.fill();
+  cabeloHeroi(g, w/2, h*0.5, s, H, 0, 1);
+  g.shadowColor = H.estilo === 'palha' ? '#ff3b4a' : H.cor; g.shadowBlur = 8*s; g.fillStyle = H.estilo === 'palha' ? '#ff6a6a' : '#ffffff';
+  for (const sd of [-1, 1]) { g.beginPath(); g.ellipse(w/2 + sd*6*s, h*0.53, 3.4*s, 2*s, sd*0.3, 0, Math.PI*2); g.fill(); } g.shadowBlur = 0;
+  if (bloq) { g.fillStyle = 'rgba(0,0,0,.5)'; g.fillRect(0, 0, w, h); }
+}
+
+/* ---- cena de fundo da tela de heróis (céu, montanhas e plataforma) ---- */
+function desenharCenaHerois() {
+  const Hh = HEROIS_ID[heroiPrev], hor = H*0.6;
+  const cs = ctx.createLinearGradient(0, 0, 0, hor); cs.addColorStop(0, '#07123a'); cs.addColorStop(0.6, '#1d3f85'); cs.addColorStop(1, '#6f8fd0');
+  ctx.fillStyle = cs; ctx.fillRect(0, 0, W, hor);
+  ctx.fillStyle = '#fff'; for (let i = 0; i < 60; i++) { ctx.globalAlpha = 0.3 + 0.6*Math.abs(Math.sin(relogio*1.3 + i)); ctx.fillRect(acaso(i)*W, acaso(i + 70)*hor*0.6, 2, 2); } ctx.globalAlpha = 1;
+  if (Q.nivel > 0) { ctx.fillStyle = 'rgba(190,210,255,.18)'; for (let i = 0; i < 6; i++) { const x = ((acaso(i)*W*1.4 + relogio*(6 + i*2)) % (W*1.4)) - W*0.2, y = hor*(0.15 + acaso(i + 8)*0.45); ctx.beginPath(); ctx.ellipse(x, y, 130 + acaso(i + 4)*90, 22, 0, 0, Math.PI*2); ctx.fill(); } }
+  for (const [al, f, cor] of [[0.5, 0.45, '#1a2f6a'], [0.35, 0.3, '#12234f'], [0.2, 0.18, '#0a1538']]) {
+    ctx.fillStyle = cor; ctx.beginPath(); ctx.moveTo(0, hor);
+    for (let x = 0; x <= W + 40; x += 40) ctx.lineTo(x, hor - (0.25 + 0.75*Math.abs(Math.sin(x*0.004*(1 + f) + f*9)))*hor*al*0.55);
+    ctx.lineTo(W, hor); ctx.closePath(); ctx.fill();
+  }
+  ctx.fillStyle = 'rgba(255,220,120,.55)'; for (let i = 0; i < 26; i++) ctx.fillRect(acaso(i + 40)*W, hor - 6 - acaso(i + 90)*18, 2, 2);   // luzes da vila
+  const ch = ctx.createLinearGradient(0, hor, 0, H); ch.addColorStop(0, '#4a587e'); ch.addColorStop(1, '#161b32'); ctx.fillStyle = ch; ctx.fillRect(0, hor, W, H - hor);
+  ctx.strokeStyle = 'rgba(10,14,30,.55)'; ctx.lineWidth = 2;
+  for (let i = -8; i <= 8; i++) { ctx.beginPath(); ctx.moveTo(W/2 + i*40, hor); ctx.lineTo(W/2 + i*W*0.16, H); ctx.stroke(); }
+  for (let k = 1; k < 8; k++) { const y = hor + (H - hor)*Math.pow(k/8, 1.7); ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  // posição do palco = área central da tela
+  const pal = el('hPalco').getBoundingClientRect(), cr = canvas.getBoundingClientRect(), sx = W/cr.width, sy = H/cr.height;
+  const cx = (pal.left + pal.width/2 - cr.left)*sx, fy = (pal.top + pal.height*0.8 - cr.top)*sy, alvoH = pal.height*0.62*sy;
+  const rx = Math.min(pal.width*sx*0.46, alvoH*0.62), t = relogio;
+  ctx.save();                                                         // plataforma circular
+  ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.beginPath(); ctx.ellipse(cx, fy + rx*0.12, rx*1.08, rx*0.3, 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#3b3f52'; ctx.beginPath(); ctx.ellipse(cx, fy, rx, rx*0.27, 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#20232f'; ctx.beginPath(); ctx.ellipse(cx, fy - 2, rx*0.86, rx*0.22, 0, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = Hh.cor; ctx.shadowColor = Hh.cor; ctx.shadowBlur = 18; ctx.lineWidth = 3; ctx.globalAlpha = 0.65 + 0.3*Math.sin(t*3);
+  ctx.beginPath(); ctx.ellipse(cx, fy - 2, rx*0.8, rx*0.2, 0, 0, Math.PI*2); ctx.stroke();
+  ctx.setLineDash([14, 12]); ctx.lineDashOffset = -t*30; ctx.beginPath(); ctx.ellipse(cx, fy - 2, rx*0.55, rx*0.14, 0, 0, Math.PI*2); ctx.stroke();
+  ctx.restore();
+  const j = jogador, ox = j.x; j.x = 0; j.dir = 1;
+  const pe = proj(0, 0, 0), z = Math.max(0.4, Math.min(2.4, alvoH/(355*H/620)));
+  ctx.save(); ctx.translate(cx, fy); ctx.scale(z, z); ctx.translate(-pe.x, -pe.y + Math.sin(t*2.4)*3);
+  desenharJogador(); ctx.restore(); j.x = ox;
+  if (Q.nivel > 0) {                                                  // partículas de energia
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = Hh.cor;
+    const n = Q.nivel > 1 ? 26 : 10;
+    for (let i = 0; i < n; i++) { const k = (t*0.45 + i/n) % 1, a = i*2.4 + t*0.6; ctx.globalAlpha = (1 - k)*0.85; ctx.beginPath(); ctx.arc(cx + Math.cos(a)*rx*0.7*(1 - k*0.4), fy - k*alvoH*1.05, 2.5 + (1 - k)*3, 0, Math.PI*2); ctx.fill(); }
+    ctx.restore();
+  }
+}
+
 const dados = lerDados();
 function aplicarQualidade() { Q = QUAL[dados.opcoes.grafico] || QUAL.ultra; }
 aplicarQualidade();
@@ -635,6 +1318,7 @@ function ganharXP(v) {
   }
 }
 let autoBot = false, tBot = 0, hudSel = null, hudRasc = null;
+let ultComboM = 0;
 let ultAbates = 0, cdPulo = 0, tSalvaXp = 0, stickDir = 0;
 function pular() {
   if (net.ativo && net.papel === 'guest') return;
@@ -842,7 +1526,7 @@ let barris = [], explosoes = [], proxBarril = 9, impactoFrame = 0, comboJ = 0, m
 let tremor = 0, congelar = 0, lento = 0, clarao = 0, vermelho = 0, relogio = 0, fimDesde = 0, novoRecorde = false;
 
 function novoJogador() {
-  return { x:0, y:0, z:0, dir:1, vida:VIDA_MAX, acao:'livre', t:0, golpe:0, tipoGolpe:'soco', alvo:null,
+  return { x:0, y:0, z:0, dir:1, vida:VIDA_MAX + heroiBonus().hearts, acao:'livre', t:0, golpe:0, tipoGolpe:'soco', alvo:null,
            x0:0, x1:0, invencivel:0, escudo:0, buffer:0, salto:0, saltoMax:0.55, agacha:false, pose:copiarPose(POSES.guarda), faixa:null };
 }
 
@@ -1323,7 +2007,7 @@ function acertar(e, dir, fonte) {
              : fonte === 'especial' ? 9 : fonte === 'fogo' || fonte === 'onda' || (comLamina && nv('espada') >= 5) ? 2 : 1);
   const daFuria = ['golpe','rebate','corte','tiro','parry'].includes(fonte);
   const tinhaEscudo = e.tipo === 'blindado' && e.hp === 2 + hpExtra();
-  e.hp -= dano;
+  e.hp -= danoHeroi(dano);
   e.flash = 0.12;
   const ix = e.x - dir*8, iy = e.y + (jogador.tipoGolpe === 'chute' ? 72 : 92);
   faiscas(ix, iy, e.z, dir, fonte === 'especial' ? 14 : 28);
@@ -1520,8 +2204,8 @@ function lerHistoria() {
 }
 const hist = lerHistoria();
 function salvarHistoria() { try { localStorage.setItem('sombraDojoHistoria', JSON.stringify(hist)); } catch (e) {} }
-const congeladoHist = () => modo === 'historia' && !!historia && (historia.fase === 'entrada' || historia.fase === 'dialogo');
-const regiaoAtiva = () => modo === 'historia' && historia && ['jogando','pausa','fim','vitoria'].includes(estado) ? Math.floor((historia.n - 1)/30) + 1 : 0;
+const congeladoHist = () => (modo === 'historia' && !!historia && (historia.fase === 'entrada' || historia.fase === 'dialogo')) || (modo === 'lenda' && !!lenda && lenda.fase === 'entrada');
+const regiaoAtiva = () => modo === 'historia' && historia && ['jogando','pausa','fim','vitoria'].includes(estado) ? Math.floor((historia.n - 1)/30) + 1 : (modo === 'lenda' && lenda && ['jogando','pausa','fim','vitoria'].includes(estado) ? LENDA_MAPAS[LENDA_CHEFES[lenda.id].mapa].mundo : 0);
 
 function comecarHistoria(n) {
   netPreparaParts();
@@ -1586,10 +2270,11 @@ function atualizarHistoria(dt, vivos, maxVivos) {
 }
 function bossMorto() {
   if (!historia) return;
-  historia.fase = 'fim'; historia.t = 2.4;
+  historia.fase = 'fim'; historia.t = 2.4; missao('boss', 1);
   for (const p of listaJog()) p.invencivel = Math.max(p.invencivel, 3);
 }
 function atualizarEntrada(dt) {
+  if (modo === 'lenda') { atualizarEntradaLenda(dt); return; }
   const h = historia, b = inimigos.find(e => (e.shogun || e.chefe) && vivo(e));
   if (!b) { h.fase = 'chefe'; mostrarTelas(); return; }
   b.dir = b.x >= jogador.x ? -1 : 1;
@@ -1609,6 +2294,7 @@ function atualizarEntrada(dt) {
   }
 }
 function avancarDialogo() {
+  if (modo === 'lenda') return;
   if (net.ativo && net.papel === 'guest') { if (congeladoHist() && historia.fase === 'dialogo') netAcao({ t:'v' }); return; }
   const h = historia;
   if (!congeladoHist() || h.fase !== 'dialogo') return;
@@ -1630,8 +2316,9 @@ function encerrarHistoria(venceu) {
     const premio = primeira ? R.rec : Math.round(R.rec*0.25);
     historia.premio = premio; dados.moedas += premio;
     if (primeira) dados.stats.fases++;
-    ganharXP(primeira ? 100 + n*2 : 25);
+    ganharXP(primeira ? 100 + n*2 : 25); missao('fases', 1);
     hist.concluidas[n-1] = true; hist.liberada = Math.max(hist.liberada, Math.min(TOTAL_HIST, n + 1));
+    if (primeira && R.boss !== 'nenhum') { const f = R.boss === 'super' ? 5 : 2; dados.frag += f; extra += `<br><b style="color:#9fe8ff">+${f} fragmentos 💠</b>`; }
     if (n === 5 && !dados.armas.dourada) { dados.armas.dourada = true; extra = '<br><b style="color:#ffd84a;font-size:20px">AURA DOURADA DESBLOQUEADA!</b><br><small>Equipe na Loja, aba Estilo.</small>'; }
     if (R.boss === 'super') {
       const id = TAL_ORDEM[R.mundo - 1];
@@ -1864,6 +2551,7 @@ function desenharRegiaoCeu() {
     ctx.globalCompositeOperation = 'source-over';
     ctx.fillStyle = 'rgba(20,0,12,0.3)'; ctx.fillRect(-40, -40, W + 80, H + 80);
   }
+  if (modo === 'lenda' && lenda) desenharMapaLenda();
   ctx.restore();
 }
 function desenharTintaChao() {
@@ -2113,7 +2801,7 @@ function golpeNoShogun(e, dir, fonte) {
   if ((e.mago || e.modo === 'mago') && fonte === 'rebate') dano = 6;     // o orbe devolvido machuca de verdade
   if (fonte === 'golpe' && dados.arma === 'dupla') dano = 2;
   if (fonte === 'golpe' && jogador.tipoGolpe === 'espada') dano += 0.1*nv('espada');
-  e.hp -= dano*(talAtivo('eclipse') ? 1.5 : 1); e.flash = 0.12;
+  e.hp -= danoHeroi(dano*(talAtivo('eclipse') ? 1.5 : 1)); e.flash = 0.12;
   faiscas(e.x - dir*25, 120, e.z, dir, 28);
   tremor = Math.max(tremor, 12); congelar = 0.055; juiceAcerto(e.x - dir*25, 120, dir, fonte);
   combo++; tempoCombo = 3; melhorCombo = Math.max(melhorCombo, combo);
@@ -2133,11 +2821,15 @@ function golpeNoShogun(e, dir, fonte) {
 }
 
 function desenharShogun(e) {
+  desenharShogun0(e);
+  if (e.lendaId !== undefined && e.estado !== 'morto') acessorioLenda(e);
+}
+function desenharShogun0(e) {
   if (e.mago) { desenharMago(e); return; }
   const esc = e.escala, morto = e.estado === 'morto';
   if (!morto) desenharSombra(e);
   if (!morto) auraBoss(e, corBoss(e), esc, 0);
-  const pts = desenharBoneco(juntasNoMundo(e, e.pose), e.flash > 0 ? '#ffffff' : e.imperador ? '#16060c' : e.trovao ? '#0e1a3a' : '#1a0b2e', null, corBoss(e),
+  const pts = desenharBoneco(juntasNoMundo(e, e.pose), e.flash > 0 ? '#ffffff' : e.corCorpo || (e.imperador ? '#16060c' : e.trovao ? '#0e1a3a' : '#1a0b2e'), null, corBoss(e),
                              morto ? limitar(2.2 - e.t, 0, 1) : 1, esc*1.15, corBoss(e));
   if (morto) return;
   auraBoss(e, corBoss(e), esc, 1);
@@ -2272,7 +2964,8 @@ function ferirJogador(e) {
   const j = jogador;
   if (despertar > 0) return;
   if (dados.adm && dados.god) return;
-  if (j.salto > 0 || (j.agacha && e && e.estado === undefined)) { pushTexto({ x:j.x, y:200, txt:'ESQUIVOU!', cor:'#6fe3ff', t:0.7, tam:22 }); return; }
+  if (j.salto > 0 || (j.agacha && e && e.estado === undefined)) { pushTexto({ x:j.x, y:200, txt:'ESQUIVOU!', cor:'#6fe3ff', t:0.7, tam:22 }); missao('esquiva', 1); return; }
+  if (heroiOffline() && Math.random() < heroiBonus().def) { pushTexto({ x:j.x, y:200, txt:'BLOQUEOU!', cor:'#ffcc33', t:0.7, tam:22 }); j.invencivel = Math.max(j.invencivel, 0.4); return; }
   if (talAtivo('trovao') && tempoTrovao <= 0) { tempoTrovao = 25; j.invencivel = 0.6; pushTexto({ x:j.x, y:200, txt:'TROVÃO BLOQUEOU!', cor:'#9fd0ff', t:1, tam:24 }); SOM.metal(); return; }
   if (bombaPronta()) { explodirBomba(); return; }
   j.vida--; j.invencivel = 1.0;
@@ -2283,7 +2976,7 @@ function ferirJogador(e) {
   tremor = 18; vermelho = 0.4; vibrar(150);
   faiscas(j.x, 90, 0, -j.dir, 20);
   SOM.dano();
-  if (j.vida <= 0) { if (net.ativo) jogadorCaiu(j); else fimDeJogo(); }
+  if (j.vida <= 0) { if (modo === 'lenda' && lenda && lenda.segunda && !net.ativo) { recuperarLenda(); return; } if (net.ativo) jogadorCaiu(j); else fimDeJogo(); }
 }
 
 function encerrar(venceu) {
@@ -2295,7 +2988,7 @@ function encerrar(venceu) {
   const estrelas = jogador.vida >= 5 ? 3 : jogador.vida >= 3 ? 2 : 1;
   if (venceu) progresso.estrelas[i] = Math.max(progresso.estrelas[i] || 0, estrelas);
   salvarProgresso();
-  if (venceu) ganharXP(40 + onda*2);
+  if (venceu) { ganharXP(40 + onda*2); missao('fases', 1); }
   const ultima = onda === TOTAL_FASES;
   document.getElementById('tituloFim').innerHTML = !venceu ? 'Game Over<span>Você caiu</span>'
     : ultima ? 'Dojo<span>Conquistado!</span>' : `Fase ${onda}<span>Concluída!</span>`;
@@ -2310,7 +3003,7 @@ function encerrar(venceu) {
   netFimHost(venceu ? `Fase ${onda}` : 'Game Over', venceu ? 'Concluída!' : 'Vocês caíram', [`Pontuação: ${pontos}`, `Eliminações: ${abates}`, `Maior combo: ${melhorCombo}`], venceu, moedasFase);
 }
 function faseConcluida() { encerrar(true); }
-function fimDeJogo() { if (modo === 'historia' && historia) encerrarHistoria(false); else encerrar(false); }
+function fimDeJogo() { if (modo === 'lenda' && lenda) encerrarLenda(false); else if (modo === 'historia' && historia) encerrarHistoria(false); else encerrar(false); }
 
 function faiscas(x, y, z, dir, n) {
   fx('f', x|0, y|0, z|0, dir, n);
@@ -2318,7 +3011,7 @@ function faiscas(x, y, z, dir, n) {
   for (let i = 0; i < n; i++) {
     const a = rand(-1.3, 1.3), v = rand(120, 620);
     particulas.push({ x, y, z, vx:Math.cos(a)*v*dir, vy:Math.sin(a)*v + 80, vz:rand(-220, 220),
-                      vida:rand(0.2, 0.55), cor: Math.random() < 0.5 ? '#ffffff' : '#ff3340' });
+                      vida:rand(0.2, 0.55), cor: Math.random() < 0.5 ? '#ffffff' : lendaFaisca() });
   }
 }
 
@@ -2340,8 +3033,10 @@ function atualizarJogador(dt) {
   }
   cdPulo = Math.max(0, cdPulo - dt); j.salto = Math.max(0, (j.salto || 0) - dt);
   if (abates < ultAbates) ultAbates = abates;
-  if (abates > ultAbates) { dados.stats.abates += abates - ultAbates; ganharXP((abates - ultAbates)*4); ultAbates = abates; }
+  atualizarPoderesL(dt);
+  if (abates > ultAbates) { dados.stats.abates += abates - ultAbates; missao('kills', abates - ultAbates); ganharXP((abates - ultAbates)*4); ultAbates = abates; }
   if (combo > dados.stats.combo) dados.stats.combo = combo;
+  if (combo !== ultComboM) { ultComboM = combo; if (combo >= 5) missao('combo', combo); }
   tSalvaXp += dt; if (tSalvaXp > 6) { tSalvaXp = 0; salvarDados(); }
 
   if (j.acao === 'dash') {
@@ -2351,7 +3046,7 @@ function atualizarJogador(dt) {
     j.x = lerp(j.x0, j.x1, 1 - Math.pow(1-k, 3));
     alvo = POSES[j.tipoGolpe]; vel = 40;
     if (j.tipoGolpe === 'chute') j.y = Math.sin(k*Math.PI*0.7)*34;
-    if (Q.nivel > 0) fantasmas.push({ j:juntasNoMundo(j, j.pose), t:0.3, h:(relogio*1400) % 360 });
+    if (Q.nivel > 0) fantasmas.push({ j:juntasNoMundo(j, j.pose), t:0.3, h:(lendaHue() ?? (relogio*1400) % 360) });
     if (k >= 1) resolverGolpe();
   } else if (j.acao !== 'livre') {
     j.t -= dt;
@@ -2425,6 +3120,7 @@ function atualizar(dtReal) {
     const maxVivos = Math.min(12, 3 + Math.floor(9*dificuldade(onda))) + (netCoop() ? 3*(listaJog().length - 1) : 0);
     if (modo === 'historia') atualizarHistoria(dt, vivos, maxVivos);
     else if (modo === 'duelo') atualizarDuelo(dt);
+    else if (modo === 'lenda') atualizarLenda(dt);
     else {
     if (abates >= proximoShogun && !inimigos.some(e => (e.shogun || e.chefe) && vivo(e))) {
       if (!chefaoAvisado) { chefaoAvisado = true; avisoChefao = 2.6; SOM.gongo(); tremor = Math.max(tremor, 16); }
@@ -2443,7 +3139,7 @@ function atualizar(dtReal) {
       if (pausaOnda > 1.4) { faseConcluida(); return; }
     }
     }
-    for (const e of inimigos) { if (net.ativo && vivo(e)) comJogador(jogadorMaisPerto(e.x), () => atualizarInimigo(e, dt)); else atualizarInimigo(e, dt); if (estado !== 'jogando') break; }
+    for (const e of inimigos) { if (net.ativo && vivo(e)) comJogador(jogadorMaisPerto(e.x), () => atualizarInimigo(e, dt)); else atualizarInimigo(e, e.congL > 0 ? 0 : dt); if (estado !== 'jogando') break; }
     if (estado === 'jogando') atualizarTiros(dt);
     if (estado === 'jogando') atualizarArsenal(dt);
     atualizarClima(dtReal);
@@ -2519,10 +3215,11 @@ function zerarPartida() {
   bombaEm = null; clone = null; comboAntes = 0; despertar = 0; avisoChefao = 0; chefaoAvisado = false; escuridao = 0;
   abates = 0; proximoShogun = ABATES_SHOGUN; climaAtual = climaVisual = 0;
   gotas = []; brasas = []; relampago = null; tempoRelampago = 3;
+  energia = 100; fxL = []; recL = { gelo:0, sombra:0, tele:0 };
 }
 function atualizarClima(dt) {
   const RH = modo === 'historia' && historia ? regiaoDe(historia.n) : null;
-  const alvo = RH ? RH.clima : climaDosAbates(abates);
+  const alvo = RH ? RH.clima : (modo === 'lenda' && lenda ? LENDA_MAPAS[LENDA_CHEFES[lenda.id].mapa].clima : climaDosAbates(abates));
   if (alvo !== climaAtual) {
     climaAtual = alvo;
     if (modo !== 'historia' && net.papel !== 'guest') pushTexto({ x:jogador.x, y:260, txt:NOMES_CLIMA[alvo], cor: alvo === 1 ? '#bcd6ff' : '#ff5a4a', t:2.0, tam:32 });
@@ -3012,14 +3709,16 @@ function desenharJogador() {
   const piscando = despertar <= 0 && j.invencivel > 0 && j.acao !== 'dash' && j.acao !== 'golpe' && j.acao !== 'especial' && Math.sin(relogio*40) > 0;
   const qb = proj(mundo.quadril.x, mundo.quadril.y, mundo.quadril.z), nb = proj(mundo.pescoco.x, mundo.pescoco.y, mundo.pescoco.z), s0 = qb.s;
   const bc = { x:(qb.x + nb.x)/2, y:(qb.y + nb.y)/2 };
+  auraLenda(pCh, bc, s0);
+  if (evo >= 8) raiosEvo(pCh, bc, s0);
   if (evo >= 8) { chamasRoxas(pCh, bc, s0, 0, 24, '180,60,255', 36, 135); pedrasLev(bc, pCh, s0, 0, 7, 72, 100, '#b04dff'); }
-  cartasTalisma(qb, s0, 0);
+  if (!heroiVis()) cartasTalisma(qb, s0, 0);
   desenharFaixa();
-  const pts = desenharBoneco(mundo, '#050508', '#2a2f55', '#efe8ff', j.morto ? 0.28 : piscando ? 0.4 : 1, 1, evo >= 8 ? '#b04dff' : evo >= 4 ? '#a35cff' : '#9a8cff');
+  const pts = desenharBoneco(mundo, '#050508', '#2a2f55', '#efe8ff', j.morto ? 0.28 : piscando ? 0.4 : j.sombraT > 0 ? 0.55 : 1, 1, lendaNeon(evo >= 8 ? '#b04dff' : evo >= 4 ? '#a35cff' : '#9a8cff'));
   const c = pts.cabeca, s = c.s;
   ctx.strokeStyle = '#f4f1ff'; ctx.lineWidth = 6*s; ctx.lineCap = 'round';   // faixa na testa
   ctx.beginPath(); ctx.moveTo(c.x - 14*s, c.y - 4*s); ctx.quadraticCurveTo(c.x, c.y - 1*s, c.x + 14*s, c.y - 5*s); ctx.stroke();
-  desenharKasa(c, s);
+  desenharChapeu(c, s);
   if (evo >= 8) olhosNeon(c, s, j.dir, '#c050ff', 1.25);
   desenharAcessorio(c, s);
   desenharPapelBomba();
@@ -3049,8 +3748,8 @@ function desenharJogador() {
     }
   } else if (j.tipoGolpe === 'espada' && atacando) {
     const a = proj(m.x, m.y, m.z), b = proj(m.x + j.dir*78, m.y - (j.acao === 'golpe' ? 22 : -55), m.z);
-    ctx.shadowColor = '#bfe4ff'; ctx.shadowBlur = 14;
-    linha3(a, b, '#eef7ff', 5*s);
+    ctx.shadowColor = lendaLamina('#bfe4ff'); ctx.shadowBlur = 14;
+    linha3(a, b, lendaLamina('#eef7ff'), 5*s);
     ctx.shadowBlur = 0;
     linha3(proj(m.x - j.dir*14, m.y + 4, m.z), a, '#8a1620', 6*s);
   } else {                                                 // espada guardada nas costas
@@ -3058,7 +3757,7 @@ function desenharJogador() {
     linha3(proj(q.x - j.dir*22, q.y + 4, q.z + 8), proj(n.x - j.dir*8, n.y + 16, n.z + 8), 'rgba(160,30,40,0.95)', 4*s);
   }
   if (armaDe(j) !== 'shuriken' && armaDe(j) !== 'dupla') shurikenOuro(pt.x, pt.y, pt.s, relogio*9);
-  cartasTalisma(qb, s0, 1);
+  if (!heroiVis()) cartasTalisma(qb, s0, 1);
   if (evo >= 4) espirais(pCh, bc, s0);
   if (evo >= 8) { chamasRoxas(pCh, bc, s0, 1, 24, '180,60,255', 36, 135); pedrasLev(bc, pCh, s0, 1, 7, 72, 100, '#b04dff'); }
   if (j.acao === 'erro') {
@@ -3591,6 +4290,7 @@ function desenharNinjaMenu() {
   ctx.restore();
 }
 function desenharCenaMenu() {
+  if (painel === 'herois') { desenharCenaHerois(); return; }
   desenharCeu();
   desenharTelhado();
   desenharNinjaMenu();
@@ -3624,6 +4324,7 @@ function desenharHUD() {
   texto(`RECORDE ${Math.max(recorde, pontos)}`, W - 16, 58*u, 14*u, '#ffd86b', 'right');
 
   { const nvl = nivelDe(dados.xp), pt = patenteDe(nvl); texto(`NV ${nvl} · ${pt[1].toUpperCase()}`, 70, 106*u, 13*u, pt[2]); }
+  { const bw = 110*u, bx = 70, by = 114*u; ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(bx, by, bw, 9*u); ctx.fillStyle = energia >= 25 ? '#3fc8ff' : '#2a6a90'; ctx.fillRect(bx, by, bw*Math.max(0, energia)/100, 9*u); ctx.strokeStyle = '#9fe8ff'; ctx.lineWidth = 1; ctx.strokeRect(bx, by, bw, 9*u); texto('ENERGIA', bx + bw + 6, by + 8*u, 10*u, '#9fe8ff'); }
   desenharHUDOnline(u);
   texto(`ELIMINAÇÕES ${abates}`, 16, 136*u, 13*u, '#e8e8f5');
   if (!temShogun() && modo !== 'historia' && modo !== 'duelo') texto(`Chefão em ${Math.max(0, proximoShogun - abates)}`, 16, 154*u, 12*u, '#ff9aa0');
@@ -3650,7 +4351,7 @@ function desenharHUD() {
     const lw = Math.min(360, W*0.62), lx = W/2 - lw/2, ly = by + bh + 40*u;
     texto(chefe.nome.toUpperCase(), W/2, ly, 13*u, '#ffb0ff', 'center');
     ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(lx-2, ly+5, lw+4, 11*u+4);
-    ctx.fillStyle = chefe.mago ? '#8a3cff' : chefe.shogun ? '#b3202c' : TIPOS.chefe.cor; ctx.fillRect(lx, ly+7, lw*Math.max(0, chefe.hp)/chefe.hpMax, 11*u);
+    ctx.fillStyle = chefe.corL || (chefe.mago ? '#8a3cff' : chefe.shogun ? '#b3202c' : TIPOS.chefe.cor); ctx.fillRect(lx, ly+7, lw*Math.max(0, chefe.hp)/chefe.hpMax, 11*u);
   }
   if (combo >= 2) {
     const pulso = 1 + Math.max(0, tempoCombo - 2.8)*2;
@@ -3702,7 +4403,7 @@ function atualizarBotoes() {
 function desenhar() {
   if (estado === 'intro') { desenharIntro(); return; }
   if (estado === 'menu' || estado === 'fases' || estado === 'mapa') { desenharCenaMenu(); return; }
-  atualizarBotoes();
+  atualizarBotoes(); pintarBotoesL();
   ctx.save();
   if (dados.opcoes.tremor && tremor > 0 && estado !== 'pausa') ctx.translate(rand(-tremor, tremor)*Q.tremor, rand(-tremor, tremor)*Q.tremor);
   if (zoomT > 0) {                                    // zoom leve no ninja durante a câmera lenta
@@ -3717,7 +4418,7 @@ function desenhar() {
   if (escuridao > 0) { ctx.fillStyle = `rgba(4,0,18,${0.6*escuridao})`; ctx.fillRect(-80, -80, W + 160, H + 160); }
   if (despertar > 0) { ctx.fillStyle = `rgba(150,10,20,${0.12 + 0.04*Math.sin(relogio*10)})`; ctx.fillRect(-80, -80, W + 160, H + 160); }
   if (estado === 'jogando') { desenharAlcance(); desenharAviso(); }
-  const lista = inimigos.map(e => ({ z:e.z, d:() => desenharInimigo(e) }));
+  const lista = inimigos.map(e => ({ z:e.z, d:() => { desenharInimigo(e); if (e.congL > 0) gelinho(e); } }));
   for (const p of desenhoJog()) lista.push({ z:p.z - 1, d:() => comJogador(p, () => { desenharJogador(); desenharNome(p); }) });
   if (clone) lista.push({ z:clone.z, d:() => desenharClone(clone) });
   for (const b of barris) lista.push({ z:b.z, d:() => desenharBarril(b) });
@@ -3726,6 +4427,7 @@ function desenhar() {
   desenharClima();
   desenharRegiaoFrente();
   desenharEfeitos();
+  desenharFxL();
   ctx.restore();
   if (flashBranco > 0) { ctx.fillStyle = `rgba(255,255,255,${Math.min(0.85, flashBranco*4)})`; ctx.fillRect(0, 0, W, H); }
 
@@ -3740,7 +4442,9 @@ function loop(agora) {
   const dt = Math.min(0.033, Math.max(0, (agora - anterior)/1000));
   anterior = agora;
   atualizar(dt);
+  if (transf) { transf.t += dt; if (transf.t > transf.dur) transf = null; }
   desenhar();
+  desenharTransf();
   requestAnimationFrame(loop);
 }
 
@@ -3824,11 +4528,12 @@ function montarLoja() {
     });
     return;
   }
+  novaLinha('<b>⭐ Tela de Heróis</b><small>Troque de herói, melhore atributos e habilidades</small>', 'abrir-herois', 'ABRIR', false, () => { setTimeout(() => abrirPainel('herois'), 0); });
   titulo('Evolução Visual', '3D → 4D → 8D');
   for (const [lv, E] of Object.entries(EVOLUCOES)) {
     const L = +lv, tem = L === 3 || !!dados.evoCompra[L], usando = dados.evo === L;
     const b = novaLinha(`<b>${E.nome}</b><small>${E.desc}</small>`, 'evo-' + L, usando ? 'EQUIPADO' : tem ? 'EQUIPAR' : `${E.preco} moedas`, usando || (!tem && dados.moedas < E.preco),
-      () => { if (!tem) { dados.moedas -= E.preco; dados.evoCompra[L] = true; } dados.evo = L; });
+      () => { const ant = dados.evo; if (!tem) { dados.moedas -= E.preco; dados.evoCompra[L] = true; } dados.evo = L; if (L >= 4 && L !== ant) animTransformar(L); });
     if (usando) b.classList.add('equipada');
   }
   titulo('Auras de Chakra', 'uma por vez');
@@ -3849,7 +4554,8 @@ function criarBotoesHud(raiz, editor) {
     if (!editor) b.addEventListener('pointerdown', ev => {
       ev.preventDefault();
       if (id === 'esq') atacar(-1); else if (id === 'dir') atacar(1); else if (id === 'esp') especial();
-      else { autoBot = !autoBot; b.classList.toggle('on', autoBot); b.textContent = autoBot ? 'BOT LIGADO' : 'AUTO-BOT'; }
+      else if (id === 'gel') usarPoderL('gelo'); else if (id === 'som') usarPoderL('sombra'); else if (id === 'tel') usarPoderL('tele');
+      else if (id === 'bot') { autoBot = !autoBot; b.classList.toggle('on', autoBot); b.textContent = autoBot ? 'BOT LIGADO' : 'AUTO-BOT'; }
     });
     else {
       let arrasta = false;
@@ -3907,9 +4613,45 @@ function montarPerfil() {
       <div><b>${Math.floor(dados.moedas)}</b><small>Moedas</small></div>
       <div><b>${nTal}/10</b><small>Talismãs</small></div>
       <div><b>${dados.evo}D</b><small>Evolução visual</small></div>
+      <div><b style="color:${rankLenda().cor}">${rankLenda().nome}</b><small>Rank da Lenda</small></div>
+      <div><b>${bossesVencidos()}/10</b><small>Chefões da Lenda</small></div>
     </div>` + (dados.adm ? '<p style="color:#6dff9a">Modo ADM ativo</p>' : '');
 }
+const COD_TIPOS = { A:'Painel ADM (sessão)', M:'+10.000 moedas', S:'Skins liberadas' };
+const B32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+function codSoma(t, id) { let h = 2166136261; const x = t + id + ADM_SENHA + 'dojo'; for (let i = 0; i < x.length; i++) { h ^= x.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return B32[h & 31] + B32[(h >>> 5) & 31]; }
+function codCriar(t) { const b = new Uint8Array(6); (window.crypto || window.msCrypto).getRandomValues(b); let id = ''; for (const v of b) id += B32[v & 31]; return t + '-' + id + '-' + codSoma(t, id); }
+function codValido(c) { const m = /^([AMS])-([A-Z2-7]{6})-([A-Z2-7]{2})$/.exec(c); return !!m && codSoma(m[1], m[2]) === m[3]; }
+let codTipoSel = 'A';
+function montarCodigos() {
+  el('admCodBox').classList.toggle('oculta', !dados.dono);
+  if (!dados.dono) return;
+  for (const b of el('admCodTipos').children) b.classList.toggle('sel', b.dataset.t === codTipoSel);
+  const L = el('admCodLista'); L.textContent = '';
+  for (const c of dados.codGerados.slice().reverse()) {
+    const u = dados.codUsados.includes(c);
+    const r = document.createElement('div'); r.className = 'codLinha' + (u ? ' usado' : '');
+    const t = document.createElement('span'); t.textContent = c + ' · ' + COD_TIPOS[c[0]];
+    const bt = document.createElement('button'); bt.textContent = 'COPIAR'; bt.style.cssText = 'padding:4px 8px;font-size:12px';
+    bt.addEventListener('click', () => { try { navigator.clipboard.writeText(c); } catch (e) {} bt.textContent = 'COPIADO'; });
+    r.appendChild(t); r.appendChild(bt); L.appendChild(r);
+  }
+}
+function codResgatar(c) {
+  c = c.trim().toUpperCase();
+  if (!codValido(c)) return 'Senha errada';
+  if (dados.codUsados.includes(c)) return 'Código já foi usado';
+  dados.codUsados.push(c); dados.codUsados = dados.codUsados.slice(-200);
+  if (c[0] === 'A') { dados.adm = true; dados.admTemp = true; try { sessionStorage.setItem('admTemp', '1'); } catch (e) {} return '👑 Painel ADM liberado (só nesta sessão)'; }
+  if (c[0] === 'M') { dados.moedas += 10000; return '💰 +10.000 moedas!'; }
+  for (const k in ARSENAL_CHAVES) dados.armas[k] = true;
+  dados.evoCompra[4] = dados.evoCompra[8] = true;
+  for (const k of TAL_ORDEM) dados.talismas[k] = true;
+  for (const x of SKINS) dados.lenda.skins[x.id] = true;
+  return '🎨 Skins liberadas!';
+}
 function montarAdm() {
+  montarCodigos();
   el('admLogin').classList.toggle('oculta', dados.adm);
   el('admFerr').classList.toggle('oculta', !dados.adm);
   el('admNivel').textContent = 'Agora: nível ' + nivelDe(dados.xp); montarToggles();
@@ -3918,6 +4660,8 @@ function montarAdm() {
 function abrirPainel(nome) {
   painel = nome;
   if (nome === 'perfil') montarPerfil();
+  if (nome === 'lenda') montarLenda();
+  if (nome === 'herois') { heroiPrev = dados.heroi.sel; habSel = 0; montarHerois(); }
   if (nome === 'conta') montarConta();
   if (nome === 'adm') montarAdm();
   if (nome === 'loja') montarLoja();
@@ -3928,7 +4672,9 @@ function abrirPainel(nome) {
 function mostrarTelas() {
   const entrando = estado === 'intro' && menuEntrando;
   if (estado !== 'menu' && estado !== 'intro') menuEntrando = false;
-  el('telaMenu').classList.toggle('oculta', estado !== 'menu' && !entrando);
+  el('telaMenu').classList.toggle('oculta', (estado !== 'menu' && !entrando) || painel === 'herois');
+  document.body.classList.toggle('herois', painel === 'herois');
+  el('painelHerois').classList.toggle('ativo', painel === 'herois');
   el('telaMenu').classList.toggle('entrando', menuEntrando);
   el('telaMenu').classList.toggle('travado', entrando);
   el('telaFases').classList.toggle('oculta', estado !== 'fases');
@@ -3941,9 +4687,11 @@ function mostrarTelas() {
   el('painelOnline').classList.toggle('oculta', painel !== 'online');
   el('painelPerfil').classList.toggle('oculta', painel !== 'perfil');
   el('painelAdm').classList.toggle('oculta', painel !== 'adm');
+  el('painelLenda').classList.toggle('oculta', painel !== 'lenda');
+  { const pr = missoesProntas(); el('subLenda').textContent = pr ? pr + ' missão(ões) pronta(s)!' : '10 chefões · missões · skins'; }
   { const logado = dados.conta.logado, noMenu = estado === 'menu';
     el('telaLogin').classList.toggle('ativo', noMenu && !logado);
-    el('cartaoPerfil').classList.toggle('oculta', !(noMenu && logado) || painel === 'conta');
+    el('cartaoPerfil').classList.toggle('oculta', !(noMenu && logado) || painel === 'conta' || painel === 'herois');
     el('painelConta').classList.toggle('oculta', painel !== 'conta');
     el('bAdm').classList.toggle('oculta', !dados.adm);
     if (logado) {
@@ -3986,7 +4734,7 @@ function irMenu() {
   if (estado === 'intro') { calarIntro(); poeira = []; menuEntrando = false; introEsperando = false; }
   if (estado !== 'intro' && estado !== 'fases') coletarTudo();
   if (estado === 'intro') veu = 0.7;
-  limpar(); zerarPartida(); painel = null; estado = 'menu'; modo = 'infinito'; historia = null;
+  limpar(); zerarPartida(); painel = null; estado = 'menu'; modo = 'infinito'; historia = null; lenda = null; ultMoedas = -1;
   mostrarTelas();
   el('bJogar').focus({ preventScroll:true });
 }
@@ -4052,6 +4800,142 @@ el('hudOpa').addEventListener('input', ev => { if (!hudSel) return; hudRasc[hudS
 el('hudSalvar').addEventListener('click', () => { dados.hud = hudRasc; salvarDados(); aplicarHud(el('hudBotoes')); abrirPainel('opcoes'); });
 el('hudReset').addEventListener('click', () => { hudRasc = JSON.parse(JSON.stringify(HUD_PADRAO)); hudSel ? selecionarHud(hudSel) : 0; aplicarHud(el('hudEditor')); });
 el('hudCancel').addEventListener('click', () => abrirPainel('opcoes'));
+let habSel = 0;
+const reqHeroi = H => { const u = H.un || {}, r = [];
+  if (u.moedas) r.push({ t:`🪙 ${Math.floor(dados.moedas)}/${u.moedas}`, ok:dados.moedas >= u.moedas });
+  if (u.frag) r.push({ t:`💠 ${dados.frag}/${u.frag}`, ok:dados.frag >= u.frag });
+  if (u.nivel) r.push({ t:`Nível ${nivelDe(dados.xp)}/${u.nivel}`, ok:nivelDe(dados.xp) >= u.nivel });
+  if (u.boss) r.push({ t:`Vencer o chefão ${u.boss} da Lenda`, ok:!!dados.lenda.boss[u.boss - 1] });
+  return r; };
+const custoUp = id => { const lv = heroiNivel(id); return { moedas:150 + lv*lv*40, frag:1 + Math.floor(lv*0.9) }; };
+function montarHerois() {
+  const Hh = HEROIS_ID[heroiPrev], lib = heroiLib(heroiPrev), eq = dados.heroi.sel === heroiPrev, lv = heroiNivel(heroiPrev);
+  el('hMoedas').innerHTML = `🪙 ${Math.floor(dados.moedas)}`; el('hFrag').innerHTML = `💠 ${dados.frag}`; el('hNivel').innerHTML = `⭐ Nv ${nivelDe(dados.xp)}`;
+  const gr = el('hGrade'), rolagem = el('hLista').scrollTop; gr.innerHTML = '';
+  for (const H of HEROIS) {
+    const l = heroiLib(H.id), b = document.createElement('button'); b.className = 'hCard' + (H.id === heroiPrev ? ' sel' : '');
+    const cv = document.createElement('canvas'); cv.width = 120; cv.height = 160; retratoHeroi(cv, H, !l); b.appendChild(cv);
+    const rq = !l ? reqHeroi(H).filter(r => !r.ok) : [], prog = !l ? reqHeroi(H).map(r => r.t).slice(0, 2).join('  ') : '';
+    b.insertAdjacentHTML('beforeend', `${l ? '' : '<span class="cad">🔒</span>'}${H.id === dados.heroi.sel ? '<span class="eqT">EM USO</span>' : ''}<div class="hNomeC">${H.nome.toUpperCase()}${l ? `<small>Nv ${heroiNivel(H.id)}</small>` : `<small>${prog}</small>`}</div>`);
+    b.addEventListener('click', () => { heroiPrev = H.id; habSel = 0; montarHerois(); });
+    gr.appendChild(b);
+  }
+  el('hLista').scrollTop = rolagem;
+  el('hNome').textContent = Hh.nome.toUpperCase();
+  // evoluções 3D/4D/8D (só o ninja original)
+  const ev = el('hEvos'); ev.innerHTML = '';
+  if (heroiPrev === 'ninja') for (const [lvE, E] of Object.entries(EVOLUCOES)) {
+    const L = +lvE, tem = L === 3 || !!dados.evoCompra[L], usa = dados.evo === L, b = document.createElement('button');
+    b.className = 'hBtn' + (usa ? ' verde' : ''); b.textContent = usa ? `${L}D ✔` : tem ? `${L}D` : `${L}D · ${E.preco} 🪙`; b.disabled = !usa && !tem && dados.moedas < E.preco; b.title = E.desc;
+    b.addEventListener('click', () => { if (usa) return; const ant = dados.evo; if (!tem) { dados.moedas -= E.preco; dados.evoCompra[L] = true; ultMoedas = dados.moedas; } dados.evo = L; salvarDados(); if (L >= 4 && L !== ant) animTransformar(L); montarHerois(); });
+    ev.appendChild(b);
+  }
+  // ação: desbloquear / equipar
+  const ac = el('hAcao'); ac.innerHTML = '';
+  if (!lib) {
+    const rq = reqHeroi(Hh), tudo = rq.every(r => r.ok);
+    ac.insertAdjacentHTML('beforeend', `<div>Requisitos para desbloquear:</div><div class="req">${rq.map(r => `<span class="${r.ok ? 'ok' : 'no'}">${r.ok ? '✔' : '✖'} ${r.t}</span>`).join('')}</div>`);
+    const b = document.createElement('button'); b.className = 'hBtn ouro'; b.textContent = '🔓 DESBLOQUEAR'; b.disabled = !tudo;
+    b.addEventListener('click', () => { const u = Hh.un; if (!reqHeroi(Hh).every(r => r.ok)) return; if (u.moedas) dados.moedas -= u.moedas; if (u.frag) dados.frag -= u.frag; ultMoedas = dados.moedas; dados.heroi.un[Hh.id] = true; salvarDados(); montarHerois(); });
+    ac.appendChild(b);
+  } else {
+    const b = document.createElement('button'); b.className = 'hBtn ' + (eq ? 'verde' : 'ouro'); b.textContent = eq ? '✔ EM USO NA PARTIDA' : 'EQUIPAR HERÓI'; b.disabled = eq;
+    b.addEventListener('click', () => { dados.heroi.sel = Hh.id; salvarDados(); montarHerois(); });
+    ac.appendChild(b);
+    if (net.ativo) ac.insertAdjacentHTML('beforeend', '<small style="color:#ffcc33">Online: só a aparência vale. Atributos e habilidades valem nas partidas offline.</small>');
+  }
+  // painel direito
+  const st = heroiStats(heroiPrev), up = Hh.base, cu = custoUp(heroiPrev), maxL = lv >= HERO_NIV_MAX, estrelas = Math.floor((lv - 1)/4) + (lv >= HERO_NIV_MAX ? 1 : 0);
+  const prog = maxL ? 100 : ((lv - 1) % 4)/4*100, B = (() => { const x = Math.max(0, Math.floor((st.hp - 300)/80)); return x; })();
+  const ok = dados.moedas >= cu.moedas && dados.frag >= cu.frag;
+  const stat = (ic, n, v, p) => `<div class="hStat"><span>${ic}</span><span>${n}</span><span>${v}</span><em>${maxL || !lib ? '' : '+' + p}</em></div>`;
+  const D = el('hDireita');
+  D.innerHTML = `<div class="hNivelL"><div><small style="letter-spacing:2px;color:#9fb8e8">LEVEL</small><br><b>${lv}<span style="font-size:14px;color:#9fb8e8">/${HERO_NIV_MAX}</span></b></div><div class="hEstrelas">${[0, 1, 2, 3, 4].map(i => i < estrelas ? '<i>★</i>' : '★').join('')}</div></div>
+    <div class="hXp"><i style="width:${prog}%"></i></div>
+    <h3 style="text-align:left;border:0;margin:4px 0 2px">STATS</h3>
+    ${stat('💚', 'HP', st.hp, 30)}${stat('🗡️', 'ATK', st.atk, 4)}${stat('🛡️', 'DEF', st.def, 1)}${stat('💥', 'CRIT', st.crit + '%', 1)}
+    <small style="color:#9fb8e8;display:block;margin-top:4px">Na partida: +${B} coração(ões) extra, ${Math.round(Math.min(0.45, st.def*0.03)*100)}% de chance de bloquear dano, dano x${(Math.max(0.8, st.atk/80)).toFixed(2)}.</small>
+    <h3 style="text-align:left;border:0;margin:10px 0 2px">UPGRADE</h3>
+    <div class="hUp"><div><div class="${dados.moedas >= cu.moedas ? 'ok' : 'no'}">🪙 ${Math.floor(dados.moedas)}/${cu.moedas}</div><div class="${dados.frag >= cu.frag ? 'ok' : 'no'}">💠 ${dados.frag}/${cu.frag}</div></div><button class="hBtn ouro" id="hUpBt" ${!lib || maxL || !ok ? 'disabled' : ''}>${maxL ? 'MÁXIMO' : 'UPGRADE'}</button></div>
+    ${lib ? '' : '<small style="color:#ffcc33">Desbloqueie o herói para melhorá-lo.</small>'}
+    <h3 style="text-align:left;border:0;margin:10px 0 0">SKILLS</h3><div class="hHab" id="hHab"></div><div id="hHabDesc"></div>`;
+  el('hUpBt').addEventListener('click', () => { if (!lib || maxL || !ok) return; dados.moedas -= cu.moedas; dados.frag -= cu.frag; ultMoedas = dados.moedas; dados.heroi.lv[heroiPrev] = lv + 1; salvarDados(); montarHerois(); });
+  const E = HERO_ELEM[Hh.el], pc = Math.round(heroiChance(heroiPrev)*100), hs = [
+    { ic:E.icone, n:E.nome, d:`A cada golpe há ${pc}% de chance de: ${E.desc}.` },
+    { ic:'🔋', n:'Fôlego', d:'Recupera a energia dos poderes 40% mais rápido.' },
+    { ic:'🌟', n:'Despertar', d:`Começa cada partida com ${Hh.lenda ? 50 : 30} de fúria.` }];
+  const box = el('hHab'); hs.forEach((h, i) => {
+    const lig = lv >= HERO_HAB_NIV[i], b = document.createElement('button'); b.className = 'hIco' + (lig ? '' : ' bl') + (habSel === i ? ' sel' : ''); b.style.setProperty('--c', Hh.cor);
+    b.innerHTML = `${h.ic}<small>${lig ? 'Nv ' + HERO_HAB_NIV[i] : '🔒 Nv ' + HERO_HAB_NIV[i]}</small>`; b.addEventListener('click', () => { habSel = i; montarHerois(); }); box.appendChild(b);
+  });
+  const hh = hs[habSel]; el('hHabDesc').innerHTML = `<b>${hh.n}</b> ${lv >= HERO_HAB_NIV[habSel] ? '' : `<span class="no">(libera no nível ${HERO_HAB_NIV[habSel]})</span>`}<br>${hh.d}`;
+}
+let abaL = 'chefes', catL = 'chapeu';
+function cartaL(corpo, rotulo, desab, fn, cor, extra) {
+  const d = document.createElement('div'); d.className = 'lCard' + (extra ? ' ' + extra : ''); if (cor) d.style.setProperty('--c', cor);
+  const t = document.createElement('div'); t.innerHTML = corpo; d.appendChild(t);
+  if (rotulo) { const b = document.createElement('button'); b.textContent = rotulo; b.disabled = !!desab; if (fn) b.addEventListener('click', fn); d.appendChild(b); }
+  el('lCorpo').appendChild(d); return d;
+}
+function montarLenda() {
+  garantirMissoes();
+  const R = rankLenda(), nvl = nivelDe(dados.xp), cor = el('lCorpo');
+  el('lHead').innerHTML = `<div><b style="color:${R.cor}">${R.nome.toUpperCase()}</b><small>Nível ${nvl} · ${bossesVencidos()}/10 chefões</small></div><div class="lMoedas">🪙 ${Math.floor(dados.moedas)}</div>`;
+  for (const b of el('lAbas').children) b.setAttribute('aria-selected', String(b.dataset.l === abaL));
+  cor.innerHTML = '';
+  const refresca = () => { salvarDados(); montarLenda(); mostrarTelas(); };
+  if (abaL === 'chefes') {
+    LENDA_CHEFES.forEach((B, i) => {
+      const lib = i === 0 || dados.lenda.boss[i - 1] || dados.adm, v = dados.lenda.boss[i] || 0, M = LENDA_MAPAS[B.mapa];
+      cartaL(`<b>${i + 1}. ${B.nome}</b><small>${M.nome} · ${B.pw.map(p => PW_ICON[p]).join(' ')} · ❤ ${B.hp}</small><small>Recompensa: ${B.rec} 🪙 ${v ? '· vitórias: ' + v : ''}</small>`,
+        net.ativo ? 'SÓ OFFLINE' : !lib ? '🔒' : v ? 'LUTAR DE NOVO' : 'LUTAR', !lib || net.ativo, () => comecarLenda(i), B.cor, !lib ? 'bloq' : '');
+    });
+  } else if (abaL === 'missoes') {
+    const m = dados.lenda.miss;
+    cartaL('<b>Missões de hoje</b><small>Renovam todo dia. Complete e colete as recompensas.</small>', '', true, null, '#a35cff');
+    m.it.forEach((q, i) => {
+      const P = MISSOES_POOL.find(p => p.t === q.t), pct = Math.min(100, Math.round(q.p/q.n*100)), pronto = q.p >= q.n;
+      cartaL(`<b>${P.txt(q.n)}</b><small>${Math.min(q.p, q.n)} / ${q.n} · +${q.r} 🪙 +1 💠</small><div class="lBarra"><i style="width:${pct}%"></i></div>`, q.ok ? 'COLETADO' : pronto ? 'COLETAR' : 'EM ANDAMENTO', q.ok || !pronto,
+        () => { q.ok = true; dados.moedas += q.r; dados.frag += 1; ganharXP(25); ultMoedas = dados.moedas; refresca(); }, pronto && !q.ok ? '#6dff9a' : '#a35cff');
+    });
+    const tudo = m.it.length && m.it.every(q => q.ok);
+    cartaL('<b>Bônus do dia</b><small>Colete as 4 missões: +300 🪙, +5 💠 e +100 XP</small>', m.bonus ? 'COLETADO' : tudo ? 'COLETAR' : 'BLOQUEADO', m.bonus || !tudo,
+      () => { m.bonus = true; dados.moedas += 300; dados.frag += 5; ganharXP(100); ultMoedas = dados.moedas; refresca(); }, '#ffd84a');
+  } else if (abaL === 'loja') {
+    const ch = document.createElement('div'); ch.className = 'lChips';
+    for (const [c, n] of Object.entries(CAT_LENDA).concat([['lenda', 'Lendárias']])) { const b = document.createElement('button'); b.textContent = n; b.setAttribute('aria-selected', String(catL === c)); b.addEventListener('click', () => { catL = c; montarLenda(); }); ch.appendChild(b); }
+    cor.appendChild(ch);
+    for (const S of SKINS.filter(x => catL === 'lenda' ? x.lenda : x.cat === catL)) {
+      const tem = temSkin(S) || dados.adm, eq = dados.lenda.eq[S.cat] === S.id;
+      cartaL(`<b>${S.nome}</b><small>${CAT_LENDA[S.cat]} ${S.lenda ? '<span class="tagLenda">· LENDÁRIA</span>' : ''}</small>`,
+        eq ? 'EQUIPADO' : tem ? 'EQUIPAR' : `${S.preco} 🪙`, eq || (!tem && dados.moedas < S.preco),
+        () => { if (!tem) { dados.moedas -= S.preco; dados.lenda.skins[S.id] = true; ultMoedas = dados.moedas; } dados.lenda.eq[S.cat] = S.id; refresca(); }, S.cor || '#a35cff', eq ? 'eq' : '');
+    }
+  } else {
+    cartaL('<b>EVOLUÇÕES DO NINJA</b><small>O mesmo ninja, cada vez mais poderoso. Veja o resultado ao lado.</small>', '', true, null, '#b04dff');
+    for (const [lv, E] of Object.entries(EVOLUCOES)) {
+      const L = +lv, tem = L === 3 || !!dados.evoCompra[L], usando = dados.evo === L;
+      cartaL(`<b>${E.nome}</b><small>${E.desc}</small>`, usando ? 'EQUIPADO' : tem ? 'EQUIPAR' : `${E.preco} 🪙`, usando || (!tem && dados.moedas < E.preco),
+        () => { const ant = dados.evo; if (!tem) { dados.moedas -= E.preco; dados.evoCompra[L] = true; ultMoedas = dados.moedas; } dados.evo = L; if (L >= 4 && L !== ant) animTransformar(L); refresca(); }, L === 8 ? '#ff7bf0' : L === 4 ? '#a35cff' : '#9a8cff', usando ? 'eq' : '');
+    }
+  }
+}
+for (const b of el('lAbas').children) b.addEventListener('click', () => { abaL = b.dataset.l; montarLenda(); });
+el('bLenda').addEventListener('click', () => abrirPainel('lenda'));
+el('bPersonagem').addEventListener('click', () => abrirPainel('herois'));
+el('hVoltar').addEventListener('click', () => { painel = null; mostrarTelas(); });
+el('hHist').addEventListener('click', () => { const H = HEROIS_ID[heroiPrev]; el('hHistT').textContent = H.nome; el('hHistP').textContent = H.hist; el('hHistoria').classList.add('ativo'); });
+el('hHistX').addEventListener('click', () => el('hHistoria').classList.remove('ativo'));
+{ const _ac = acertar; acertar = function (e, dir, fonte) { const v = vivo(e); _ac(e, dir, fonte); if (v && (fonte === 'golpe' || fonte === 'especial' || fonte === 'corte')) heroiToque(e, dir); }; }
+{ const _up = usarPoder; usarPoder = function (i) { const a = recargas[i]; _up(i); if (recargas[i] > a) missao('poderes', 1); }; }
+function pintarBotoesL() {
+  for (const [id, k] of [['gel', 'gelo'], ['som', 'sombra'], ['tel', 'tele']]) {
+    const b = document.querySelector(`#hudBotoes [data-id=${id}]`); if (!b) continue;
+    const P = PODER_L[k], f = Math.ceil(recL[k]), txt = f > 0 ? P.icon + ' ' + f + 's' : HUD_ROT[id];
+    if (b.textContent !== txt) b.textContent = txt;
+    b.classList.toggle('rec', f > 0 || energia < P.custo);
+  }
+}
 el('oAnalog').addEventListener('click', () => { dados.opcoes.analogico = !(dados.opcoes.analogico !== false); salvarDados(); montarOpcoes(); });
 let rasc = { foto:'av:0', nome:'', tipo:'' }, modoConta = 'editar';
 function montarConta() {
@@ -4078,6 +4962,8 @@ function ativarAdm() {
   for (const k in ARSENAL_CHAVES) dados.armas[k] = true;
   dados.evoCompra[4] = dados.evoCompra[8] = true; dados.evo = 8;
   for (const k of TAL_ORDEM) dados.talismas[k] = true;
+  for (const x of SKINS) dados.lenda.skins[x.id] = true;
+  for (const hh of HEROIS) dados.heroi.un[hh.id] = true; dados.frag = Math.max(dados.frag, 999);
   dados.moedas = 999999999; hist.liberada = TOTAL_HIST; salvarHistoria(); salvarDados();
 }
 el('bGoogle').addEventListener('click', () => entrarConta('google'));
@@ -4102,13 +4988,14 @@ el('contaOk').addEventListener('click', () => {
   if (login) { dados.conta.logado = true; dados.conta.tipo = rasc.tipo; }
   const senha = el('contaAdmSenha').value;
   if (!login && senha) {
-    if (senha === ADM_SENHA) ativarAdm(); else { el('contaAdmMsg').textContent = 'Senha errada'; el('contaAdmSenha').value = ''; salvarDados(); return; }
+    if (senha === ADM_SENHA) { dados.dono = true; dados.admTemp = false; ativarAdm(); }
+    else { const r = codResgatar(senha); salvarDados(); if (!/^[👑💰🎨]/u.test(r)) { el('contaAdmMsg').textContent = r; el('contaAdmSenha').value = ''; return; } el('contaAdmMsg').textContent = r; el('contaAdmSenha').value = ''; return; }
   }
   salvarDados(); painel = null; mostrarTelas();
 });
 el('contaStats').addEventListener('click', () => abrirPainel('perfil'));
 el('contaSair').addEventListener('click', () => {
-  dados.conta.logado = false; dados.conta.tipo = ''; dados.adm = false; dados.god = false; dados.hitkill = false; salvarDados(); painel = null; mostrarTelas();
+  dados.conta.logado = false; dados.conta.tipo = ''; dados.adm = false; dados.admTemp = false; dados.god = false; dados.hitkill = false; salvarDados(); painel = null; mostrarTelas();
 });
 el('bAdm').addEventListener('click', () => abrirPainel('adm'));
 function admEntrar() {
@@ -4124,12 +5011,16 @@ el('admSkins').addEventListener('click', () => {
   for (const k in ARSENAL_CHAVES) dados.armas[k] = true;
   dados.evoCompra[4] = dados.evoCompra[8] = true;
   for (const k of TAL_ORDEM) dados.talismas[k] = true;
+  for (const x of SKINS) dados.lenda.skins[x.id] = true;
+  for (const hh of HEROIS) dados.heroi.un[hh.id] = true; dados.frag = Math.max(dados.frag, 999);
   salvarDados(); el('admSkins').textContent = 'FEITO!';
 });
 el('admMoedas').addEventListener('click', () => { if (dados.adm) { dados.moedas += 10000; salvarDados(); el('admMoedas').textContent = 'FEITO!'; } });
 el('admFases').addEventListener('click', () => { if (dados.adm) { hist.liberada = TOTAL_HIST; salvarHistoria(); el('admFases').textContent = 'FEITO!'; } });
 el('admNiv').addEventListener('click', () => { if (dados.adm) { dados.xp = Math.max(dados.xp, xpDoNivel(Math.min(NIV_MAX, nivelDe(dados.xp) + 10))); salvarDados(); admMsg('Agora: nível ' + nivelDe(dados.xp)); } });
-el('admSair').addEventListener('click', () => { dados.adm = false; salvarDados(); montarAdm(); });
+el('admCodTipos').addEventListener('click', ev => { const t = ev.target.dataset && ev.target.dataset.t; if (t) { codTipoSel = t; montarCodigos(); } });
+el('admCodNovo').addEventListener('click', () => { if (!dados.dono) return; const c = codCriar(codTipoSel); dados.codGerados.push(c); dados.codGerados = dados.codGerados.slice(-60); salvarDados(); montarCodigos(); });
+el('admSair').addEventListener('click', () => { dados.adm = false; dados.admTemp = false; try { sessionStorage.removeItem('admTemp'); } catch (e) {} salvarDados(); montarAdm(); });
 { // analógico na tela
   const an = el('analog'), bola = el('analogBola'); let id = null, rep_ = 0;
   const R = 46;
@@ -4157,6 +5048,7 @@ window.addEventListener('keydown', ev => {
   if (estado !== 'jogando' || painel || ev.repeat) return;
   if (ev.code === 'ArrowUp' || ev.code === 'KeyX') pular();
   else if (ev.code === 'ArrowDown' || ev.code === 'KeyC') abaixar(true);
+  else if (ev.code === 'KeyR') usarPoderL('gelo'); else if (ev.code === 'KeyT') usarPoderL('sombra'); else if (ev.code === 'KeyG') usarPoderL('tele');
 });
 window.addEventListener('keyup', ev => { if (ev.code === 'ArrowDown' || ev.code === 'KeyC') abaixar(false); });
 el('oTremor').addEventListener('click', () => { dados.opcoes.tremor = !dados.opcoes.tremor; salvarDados(); montarOpcoes(); });
@@ -4171,6 +5063,7 @@ el('bContinuar').addEventListener('click', alternarPausa);
 el('bProxima').addEventListener('click', () => {
   if (!podeTocar()) return;
   if (modo === 'duelo') { if (net.ativo && net.papel === 'host') comecarDuelo(); return; }
+  if (modo === 'lenda' && lenda) { if (lenda.venceu && lenda.id >= 9) { irMenu(); abrirPainel('lenda'); } else comecarLenda(lenda.venceu ? lenda.id + 1 : lenda.id); return; }
   if (modo === 'historia' && historia) {
     if (historia.venceu && historia.n === TOTAL_HIST) abrirMapa();
     else comecarHistoria(historia.venceu ? historia.n + 1 : historia.n);
@@ -4253,7 +5146,7 @@ const faixaDe = j => j.look ? j.look.f : dados.opcoes.faixa;
 const armaDe = j => j.look ? j.look.a : dados.arma;
 const auraDe = j => j.look ? j.look.au : dados.estilo.aura;
 const acessorioDe = j => j.look ? j.look.ac : dados.estilo.acessorio;
-const vidaMaxHud = () => modo === 'duelo' ? VIDA_DUELO : VIDA_MAX;
+const vidaMaxHud = () => modo === 'duelo' ? VIDA_DUELO : VIDA_MAX + heroiBonus().hearts;
 
 function jogadorCaiu(j) {
   j.morto = true; j.vida = 0;
@@ -5092,6 +5985,7 @@ setInterval(atualizarBauBotao, 500); atualizarBauBotao();
 
 function aplicarBonusFuria() {
   tempoTrovao = 0;
+  if (heroiOffline() && heroiHab(dados.heroi.sel, 2)) furia = Math.max(furia, HEROIS_ID[dados.heroi.sel].lenda ? 50 : 30);
   if (talAtivo('chama')) furia = Math.max(furia, 50);
   if (!dados.bonusFuria) return;
   dados.bonusFuria = false; salvarDados(); atualizarBauBotao();
@@ -5102,7 +5996,7 @@ function aplicarBonusFuria() {
 
 /* ===================== VISUAL NEON: ninja 3D/4D/8D e inimigos ===================== */
 const rgbN = cor => { const m = /^#([0-9a-f]{6})$/i.exec(cor || ''); if (!m) return '255,60,60'; const v = parseInt(m[1], 16); return `${v >> 16},${(v >> 8) & 255},${v & 255}`; };
-const evoDe = j => j.look ? 3 : (dados.evo || 3);
+const evoDe = j => j.look ? 3 : (heroiVis() ? 3 : (dados.evo || 3));
 
 function olhosNeon(c, s, dir, cor, tam = 1) {
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.shadowColor = cor; ctx.shadowBlur = 14*s;
@@ -5130,8 +6024,8 @@ function cartasTalisma(q, s, fase) {
 }
 function shurikenOuro(x, y, s, ang) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
-  ctx.shadowColor = '#ffb020'; ctx.shadowBlur = 20*s;
-  ctx.fillStyle = '#1b1722'; ctx.strokeStyle = '#f0b84a'; ctx.lineWidth = 2*s; ctx.lineJoin = 'round';
+  ctx.shadowColor = lendaShur(); ctx.shadowBlur = 20*s;
+  ctx.fillStyle = '#1b1722'; ctx.strokeStyle = lendaShur(); ctx.lineWidth = 2*s; ctx.lineJoin = 'round';
   ctx.beginPath();
   for (let i = 0; i < 8; i++) { const r = i % 2 ? 7*s : 23*s, a = i*Math.PI/4; i ? ctx.lineTo(Math.cos(a)*r, Math.sin(a)*r) : ctx.moveTo(r, 0); }
   ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
@@ -5254,7 +6148,7 @@ function auraBoss(e, cor, esc, fase) {
   ctx.restore();
   pedrasLev(bc, p, s, fase, 9, 100, 150, cor);
 }
-function corBoss(e) { return e.shogun ? (e.mago ? (e.fogo ? '#ff6a1f' : '#c27bff') : e.imperador ? '#ffcb3d' : e.trovao ? '#7fb2ff' : '#ff3b4a') : TIPOS.chefe.cor; }
+function corBoss(e) { return e.corL ? e.corL : e.shogun ? (e.mago ? (e.fogo ? '#ff6a1f' : '#c27bff') : e.imperador ? '#ffcb3d' : e.trovao ? '#7fb2ff' : '#ff3b4a') : TIPOS.chefe.cor; }
 function deslocarJuntas(j, dx) { const r = {}; for (const n of JUNTAS) r[n] = { x:j[n].x + dx, y:j[n].y, z:j[n].z }; return r; }
 const NEON_INIM = { comum:'#ff2a3d', rapido:'#27e6ff', blindado:'#ffc928' };
 
